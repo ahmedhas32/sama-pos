@@ -293,3 +293,662 @@ select 1 as id
 09:35:04.038763 [info ]: 
 ==================== Execution Summary =====================
 Finished 'debug' successfully for target 'dev' [1.6s]
+==================== 2026-11-28T09:42:58.423168Z | 01a22189-5666-7ac1-9187-4d0a5b6c6254 ====================
+09:42:58.423395 [info ]: dbt 2.0.12
+09:42:58.424147 [info ]: Started loading project
+09:42:58.435373 [info ]: Loading profiles.yml
+09:42:58.475956 [debug]:    Started loading packages
+09:42:58.488022 [debug]:     Loaded [  0.01s] packages
+09:42:58.492693 [info ]: Finished loading project [  0.07s]
+09:42:58.494558 [info ]: Started parsing (1 nodes)
+09:42:58.546966 [debug]:    Started building model nodes
+09:42:58.547035 [debug]:   Finished [  0.00s] building model nodes
+09:42:58.547146 [debug]:    Started building model nodes
+09:42:58.547169 [debug]:   Finished [  0.00s] building model nodes
+09:42:58.547356 [debug]:    Started building model nodes
+09:42:58.547421 [debug]:   Finished [  0.00s] building model nodes
+09:42:58.548096 [debug]:    Started resolving data tests
+09:42:58.548162 [debug]:   Finished [  0.00s] resolving data tests
+09:42:58.548327 [debug]:    Started resolving data tests
+09:42:58.548374 [debug]:   Finished [  0.00s] resolving data tests
+09:42:58.548491 [debug]:    Started resolving data tests
+09:42:58.548538 [debug]:   Finished [  0.00s] resolving data tests
+09:42:58.549010 [debug]: Finished parsing target\inline_189292c7.sql [  0.00s]
+09:42:58.549292 [debug]:    Started building model nodes
+09:42:58.550185 [debug]:   Finished [  0.00s] building model nodes
+09:42:58.551229 [debug]:    Started resolving data tests
+09:42:58.551260 [debug]:   Finished [  0.00s] resolving data tests
+09:42:58.552155 [debug]:    Started typechecking macros
+09:42:58.852934 [debug]:   Finished [  0.30s] typechecking macros
+09:42:58.853878 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.sama_pos.intermediate
+- models.sama_pos.marts
+- models.sama_pos.staging
+09:42:58.855166 [info ]: Finished parsing [  0.36s] (1 nodes, 0 skipped, 0 errors)
+09:42:58.859038 [info ]: Started scheduling
+09:42:58.865697 [info ]: Finished scheduling [  0.01s]
+09:42:58.895556 [info ]: Started building task graph
+09:42:58.906875 [info ]: Finished building task graph [  0.01s]
+09:42:59.042821 [info ]: Started rendering (1 nodes)
+09:42:59.045257 [info ]: Started model main.inline
+09:42:59.045709 [debug]: Started rendering model main.inline
+09:42:59.086764 [debug]: Compiled SQL for node model..inline at target\compiled\target\inline_189292c7.sql
+09:42:59.093959 [debug]: Finished rendering [  0.05s] model main.inline [success]
+09:42:59.094629 [info ]: Finished rendering [  0.05s] (1 nodes, 0 skipped, 0 errors)
+09:42:59.097284 [info ]: Started analyzing (1 nodes)
+09:42:59.097522 [debug]: Started analyzing model main.inline
+09:42:59.166335 [debug]: Finished analyzing [  0.07s] model main.inline [success]
+09:42:59.166644 [info ]: Finished analyzing [  0.07s] (1 nodes, 0 skipped, 0 errors)
+09:42:59.167358 [info ]: Started running (1 nodes)
+09:42:59.167499 [info ]: Started running model main.inline
+09:42:59.176525 [debug]: DuckDB driver resolved: duckdb 1.5.4
+09:42:59.275252 [debug]: Query executed on node unknown:
+
+  
+  select table_schema, table_name from information_schema.tables
+  
+
+09:42:59.286817 [info ]: [34m[1mQuery[0m [1mshow_sql_operation_inline[0m
+┌──────────────┬──────────────────┐
+│[1m table_schema [0m┆[1m table_name       [0m│
+╞══════════════╪══════════════════╡
+│ raw          ┆ kapsarc_pos      │
+│ raw          ┆ sama_pdf_pos     │
+│ raw          ┆ sama_pdf_pos_all │
+└──────────────┴──────────────────┘
+3 rows.
+09:42:59.290536 [info ]: Finished running [  0.12s] model main.inline [success]
+09:42:59.290875 [info ]: Finished running [  0.12s] (1 nodes, 0 skipped, 0 errors)
+09:42:59.291480 [info ]:  Succeeded model main.inline (ephemeral) [1 of 1 in 0.24s]
+09:43:00.110924 [info ]: New version available 2.0.13 (run `dbt system update`)
+09:43:00.230778 [info ]: 
+==================== Execution Summary =====================
+Finished 'show' with 1 warning for target 'dev' [1.8s]
+==================== 2026-11-28T09:58:53.496161Z | 01a22197-e7ca-70d0-a380-b5ae3d0f70d4 ====================
+09:58:53.496434 [info ]: dbt 2.0.12
+09:58:53.497491 [info ]: Started loading project
+09:58:53.506750 [info ]: Loading profiles.yml
+09:58:53.546623 [debug]:    Started loading packages
+09:58:53.558054 [debug]:     Loaded [  0.01s] packages
+09:58:53.559108 [info ]: Finished loading project [  0.06s]
+09:58:53.560755 [info ]: Started parsing (1 nodes)
+09:58:53.614753 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+09:58:53.615667 [debug]:    Started building model nodes
+09:58:53.615694 [debug]:   Finished [  0.00s] building model nodes
+09:58:53.615838 [debug]:    Started building model nodes
+09:58:53.615860 [debug]:   Finished [  0.00s] building model nodes
+09:58:53.616432 [debug]:    Started resolving data tests
+09:58:53.616489 [debug]:   Finished [  0.00s] resolving data tests
+09:58:53.617042 [debug]:    Started resolving data tests
+09:58:53.617087 [debug]:   Finished [  0.00s] resolving data tests
+09:58:53.626253 [debug]:    Started building model nodes
+09:58:53.626276 [debug]:   Finished [  0.00s] building model nodes
+09:58:53.627001 [debug]:    Started resolving data tests
+09:58:53.629094 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_dimension.sql [  0.00s]
+09:58:53.630502 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_name_en.sql [  0.00s]
+09:58:53.631624 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_week_start.sql [  0.00s]
+09:58:53.633186 [debug]:   Finished [  0.01s] resolving data tests
+09:58:53.633892 [debug]:    Started typechecking macros
+09:58:53.891116 [debug]:   Finished [  0.26s] typechecking macros
+09:58:53.891894 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.sama_pos.intermediate
+- models.sama_pos.marts
+- models.sama_pos.staging
+09:58:53.893169 [info ]: Finished parsing [  0.33s] (1 nodes, 0 skipped, 0 errors)
+09:58:53.991532 [info ]: Started scheduling
+09:58:53.991750 [info ]: Finished scheduling [  0.00s]
+09:58:53.997234 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos" }) and interval: None
+09:58:54.000658 [info ]: Started building task graph
+09:58:54.000992 [info ]: Finished building task graph [  0.00s]
+09:58:54.127916 [info ]: Started rendering (3 nodes)
+09:58:54.128120 [info ]: Started test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start
+09:58:54.128168 [debug]: Started rendering test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start
+09:58:54.128234 [info ]: Started test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en
+09:58:54.128273 [debug]: Started rendering test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en
+09:58:54.128336 [info ]: Started test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension
+09:58:54.128369 [debug]: Started rendering test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension
+09:58:54.138940 [debug]: Compiled SQL for node test.sama_pos.source_not_null_sama_sama_pdf_pos_week_start.ad62bdba82 at target\compiled\sama_pos\target\generic_tests\source_not_null_sama_sama_pdf_pos_week_start.sql
+09:58:54.139633 [debug]: Finished rendering [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start [success]
+09:58:54.140004 [debug]: Compiled SQL for node test.sama_pos.source_not_null_sama_sama_pdf_pos_dimension.e56435d17c at target\compiled\sama_pos\target\generic_tests\source_not_null_sama_sama_pdf_pos_dimension.sql
+09:58:54.140112 [debug]: Compiled SQL for node test.sama_pos.source_not_null_sama_sama_pdf_pos_name_en.a7c19a466d at target\compiled\sama_pos\target\generic_tests\source_not_null_sama_sama_pdf_pos_name_en.sql
+09:58:54.140064 [info ]: Started analyzing (3 nodes)
+09:58:54.140274 [debug]: Started analyzing test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start
+09:58:54.140321 [debug]: Finished rendering [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension [success]
+09:58:54.140614 [debug]: Started analyzing test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension
+09:58:54.140657 [debug]: Finished rendering [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en [success]
+09:58:54.140889 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+09:58:54.141189 [debug]: Started analyzing test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en
+09:58:54.148027 [debug]: Finished analyzing [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension [success]
+09:58:54.148321 [info ]: Started running (3 nodes)
+09:58:54.148448 [info ]: Started running test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension
+09:58:54.148479 [debug]: Finished analyzing [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start [success]
+09:58:54.148766 [info ]: Started running test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start
+09:58:54.148813 [debug]: Finished analyzing [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en [success]
+09:58:54.149106 [info ]: Finished analyzing [  0.01s] (3 nodes, 0 skipped, 0 errors)
+09:58:54.149436 [info ]: Started running test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en
+09:58:54.151808 [debug]: Writing runtime sql for node "test.sama_pos.source_not_null_sama_sama_pdf_pos_name_en.a7c19a466d"
+09:58:54.152216 [debug]: Writing runtime sql for node "test.sama_pos.source_not_null_sama_sama_pdf_pos_dimension.e56435d17c"
+09:58:54.152367 [debug]: Writing runtime sql for node "test.sama_pos.source_not_null_sama_sama_pdf_pos_week_start.ad62bdba82"
+09:58:54.167283 [debug]: DuckDB driver resolved: duckdb 1.5.4
+09:58:54.230898 [debug]: create_debug_span(...).entered() took 35.9µs
+09:58:54.230898 [debug]: create_debug_span(...).entered() took 39.9µs
+09:58:54.230898 [debug]: create_debug_span(...).entered() took 34.9µs
+09:58:54.240656 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 1.7832ms
+09:58:54.240655 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 1.7828ms
+09:58:54.240656 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 1.78ms
+09:58:54.240674 [debug]: reader.schema() took 2.2µs
+09:58:54.240675 [debug]: reader.schema() took 2.1µs
+09:58:54.240675 [debug]: reader.schema() took 2.1µs
+09:58:54.241113 [debug]: batch-consume loop (for res in reader) took 429.3µs
+09:58:54.241123 [debug]: batch-consume loop (for res in reader) took 439.9µs
+09:58:54.241146 [debug]: batch-consume loop (for res in reader) took 461.2µs
+09:58:54.241651 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 10.7327ms
+09:58:54.241651 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 10.7337ms
+09:58:54.241652 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 10.7327ms
+09:58:54.241678 [debug]: concat_batches + normalize_result_column_names took 16.2µs
+09:58:54.241678 [debug]: concat_batches + normalize_result_column_names took 16.1µs
+09:58:54.241688 [debug]: record_current_span_status_from_attrs took 6.5µs
+09:58:54.241688 [debug]: record_current_span_status_from_attrs took 6.1µs
+09:58:54.241682 [debug]: concat_batches + normalize_result_column_names took 17.4µs
+09:58:54.241698 [debug]: Query executed on node test.sama_pos.source_not_null_sama_sama_pdf_pos_name_en.a7c19a466d:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.source_not_null_sama_sama_pdf_pos_name_en.a7c19a466d", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select name_en
+from "sama_pos"."raw"."sama_pdf_pos"
+where name_en is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+09:58:54.241698 [debug]: Query executed on node test.sama_pos.source_not_null_sama_sama_pdf_pos_dimension.e56435d17c:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.source_not_null_sama_sama_pdf_pos_dimension.e56435d17c", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select dimension
+from "sama_pos"."raw"."sama_pdf_pos"
+where dimension is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+09:58:54.241702 [debug]: record_current_span_status_from_attrs took 1.5µs
+09:58:54.241719 [debug]: drop(query_span_guard) (span exit/export) took 26µs
+09:58:54.241729 [debug]: drop(query_span_guard) (span exit/export) took 32.9µs
+09:58:54.241728 [debug]: Query executed on node test.sama_pos.source_not_null_sama_sama_pdf_pos_week_start.ad62bdba82:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.source_not_null_sama_sama_pdf_pos_week_start.ad62bdba82", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select week_start
+from "sama_pos"."raw"."sama_pdf_pos"
+where week_start is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+09:58:54.241768 [debug]: drop(query_span_guard) (span exit/export) took 45.3µs
+09:58:54.242921 [info ]: Finished running [  0.09s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension [pass]
+09:58:54.243242 [info ]:     Passed test  source_not_null_sama_sama_pdf_pos_dimension [3 of 3 in 0.11s]
+09:58:54.243776 [info ]: Finished running [  0.10s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start [pass]
+09:58:54.244035 [info ]:     Passed test  source_not_null_sama_sama_pdf_pos_week_start [1 of 3 in 0.11s]
+09:58:54.244915 [info ]: Finished running [  0.10s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en [pass]
+09:58:54.245344 [info ]: Finished running [  0.10s] (3 nodes, 0 skipped, 0 errors)
+09:58:54.245988 [info ]:     Passed test  source_not_null_sama_sama_pdf_pos_name_en [2 of 3 in 0.11s]
+09:58:55.161063 [info ]: New version available 2.0.13 (run `dbt system update`)
+09:58:55.276043 [info ]: 
+==================== Execution Summary =====================
+Finished 'build' with 1 warning for target 'dev' [1.8s]
+Processed: 3 tests
+Summary: 3 total | 3 success
+==================== 2026-11-28T10:17:15.255219Z | 01a221a8-b8e9-7761-9d88-03cdcb93a38b ====================
+10:17:15.255505 [info ]: dbt 2.0.12
+10:17:15.256665 [info ]: Started loading project
+10:17:15.265564 [info ]: Loading profiles.yml
+10:17:15.311692 [debug]:    Started loading packages
+10:17:15.325726 [debug]:     Loaded [  0.01s] packages
+10:17:15.332010 [info ]: Finished loading project [  0.08s]
+10:17:15.333534 [info ]: Started parsing (2 nodes)
+10:17:15.400831 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+10:17:15.401936 [debug]:    Started building model nodes
+10:17:15.401967 [debug]:   Finished [  0.00s] building model nodes
+10:17:15.402158 [debug]:    Started building model nodes
+10:17:15.402190 [debug]:   Finished [  0.00s] building model nodes
+10:17:15.403015 [debug]:    Started resolving data tests
+10:17:15.403068 [debug]:   Finished [  0.00s] resolving data tests
+10:17:15.403361 [debug]: Finished parsing target\inline_6a79d021.sql [  0.00s]
+10:17:15.403675 [debug]:    Started building model nodes
+10:17:15.404181 [debug]:    Started resolving data tests
+10:17:15.404247 [debug]:   Finished [  0.00s] resolving data tests
+10:17:15.405304 [debug]:   Finished [  0.00s] building model nodes
+10:17:15.407009 [debug]:    Started resolving data tests
+10:17:15.407097 [debug]:   Finished [  0.00s] resolving data tests
+10:17:15.415679 [debug]:    Started building model nodes
+10:17:15.415725 [debug]:   Finished [  0.00s] building model nodes
+10:17:15.416607 [debug]:    Started resolving data tests
+10:17:15.417981 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_dimension.sql [  0.00s]
+10:17:15.419177 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_name_en.sql [  0.00s]
+10:17:15.420268 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_week_start.sql [  0.00s]
+10:17:15.421726 [debug]:   Finished [  0.01s] resolving data tests
+10:17:15.422681 [debug]:    Started typechecking macros
+10:17:15.733319 [debug]:   Finished [  0.31s] typechecking macros
+10:17:15.733437 [error]: [DependencyNotFound (dbt1048)]: Source 'ssama.sama_pdf_pos' not found in project. Searched for '.ssama.sama_pdf_pos, sama_pos.ssama.sama_pdf_pos, ssama.sama_pdf_pos'
+  --> inline_6a79d021.sql:1:15
+10:17:15.734106 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.sama_pos.intermediate
+- models.sama_pos.marts
+- models.sama_pos.staging
+10:17:15.735408 [info ]: Finished parsing [  0.40s] (2 nodes, 0 skipped, 0 errors)
+10:17:16.934387 [info ]: New version available 2.0.13 (run `dbt system update`)
+10:17:17.046325 [info ]: 
+==================== Execution Summary =====================
+Finished 'show' with 1 warning and 1 error for target 'dev' [1.8s]
+==================== 2026-11-28T10:17:25.302725Z | 01a221a8-e02b-7083-a2df-4e2d4e321140 ====================
+10:17:25.302985 [info ]: dbt 2.0.12
+10:17:25.303678 [info ]: Started loading project
+10:17:25.312309 [info ]: Loading profiles.yml
+10:17:25.349275 [debug]:    Started loading packages
+10:17:25.360311 [debug]:     Loaded [  0.01s] packages
+10:17:25.365597 [info ]: Finished loading project [  0.06s]
+10:17:25.367032 [info ]: Started parsing (2 nodes)
+10:17:25.423959 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+10:17:25.425099 [debug]:    Started building model nodes
+10:17:25.425124 [debug]:   Finished [  0.00s] building model nodes
+10:17:25.425743 [debug]:    Started building model nodes
+10:17:25.425776 [debug]:   Finished [  0.00s] building model nodes
+10:17:25.425882 [debug]:    Started resolving data tests
+10:17:25.425923 [debug]:   Finished [  0.00s] resolving data tests
+10:17:25.426247 [debug]: Finished parsing target\inline_b836c540.sql [  0.00s]
+10:17:25.426584 [debug]:    Started building model nodes
+10:17:25.427542 [debug]:    Started resolving data tests
+10:17:25.427613 [debug]:   Finished [  0.00s] resolving data tests
+10:17:25.427759 [debug]:   Finished [  0.00s] building model nodes
+10:17:25.428500 [debug]:    Started resolving data tests
+10:17:25.428548 [debug]:   Finished [  0.00s] resolving data tests
+10:17:25.437558 [debug]:    Started building model nodes
+10:17:25.437597 [debug]:   Finished [  0.00s] building model nodes
+10:17:25.439322 [debug]:    Started resolving data tests
+10:17:25.440706 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_dimension.sql [  0.00s]
+10:17:25.442438 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_name_en.sql [  0.00s]
+10:17:25.444290 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_week_start.sql [  0.00s]
+10:17:25.447078 [debug]:   Finished [  0.01s] resolving data tests
+10:17:25.448277 [debug]:    Started typechecking macros
+10:17:25.708234 [debug]:   Finished [  0.26s] typechecking macros
+10:17:25.708863 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.sama_pos.intermediate
+- models.sama_pos.marts
+- models.sama_pos.staging
+10:17:25.710658 [info ]: Finished parsing [  0.34s] (2 nodes, 0 skipped, 0 errors)
+10:17:25.714142 [info ]: Started scheduling
+10:17:25.714401 [info ]: Finished scheduling [  0.00s]
+10:17:25.718697 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos" }) and interval: None
+10:17:25.721316 [info ]: Started building task graph
+10:17:25.721596 [info ]: Finished building task graph [  0.00s]
+10:17:25.857224 [info ]: Started rendering (1 nodes)
+10:17:25.857413 [info ]: Started model main.inline
+10:17:25.857435 [debug]: Started rendering model main.inline
+10:17:25.866389 [debug]: Compiled SQL for node model..inline at target\compiled\target\inline_b836c540.sql
+10:17:25.866605 [debug]: Finished rendering [  0.01s] model main.inline [success]
+10:17:25.866866 [info ]: Finished rendering [  0.01s] (1 nodes, 0 skipped, 0 errors)
+10:17:25.867211 [info ]: Started analyzing (1 nodes)
+10:17:25.867340 [debug]: Started analyzing model main.inline
+10:17:25.872471 [debug]: Finished analyzing [  0.01s] model main.inline [success]
+10:17:25.872680 [info ]: Finished analyzing [  0.01s] (1 nodes, 0 skipped, 0 errors)
+10:17:25.872940 [info ]: Started running (1 nodes)
+10:17:25.873046 [info ]: Started running model main.inline
+10:17:25.879117 [debug]: DuckDB driver resolved: duckdb 1.5.4
+10:17:26.018228 [debug]: Query executed on node unknown:
+
+  
+  select * from "sama_pos"."raw"."sama_pdf_pos"
+  
+  limit 10
+
+10:17:26.019249 [info ]: [34m[1mQuery[0m [1mshow_sql_operation_inline[0m
+┌───────────────────────┬───────────┬─────────┬─────────┬────────────┬────────────┬──────────────────┬─────────────┬─────────────┐
+│[1m source_file           [0m┆[1m dimension [0m┆[1m name_en [0m┆[1m name_ar [0m┆[1m week_start [0m┆[1m week_end   [0m┆[1m n_transactions_k [0m┆[1m value_k_sar [0m┆[1m report_date [0m│
+╞═══════════════════════╪═══════════╪═════════╪═════════╪════════════╪════════════╪══════════════════╪═════════════╪═════════════╡
+│ Weekly_Points_of_Sale ┆ city      ┆ ABHA    ┆ اهبأ    ┆ 2024-11-03 ┆ 2024-11-09 ┆ 3000.0           ┆ 154811.0    ┆ 2024-11-30  │
+│ _Transactions_Report_ ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+│ 30th-Nov-2024.pdf     ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+│ Weekly_Points_of_Sale ┆ city      ┆ ABHA    ┆ اهبأ    ┆ 2024-11-10 ┆ 2024-11-16 ┆ 2817.0           ┆ 149488.0    ┆ 2024-12-07  │
+│ _Transactions_Report_ ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+│ 7th-Dec-2024.pdf      ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+│ POS_Report_14_Dec_202 ┆ city      ┆ ABHA    ┆ اهبأ    ┆ 2024-11-17 ┆ 2024-11-23 ┆ 2773.0           ┆ 134903.0    ┆ 2024-12-14  │
+│ 4.pdf                 ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+│ POS_Report_21_Dec_202 ┆ city      ┆ ABHA    ┆ اهبأ    ┆ 2024-11-24 ┆ 2024-11-30 ┆ 3124.0           ┆ 168669.0    ┆ 2024-12-21  │
+│ 4.pdf                 ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+│ POS_Report_28_Dec_202 ┆ city      ┆ ABHA    ┆ اهبأ    ┆ 2024-12-01 ┆ 2024-12-07 ┆ 3102.0           ┆ 166559.0    ┆ 2024-12-28  │
+│ 4.pdf                 ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+│ POS_Report_04_Jan_202 ┆ city      ┆ ABHA    ┆ اهبأ    ┆ 2024-12-08 ┆ 2024-12-14 ┆ 2891.0           ┆ 145073.0    ┆ 2025-01-04  │
+│ 5.pdf                 ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+│ POS_Report_12_Jan_202 ┆ city      ┆ ABHA    ┆ اهبأ    ┆ 2024-12-15 ┆ 2024-12-21 ┆ 2711.0           ┆ 128870.0    ┆ 2025-01-11  │
+│ 5.pdf                 ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+│ POS_Report_19_Jan_202 ┆ city      ┆ ABHA    ┆ اهبأ    ┆ 2024-12-22 ┆ 2024-12-28 ┆ 2941.0           ┆ 155926.0    ┆ 2025-01-18  │
+│ 5.pdf                 ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+│ POS_Report_26_Jan_202 ┆ city      ┆ ABHA    ┆ اهبأ    ┆ 2024-12-29 ┆ 2025-01-04 ┆ 3013.0           ┆ 170533.0    ┆ 2025-01-25  │
+│ 5.pdf                 ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+│ POS_Report_2_Feb_2025 ┆ city      ┆ ABHA    ┆ اهبأ    ┆ 2025-01-05 ┆ 2025-01-11 ┆ 2682.0           ┆ 141587.0    ┆ 2025-02-01  │
+│ .pdf                  ┆           ┆         ┆         ┆            ┆            ┆                  ┆             ┆             │
+└───────────────────────┴───────────┴─────────┴─────────┴────────────┴────────────┴──────────────────┴─────────────┴─────────────┘
+10 rows, showing only 10 rows. Run with --limit -1 to show all rows.
+10:17:26.020540 [info ]: Finished running [  0.15s] model main.inline [success]
+10:17:26.020774 [info ]: Finished running [  0.15s] (1 nodes, 0 skipped, 0 errors)
+10:17:26.021127 [info ]:  Succeeded model main.inline (ephemeral) [1 of 1 in 0.16s]
+10:17:27.043803 [info ]: New version available 2.0.13 (run `dbt system update`)
+10:17:27.146552 [info ]: 
+==================== Execution Summary =====================
+Finished 'show' with 1 warning for target 'dev' [1.8s]
+==================== 2026-11-28T10:22:20.063698Z | 01a221ad-5e54-7020-a285-2b5d6d82800c ====================
+10:22:20.063929 [info ]: dbt 2.0.12
+10:22:20.064833 [info ]: Started loading project
+10:22:20.073724 [info ]: Loading profiles.yml
+10:22:20.113460 [debug]:    Started loading packages
+10:22:20.126139 [debug]:     Loaded [  0.01s] packages
+10:22:20.127166 [info ]: Finished loading project [  0.06s]
+10:22:20.128410 [info ]: Started parsing (1 nodes)
+10:22:20.186392 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+10:22:20.187095 [debug]:    Started building model nodes
+10:22:20.187117 [debug]:    Started building model nodes
+10:22:20.187128 [debug]:   Finished [  0.00s] building model nodes
+10:22:20.187146 [debug]:   Finished [  0.00s] building model nodes
+10:22:20.188141 [debug]:    Started resolving data tests
+10:22:20.188206 [debug]:   Finished [  0.00s] resolving data tests
+10:22:20.188655 [debug]:    Started resolving data tests
+10:22:20.188707 [debug]:   Finished [  0.00s] resolving data tests
+10:22:20.202441 [debug]:    Started building model nodes
+10:22:20.202468 [debug]:   Finished [  0.00s] building model nodes
+10:22:20.203128 [debug]:    Started resolving data tests
+10:22:20.204640 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_dimension.sql [  0.00s]
+10:22:20.206427 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_name_en.sql [  0.00s]
+10:22:20.207857 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_week_start.sql [  0.00s]
+10:22:20.209438 [debug]:   Finished [  0.01s] resolving data tests
+10:22:20.210341 [debug]:    Started typechecking macros
+10:22:20.443684 [debug]:   Finished [  0.23s] typechecking macros
+10:22:20.444835 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.sama_pos.intermediate
+- models.sama_pos.marts
+- models.sama_pos.staging
+10:22:20.446332 [info ]: Finished parsing [  0.32s] (1 nodes, 0 skipped, 0 errors)
+10:22:20.523709 [info ]: Started scheduling
+10:22:20.527165 [info ]: Finished scheduling [  0.00s]
+10:22:20.531889 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos" }) and interval: None
+10:22:20.534685 [info ]: Started building task graph
+10:22:20.535148 [info ]: Finished building task graph [  0.00s]
+10:22:20.688758 [info ]: Started rendering (3 nodes)
+10:22:20.688971 [info ]: Started test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start
+10:22:20.688995 [debug]: Started rendering test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start
+10:22:20.689050 [info ]: Started test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en
+10:22:20.689075 [debug]: Started rendering test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en
+10:22:20.689109 [info ]: Started test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension
+10:22:20.689150 [debug]: Started rendering test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension
+10:22:20.696323 [debug]: Compiled SQL for node test.sama_pos.source_not_null_sama_sama_pdf_pos_week_start.ad62bdba82 at target\compiled\sama_pos\target\generic_tests\source_not_null_sama_sama_pdf_pos_week_start.sql
+10:22:20.696541 [debug]: Finished rendering [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start [success]
+10:22:20.696934 [info ]: Started analyzing (3 nodes)
+10:22:20.697119 [debug]: Started analyzing test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start
+10:22:20.697735 [debug]: Compiled SQL for node test.sama_pos.source_not_null_sama_sama_pdf_pos_name_en.a7c19a466d at target\compiled\sama_pos\target\generic_tests\source_not_null_sama_sama_pdf_pos_name_en.sql
+10:22:20.697887 [debug]: Finished rendering [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en [success]
+10:22:20.698184 [debug]: Started analyzing test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en
+10:22:20.698282 [debug]: Compiled SQL for node test.sama_pos.source_not_null_sama_sama_pdf_pos_dimension.e56435d17c at target\compiled\sama_pos\target\generic_tests\source_not_null_sama_sama_pdf_pos_dimension.sql
+10:22:20.698374 [debug]: Finished rendering [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension [success]
+10:22:20.698631 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+10:22:20.698942 [debug]: Started analyzing test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension
+10:22:20.704678 [debug]: Finished analyzing [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en [success]
+10:22:20.704940 [info ]: Started running (3 nodes)
+10:22:20.705061 [info ]: Started running test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en
+10:22:20.705087 [debug]: Finished analyzing [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension [success]
+10:22:20.705353 [info ]: Started running test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension
+10:22:20.705395 [debug]: Finished analyzing [  0.01s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start [success]
+10:22:20.706424 [info ]: Finished analyzing [  0.01s] (3 nodes, 0 skipped, 0 errors)
+10:22:20.707182 [info ]: Started running test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start
+10:22:20.709099 [debug]: Writing runtime sql for node "test.sama_pos.source_not_null_sama_sama_pdf_pos_name_en.a7c19a466d"
+10:22:20.709823 [debug]: Writing runtime sql for node "test.sama_pos.source_not_null_sama_sama_pdf_pos_dimension.e56435d17c"
+10:22:20.710972 [debug]: Writing runtime sql for node "test.sama_pos.source_not_null_sama_sama_pdf_pos_week_start.ad62bdba82"
+10:22:20.718783 [debug]: DuckDB driver resolved: duckdb 1.5.4
+10:22:20.789330 [debug]: create_debug_span(...).entered() took 40.2µs
+10:22:20.789330 [debug]: create_debug_span(...).entered() took 19.7µs
+10:22:20.789330 [debug]: create_debug_span(...).entered() took 40.8µs
+10:22:20.790960 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 302.4µs
+10:22:20.790961 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 302µs
+10:22:20.790962 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 303.3µs
+10:22:20.790976 [debug]: reader.schema() took 2.4µs
+10:22:20.790977 [debug]: reader.schema() took 2.1µs
+10:22:20.790980 [debug]: reader.schema() took 3.9µs
+10:22:20.791098 [debug]: batch-consume loop (for res in reader) took 102.8µs
+10:22:20.791105 [debug]: batch-consume loop (for res in reader) took 118.3µs
+10:22:20.791107 [debug]: batch-consume loop (for res in reader) took 121.4µs
+10:22:20.791123 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.7689ms
+10:22:20.791131 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.7695ms
+10:22:20.791151 [debug]: concat_batches + normalize_result_column_names took 11.7µs
+10:22:20.791151 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.7986ms
+10:22:20.791152 [debug]: concat_batches + normalize_result_column_names took 19.9µs
+10:22:20.791165 [debug]: record_current_span_status_from_attrs took 6.6µs
+10:22:20.791169 [debug]: record_current_span_status_from_attrs took 2.9µs
+10:22:20.791171 [debug]: concat_batches + normalize_result_column_names took 5.2µs
+10:22:20.791179 [debug]: Query executed on node test.sama_pos.source_not_null_sama_sama_pdf_pos_week_start.ad62bdba82:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.source_not_null_sama_sama_pdf_pos_week_start.ad62bdba82", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select week_start
+from "sama_pos"."raw"."sama_pdf_pos"
+where week_start is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+10:22:20.791181 [debug]: Query executed on node test.sama_pos.source_not_null_sama_sama_pdf_pos_dimension.e56435d17c:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.source_not_null_sama_sama_pdf_pos_dimension.e56435d17c", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select dimension
+from "sama_pos"."raw"."sama_pdf_pos"
+where dimension is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+10:22:20.791188 [debug]: record_current_span_status_from_attrs took 1.9µs
+10:22:20.791210 [debug]: drop(query_span_guard) (span exit/export) took 32.1µs
+10:22:20.791208 [debug]: Query executed on node test.sama_pos.source_not_null_sama_sama_pdf_pos_name_en.a7c19a466d:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.source_not_null_sama_sama_pdf_pos_name_en.a7c19a466d", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select name_en
+from "sama_pos"."raw"."sama_pdf_pos"
+where name_en is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+10:22:20.791212 [debug]: drop(query_span_guard) (span exit/export) took 38µs
+10:22:20.791245 [debug]: drop(query_span_guard) (span exit/export) took 40.9µs
+10:22:20.792463 [info ]: Finished running [  0.09s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_name_en [pass]
+10:22:20.792768 [info ]:     Passed test  source_not_null_sama_sama_pdf_pos_name_en [2 of 3 in 0.10s]
+10:22:20.793266 [info ]: Finished running [  0.09s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_week_start [pass]
+10:22:20.793523 [info ]:     Passed test  source_not_null_sama_sama_pdf_pos_week_start [1 of 3 in 0.10s]
+10:22:20.794004 [info ]: Finished running [  0.09s] test main_dbt_test__audit.source_not_null_sama_sama_pdf_pos_dimension [pass]
+10:22:20.794241 [info ]: Finished running [  0.09s] (3 nodes, 0 skipped, 0 errors)
+10:22:20.794621 [info ]:     Passed test  source_not_null_sama_sama_pdf_pos_dimension [3 of 3 in 0.10s]
+10:22:21.878090 [info ]: New version available 2.0.13 (run `dbt system update`)
+10:22:22.027448 [info ]: 
+==================== Execution Summary =====================
+Finished 'build' with 1 warning for target 'dev' [2.0s]
+Processed: 3 tests
+Summary: 3 total | 3 success
+==================== 2026-11-28T10:30:58.318333Z | 01a221b5-47ff-7d80-b89b-6a30414e6a99 ====================
+10:30:58.318597 [info ]: dbt 2.0.12
+10:30:58.319324 [info ]: Started loading project
+10:30:58.327694 [info ]: Loading profiles.yml
+10:30:58.367149 [debug]:    Started loading packages
+10:30:58.379587 [debug]:     Loaded [  0.01s] packages
+10:30:58.384169 [info ]: Finished loading project [  0.06s]
+10:30:58.385914 [info ]: Started parsing (2 nodes)
+10:30:58.437432 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+10:30:58.438670 [debug]:    Started building model nodes
+10:30:58.438696 [debug]:   Finished [  0.00s] building model nodes
+10:30:58.438787 [debug]:    Started building model nodes
+10:30:58.438819 [debug]:   Finished [  0.00s] building model nodes
+10:30:58.439709 [debug]:    Started resolving data tests
+10:30:58.439792 [debug]:   Finished [  0.00s] resolving data tests
+10:30:58.440236 [debug]:    Started resolving data tests
+10:30:58.440304 [debug]:   Finished [  0.00s] resolving data tests
+10:30:58.440072 [debug]: Finished parsing target\inline_e722fc47.sql [  0.00s]
+10:30:58.440430 [debug]:    Started building model nodes
+10:30:58.441146 [debug]:   Finished [  0.00s] building model nodes
+10:30:58.441844 [debug]:    Started resolving data tests
+10:30:58.441891 [debug]:   Finished [  0.00s] resolving data tests
+10:30:58.451763 [debug]:    Started building model nodes
+10:30:58.451790 [debug]:   Finished [  0.00s] building model nodes
+10:30:58.452403 [debug]:    Started resolving data tests
+10:30:58.454206 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_dimension.sql [  0.00s]
+10:30:58.455404 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_name_en.sql [  0.00s]
+10:30:58.456894 [debug]: Finished parsing target\generic_tests\source_not_null_sama_sama_pdf_pos_week_start.sql [  0.00s]
+10:30:58.458770 [debug]:   Finished [  0.01s] resolving data tests
+10:30:58.459536 [debug]:    Started typechecking macros
+10:30:58.802426 [debug]:   Finished [  0.34s] typechecking macros
+10:30:58.803060 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.sama_pos.intermediate
+- models.sama_pos.marts
+- models.sama_pos.staging
+10:30:58.804193 [info ]: Finished parsing [  0.42s] (2 nodes, 0 skipped, 0 errors)
+10:30:58.807539 [info ]: Started scheduling
+10:30:58.807803 [info ]: Finished scheduling [  0.00s]
+10:30:58.815586 [info ]: Started building task graph
+10:30:58.816229 [info ]: Finished building task graph [  0.00s]
+10:30:58.974395 [info ]: Started rendering (1 nodes)
+10:30:58.974553 [info ]: Started model main.inline
+10:30:58.974574 [debug]: Started rendering model main.inline
+10:30:58.982319 [debug]: Compiled SQL for node model..inline at target\compiled\target\inline_e722fc47.sql
+10:30:58.982513 [debug]: Finished rendering [  0.01s] model main.inline [success]
+10:30:58.982765 [info ]: Finished rendering [  0.01s] (1 nodes, 0 skipped, 0 errors)
+10:30:58.983166 [info ]: Started analyzing (1 nodes)
+10:30:58.983317 [debug]: Started analyzing model main.inline
+10:30:58.994035 [debug]: Finished analyzing [  0.01s] model main.inline [success]
+10:30:58.994471 [info ]: Finished analyzing [  0.01s] (1 nodes, 0 skipped, 0 errors)
+10:30:58.994941 [info ]: Started running (1 nodes)
+10:30:58.995243 [info ]: Started running model main.inline
+10:30:59.002298 [debug]: DuckDB driver resolved: duckdb 1.5.4
+10:30:59.084934 [debug]: Query executed on node unknown:
+
+  
+  select 'kapsarc_pos' as t, count(*) as n from raw.kapsarc_pos union all select 'sama_pdf_pos', count(*) from raw.sama_pdf_pos union all select 'sama_pdf_pos_all', count(*) from raw.sama_pdf_pos_all
+  
+  limit 10
+
+10:30:59.085954 [info ]: [34m[1mQuery[0m [1mshow_sql_operation_inline[0m
+┌──────────────────┬───────┐
+│[1m t                [0m┆[1m n     [0m│
+╞══════════════════╪═══════╡
+│ kapsarc_pos      ┆ 31262 │
+│ sama_pdf_pos     ┆ 4860  │
+│ sama_pdf_pos_all ┆ 17712 │
+└──────────────────┴───────┘
+3 rows.
+10:30:59.086510 [info ]: Finished running [  0.09s] model main.inline [success]
+10:30:59.086759 [info ]: Finished running [  0.09s] (1 nodes, 0 skipped, 0 errors)
+10:30:59.087178 [info ]:  Succeeded model main.inline (ephemeral) [1 of 1 in 0.11s]
+10:30:59.874732 [info ]: New version available 2.0.13 (run `dbt system update`)
+10:31:00.064855 [info ]: 
+==================== Execution Summary =====================
+Finished 'show' with 1 warning for target 'dev' [1.7s]

@@ -210,6 +210,18 @@ python extract\sama_pos.py load</code></pre></div>
 <tr><td><code>load</code></td><td>بيحمّل الـ CSVs في DuckDB جوه schema اسمها <code>raw</code>.</td><td><code>raw.kapsarc_pos</code><br><code>raw.sama_pdf_pos</code><br><code>raw.sama_pdf_pos_all</code></td></tr>
 </tbody></table></div>
 <div class="note ok"><strong>راجع بعد <code>parse</code>:</strong> أي تقرير طلع منه 0 صفوف في <code>sama_pos_parse_log.csv</code> معناه إن شكله مختلف، والـ max gap في الفحوص المفروض يبقى قريب من صفر.</div>
+<h3>التحقق بعد <code>load</code>: قبل أي ملف dbt</h3>
+<p>الأمرين دول بيكلموا DuckDB مباشرة عن طريق <code>information_schema</code>، فمش محتاجين ملف sources. الأول بيتأكد إن الجداول وصلت، والتاني إنها مش فاضية.</p>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline "select table_schema, table_name from information_schema.tables" --limit 20</code></pre></div>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline "select 'kapsarc_pos' as t, count(*) as n from raw.kapsarc_pos union all select 'sama_pdf_pos', count(*) from raw.sama_pdf_pos union all select 'sama_pdf_pos_all', count(*) from raw.sama_pdf_pos_all"</code></pre></div>
+<div class="note ok"><strong>ملف <code>_source.yml</code> مش شرط عشان الداتا تتقري.</strong> تقدر تقرا <code>raw.sama_pdf_pos</code> بالاسم مباشرة. الملف موجود عشان تستدعي الجداول بـ <code>source()</code> في الـ staging وباقي الـ models، وعشان dbt يرسم الـ lineage، ويشغّل الاختبارات على البيانات الخام.</div>
+<h3>الترتيب الكامل</h3>
+<ol class="steps">
+<li><code>load</code>: الداتا في <code>raw</code></li>
+<li><code>information_schema</code>: الجداول موجودة وفيها صفوف</li>
+<li><code>models/staging/_source.yml</code>: تعريف المصادر</li>
+<li><code>source()</code> في <code>dbt show</code> والـ staging models، وبعدين <code>ref()</code> بين الـ models</li>
+</ol>
 </div></section>
 
 <section id="map" class="band"><div class="wrap">
