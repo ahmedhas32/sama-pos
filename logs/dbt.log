@@ -145,3 +145,151 @@ select 1 as id
 06:15:27.086217 [info ]: 
 ==================== Execution Summary =====================
 Finished 'debug' successfully for target 'dev' [2.0s]
+==================== 2026-11-28T09:23:50.686508Z | 01a22177-d310-7df2-81a6-95dc9ec17f9d ====================
+09:23:50.687922 [info ]: dbt 2.0.12
+09:23:50.694903 [info ]: Started loading project
+09:23:50.712391 [info ]: Loading profiles.yml
+09:23:50.753410 [debug]:    Started loading packages
+09:23:50.766230 [debug]:     Loaded [  0.01s] packages
+09:23:50.779119 [info ]: Finished loading project [  0.08s]
+09:23:50.782184 [info ]: Started parsing (1 nodes)
+09:23:50.837302 [debug]:    Started building model nodes
+09:23:50.837543 [debug]:    Started building model nodes
+09:23:50.837686 [debug]:    Started building model nodes
+09:23:50.838044 [debug]:   Finished [  0.00s] building model nodes
+09:23:50.838044 [debug]:   Finished [  0.00s] building model nodes
+09:23:50.838047 [debug]:   Finished [  0.00s] building model nodes
+09:23:50.838747 [debug]:    Started resolving data tests
+09:23:50.838805 [debug]:   Finished [  0.00s] resolving data tests
+09:23:50.838810 [debug]:    Started resolving data tests
+09:23:50.838842 [debug]:   Finished [  0.00s] resolving data tests
+09:23:50.838939 [debug]:    Started resolving data tests
+09:23:50.838973 [debug]:   Finished [  0.00s] resolving data tests
+09:23:50.911396 [debug]: Finished parsing target\inline_337c3262.sql [  0.07s]
+09:23:50.912347 [debug]:    Started building model nodes
+09:23:50.941328 [debug]:   Finished [  0.03s] building model nodes
+09:23:50.942018 [debug]:    Started resolving data tests
+09:23:50.942074 [debug]:   Finished [  0.00s] resolving data tests
+09:23:50.945250 [debug]:    Started typechecking macros
+09:23:51.224890 [debug]:   Finished [  0.28s] typechecking macros
+09:23:51.227165 [error]: [DependencyNotFound (dbt1048)]: Source 'sama_pos.sama_pos' not found in project. Searched for '.sama_pos.sama_pos, sama_pos.sama_pos.sama_pos, sama_pos.sama_pos'
+  --> inline_337c3262.sql:1:15
+09:23:51.227819 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.sama_pos.intermediate
+- models.sama_pos.marts
+- models.sama_pos.staging
+09:23:51.229127 [info ]: Finished parsing [  0.45s] (1 nodes, 0 skipped, 0 errors)
+09:23:52.453876 [info ]: New version available 2.0.13 (run `dbt system update`)
+09:23:52.581072 [info ]: 
+==================== Execution Summary =====================
+Finished 'show' with 1 warning and 1 error for target 'dev' [1.9s]
+==================== 2026-11-28T09:24:34.699355Z | 01a22178-7efd-7a80-b4c5-d13dbd49523d ====================
+09:24:34.699636 [info ]: dbt 2.0.12
+09:24:34.700678 [info ]: Started loading project
+09:24:34.709601 [info ]: Loading profiles.yml
+09:24:34.747512 [debug]:    Started loading packages
+09:24:34.758777 [debug]:     Loaded [  0.01s] packages
+09:24:34.762728 [info ]: Finished loading project [  0.06s]
+09:24:34.763810 [info ]: Started parsing (1 nodes)
+09:24:34.823487 [debug]:    Started building model nodes
+09:24:34.823531 [debug]:   Finished [  0.00s] building model nodes
+09:24:34.824233 [debug]:    Started building model nodes
+09:24:34.824260 [debug]:   Finished [  0.00s] building model nodes
+09:24:34.824283 [debug]:    Started building model nodes
+09:24:34.824298 [debug]:   Finished [  0.00s] building model nodes
+09:24:34.824640 [debug]:    Started resolving data tests
+09:24:34.824696 [debug]:   Finished [  0.00s] resolving data tests
+09:24:34.825182 [debug]:    Started resolving data tests
+09:24:34.825234 [debug]:   Finished [  0.00s] resolving data tests
+09:24:34.825374 [debug]:    Started resolving data tests
+09:24:34.825416 [debug]:   Finished [  0.00s] resolving data tests
+09:24:34.826128 [debug]: Finished parsing target\inline_18f9b885.sql [  0.00s]
+09:24:34.826866 [debug]:    Started building model nodes
+09:24:34.827774 [debug]:   Finished [  0.00s] building model nodes
+09:24:34.828429 [debug]:    Started resolving data tests
+09:24:34.828469 [debug]:   Finished [  0.00s] resolving data tests
+09:24:34.829448 [debug]:    Started typechecking macros
+09:24:35.065610 [debug]:   Finished [  0.24s] typechecking macros
+09:24:35.065723 [error]: [DependencyNotFound (dbt1048)]: Source 'sama_pos.sama_pos' not found in project. Searched for '.sama_pos.sama_pos, sama_pos.sama_pos.sama_pos, sama_pos.sama_pos'
+  --> inline_18f9b885.sql:1:15
+09:24:35.066399 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.sama_pos.intermediate
+- models.sama_pos.marts
+- models.sama_pos.staging
+09:24:35.068186 [info ]: Finished parsing [  0.30s] (1 nodes, 0 skipped, 0 errors)
+09:24:35.582744 [info ]: New version available 2.0.13 (run `dbt system update`)
+09:24:35.690163 [info ]: 
+==================== Execution Summary =====================
+Finished 'show' with 1 warning and 1 error for target 'dev' [990ms]
+==================== 2026-11-28T09:25:43.091079Z | 01a22179-8a26-7630-8e2f-be5cfe55ba0a ====================
+09:25:43.091311 [info ]: dbt 2.0.12
+09:25:43.091981 [info ]: Started loading project
+09:25:43.101056 [info ]: Loading profiles.yml
+09:25:43.102832 [info ]: Finished loading project [  0.01s]
+09:25:43.103184 [info ]: Started debugging
+09:25:43.103506 [info ]: Debugging profile: dev
+09:25:43.103786 [info ]: Debugging dbt version: 2.0.12
+09:25:43.103996 [info ]: Debugging platform: windows x86_64 (windows)
+09:25:43.104244 [info ]: Debugging adapter type: duckdb (remote)
+09:25:43.362360 [info ]: Debugging dependencies:
+  git: OK
+09:25:43.363244 [info ]: Debugging connection:
+  "path": "sama_pos.duckdb"
+09:25:43.371890 [debug]: DuckDB driver resolved: duckdb 1.5.4
+09:25:43.719280 [debug]: borrow_tlocal_connection() took 354.4325ms
+09:25:43.720948 [debug]: create_debug_span(...).entered() took 60.9µs
+09:25:43.728055 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 2.8382ms
+09:25:43.728079 [debug]: reader.schema() took 7.9µs
+09:25:43.728117 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 7.1551ms
+09:25:43.728166 [debug]: concat_batches + normalize_result_column_names took 44.8µs
+09:25:43.728187 [debug]: record_current_span_status_from_attrs took 15.6µs
+09:25:43.728204 [debug]: Query executed on node unknown:
+select 1 as id
+09:25:43.728232 [debug]: drop(query_span_guard) (span exit/export) took 29.1µs
+09:25:43.728453 [debug]: adapter.execute() (full call, incl. adbc_execute_with_options) took 9.1518ms
+09:25:43.728564 [info ]: Debugging connection test: OK
+09:25:43.734373 [info ]: Debugged All checks passed!
+09:25:43.735199 [info ]: Finished debugging [  0.63s]
+09:25:44.562427 [info ]: New version available 2.0.13 (run `dbt system update`)
+09:25:44.679296 [info ]: 
+==================== Execution Summary =====================
+Finished 'debug' successfully for target 'dev' [1.6s]
+==================== 2026-11-28T09:35:00.045550Z | 01a22182-09c2-79f3-870a-220a77d86064 ====================
+09:35:00.778988 [info ]: 
+==================== Execution Summary =====================
+Finished 'internal' successfully [733ms]
+==================== 2026-11-28T09:35:02.410130Z | 01a22182-12fd-7d91-8a40-5859212c93bc ====================
+09:35:02.410415 [info ]: dbt 2.0.12
+09:35:02.411354 [info ]: Started loading project
+09:35:02.423349 [info ]: Loading profiles.yml
+09:35:02.425701 [info ]: Finished loading project [  0.01s]
+09:35:02.426069 [info ]: Started debugging
+09:35:02.426314 [info ]: Debugging profile: dev
+09:35:02.426559 [info ]: Debugging dbt version: 2.0.12
+09:35:02.426863 [info ]: Debugging platform: windows x86_64 (windows)
+09:35:02.427063 [info ]: Debugging adapter type: duckdb (remote)
+09:35:02.654020 [info ]: Debugging dependencies:
+  git: OK
+09:35:02.654494 [info ]: Debugging connection:
+  "path": "sama_pos.duckdb"
+09:35:02.662923 [debug]: DuckDB driver resolved: duckdb 1.5.4
+09:35:02.733650 [debug]: borrow_tlocal_connection() took 77.5331ms
+09:35:02.735107 [debug]: create_debug_span(...).entered() took 30.3µs
+09:35:02.735752 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 170.1µs
+09:35:02.735765 [debug]: reader.schema() took 3.3µs
+09:35:02.735786 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 668.9µs
+09:35:02.735824 [debug]: concat_batches + normalize_result_column_names took 33.1µs
+09:35:02.735836 [debug]: record_current_span_status_from_attrs took 7.6µs
+09:35:02.735844 [debug]: Query executed on node unknown:
+select 1 as id
+09:35:02.735874 [debug]: drop(query_span_guard) (span exit/export) took 32.9µs
+09:35:02.735952 [debug]: adapter.execute() (full call, incl. adbc_execute_with_options) took 2.2818ms
+09:35:02.736013 [info ]: Debugging connection test: OK
+09:35:02.741111 [info ]: Debugged All checks passed!
+09:35:02.741592 [info ]: Finished debugging [  0.32s]
+09:35:03.894605 [info ]: New version available 2.0.13 (run `dbt system update`)
+09:35:04.038763 [info ]: 
+==================== Execution Summary =====================
+Finished 'debug' successfully for target 'dev' [1.6s]
