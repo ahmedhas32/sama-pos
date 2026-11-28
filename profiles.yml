@@ -1,0 +1,7 @@
+sama_pos:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: sama_pos.duckdb
+      threads: 4

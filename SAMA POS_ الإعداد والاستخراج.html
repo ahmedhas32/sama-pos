@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMA POS: الإعداد والاستخراج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical runbook a colleague could follow cold
+   IDEA a pipeline schematic printed on the first page of an engineering handbook
+   PICTURE the 4-station pipeline (Python → CSV → DuckDB raw → dbt layers) drawn large
+   COLOUR pale pink ground band, ink, teal for the path, claret for warnings
+   TYPE IBM Plex Sans Arabic + JetBrains Mono
+   LAYOUT title + conclusion, full-width pipeline under it; on phone the stations stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--band:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#efe8e4);--mute:light-dark(#5b5552,#a99f9a);--teal:light-dark(#0d7680,#4fb3bc);--claret:light-dark(#990f3d,#e36b92);--rule:light-dark(#e6d6d1,#3a302c);--panel:light-dark(#fbf3f1,#1f1917);--code:light-dark(#f6f1ef,#1b1716)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1080px;margin-inline:auto}
+header.band{background:var(--band)}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.15;margin:0 0 12px;font-weight:700;text-wrap:balance}
+.lede{font-size:18px;max-width:62ch;margin:0 0 28px}
+h2{font-size:26px;line-height:1.3;margin:0 0 6px}
+h3{font-size:18px;margin:26px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:68ch}
+section{border-top:1px solid var(--rule)}
+p,li{max-width:72ch}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}
+:not(pre)>code{background:var(--code);padding:1px 5px;border-radius:4px;direction:ltr;unicode-bidi:isolate}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+.st{position:relative;background:var(--bg);border:2px solid var(--ink);padding:16px 14px 18px;margin-inline-end:28px}
+.st:last-child{margin-inline-end:0}
+.st:not(:last-child)::after{content:"";position:absolute;top:50%;inset-inline-end:-30px;width:28px;height:3px;background:var(--teal)}
+.st:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 6px);inset-inline-end:-31px;border:7px solid transparent;border-inline-end:0;border-inline-start:9px solid var(--teal)}
+.st b{display:block;font-size:19px;line-height:1.3}
+.st .tool{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--teal);direction:ltr;display:block;text-align:right}
+.st ul{margin:8px 0 0;padding-inline-start:18px;font-size:14px;line-height:1.55}
+.st.dbt{background:var(--teal);color:#fff;border-color:var(--teal)}
+.st.dbt .tool{color:#d9f3f5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-inline-end:6px;vertical-align:-1px;border:2px solid var(--ink)}
+.legend span.d::before{background:var(--teal);border-color:var(--teal)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--band);outline:none}
+@media(max-width:900px){nav.toc{position:static}}
+.code{position:relative;margin:10px 0 18px}
+pre{overflow-x:auto;margin:0;background:var(--code);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace;text-align:left}
+pre code{font-size:inherit;overflow-wrap:normal}
+.cp{position:absolute;top:8px;left:8px;font:600 13px "IBM Plex Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:6px 12px;min-height:36px;cursor:pointer}
+.cp:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:52px;margin-bottom:8px;max-width:none}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.note{border-inline-start:4px solid var(--claret);background:var(--panel);padding:12px 16px;margin:14px 0;max-width:72ch}
+.ok{border-inline-start-color:var(--teal)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td code{white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.dec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.dec:last-child{border-bottom:0}
+.dec h3{margin-top:0}
+.dec .why{font-weight:600;color:var(--teal)}
+details{border:1px solid var(--rule);border-radius:8px;padding:0 16px;background:var(--panel)}
+summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:780px){.pipe{grid-template-columns:minmax(0,1fr)}.st{margin-inline-end:0;margin-bottom:28px}.st:last-child{margin-bottom:0}.st:not(:last-child)::after{top:auto;bottom:-27px;inset-inline-end:auto;right:50%;width:3px;height:26px}.st:not(:last-child)::before{top:auto;bottom:-31px;inset-inline-end:auto;right:calc(50% - 6px);border:7px solid transparent;border-bottom:0;border-top:9px solid var(--teal);transform:none}.two,.dec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>مشروع SAMA POS: الإعداد والاستخراج</h1>
+<p class="lede">المشروع كله بيشتغل على جهازك، من غير Snowflake ولا حساب dbt. Python بينزّل بيانات نقاط البيع من ساما وKAPSARC ويحمّلها في DuckDB، وبعدها dbt بيعمل كل التحويلات.</p>
+<div class="pipe" aria-label="مراحل المشروع">
+ <div class="st"><b>الاستخراج</b><span class="tool">extract/sama_pos.py</span><ul><li>KAPSARC: التاريخ القديم</li><li>321 تقرير PDF من ساما</li></ul></div>
+ <div class="st"><b>ملفات CSV</b><span class="tool">data/raw/</span><ul><li>صف لكل نشاط × أسبوع</li><li>ملف المراجعات والفحوص</li></ul></div>
+ <div class="st"><b>DuckDB raw</b><span class="tool">sama_pos.duckdb</span><ul><li>كل الأعمدة نصوص</li><li>جاهزة كـ sources</li></ul></div>
+ <div class="st dbt"><b>طبقات dbt</b><span class="tool">staging → marts</span><ul><li>توحيد الأنواع والتواريخ</li><li>mapping والاختبارات</li></ul></div>
+</div>
+<div class="legend"><span>Python (برّه dbt)</span><span class="d">dbt (التحويل)</span></div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+<a href="#setup">الإعداد</a><a href="#dirs">الفولدرات</a><a href="#run">التشغيل</a><a href="#map">تصور الكود</a><a href="#walk">شرح الكود</a><a href="#code">الكود الكامل</a><a href="#next">الخطوة الجاية</a>
+</div></nav>
+
+<main>
+<section id="setup" class="band"><div class="wrap">
+<h2>الإعداد من غير حساب dbt ولا Snowflake</h2>
+<p class="sub">dbt v2 جاي معاه DuckDB adapter جاهز، فمش محتاج warehouse ولا حساب ولا تثبيت adapter منفصل. الحساب المجاني على dbt platform بيفتح مميزات زيادة في إضافة VS Code، بس مش ضروري.</p>
+<div class="note"><strong>ماتستخدمش <code>dbt init</code>.</strong> الأمر بيختار أول profile موجود عندك، وهو jaffle_shop على Snowflake، فبيحاول يتصل بيه ويفشل. اعمل الملفين بإيدك بدله.</div>
+<ol class="steps">
+<li><strong>اعمل فولدر المشروع برّه أي repo تاني</strong>، مش جوه travelpac. التفاصيل في قسم الفولدرات.</li>
+<li><strong>اعمل <code>dbt_project.yml</code> و<code>profiles.yml</code> من الـ terminal جوه الفولدر.</strong> كده الملفات بتتحفظ في المكان الصح وبالاسم الصح.
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>@&quot;
+name: sama_pos
+version: &quot;1.0.0&quot;
+profile: sama_pos
+
+model-paths: [&quot;models&quot;]
+seed-paths: [&quot;seeds&quot;]
+macro-paths: [&quot;macros&quot;]
+test-paths: [&quot;tests&quot;]
+analysis-paths: [&quot;analyses&quot;]
+clean-targets: [&quot;target&quot;]
+
+models:
+  sama_pos:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+&quot;@ | Set-Content -Encoding ascii dbt_project.yml
+
+@&quot;
+sama_pos:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: sama_pos.duckdb
+      threads: 4
+&quot;@ | Set-Content -Encoding ascii profiles.yml</code></pre></div></li>
+<li><strong>افتح الفولدر في VS Code</strong> من <em>File</em> ثم <em>Open Folder</em>، عشان أي ملف جديد يتحفظ جواه. واحفظ أي ملف مفتوح (<code>Ctrl+S</code>) قبل ما تشغّل dbt.</li>
+<li><strong>اتأكد من الإعداد:</strong>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt debug</code></pre></div>
+لازم يطلع <em>All checks passed</em>.</li>
+</ol>
+<h3>أخطاء قابلتنا وحلها</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>الرسالة</th><th>السبب</th><th>الحل</th></tr></thead>
+<tbody>
+<tr><td><code>The current dir is not a dbt project dir</code></td><td>مفيش <code>dbt_project.yml</code> في الفولدر الحالي: الـ copy فشل، أو الملف اتحفظ في مكان تاني، أو باسم <code>.yml.txt</code>.</td><td>شغّل <code>Get-ChildItem -Force</code> واعمل الملف بـ <code>Set-Content</code>.</td></tr>
+<tr><td><code>Your free trial has ended</code> (Snowflake)</td><td><code>dbt init</code> اختار profile jaffle_shop القديم.</td><td>استخدم <code>profiles.yml</code> اللي جوه المشروع ونوعه <code>duckdb</code>.</td></tr>
+<tr><td><code>the following arguments are required: cmd</code></td><td>السكريبت اتشغّل من زرار ▶ أو من notebook من غير أمر.</td><td>شغّله من الـ terminal ومعاه الأمر: <code>python extract\sama_pos.py parse</code>.</td></tr>
+<tr><td><code>DirectoryExist</code> من mkdir</td><td>الفولدر موجود أصلًا.</td><td>تجاهلها.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="dirs" class="band"><div class="wrap">
+<h2>هيكل الفولدرات: مشروع مستقل بـ repo لوحده</h2>
+<p class="sub">الاستخراج في <code>extract/</code>، والبيانات الخام في <code>data/</code>، وdbt في الفولدرات العادية بتاعته. والبيانات وقاعدة البيانات مابيترفعوش على GitHub.</p>
+<div class="two">
+<div><h3 style="margin-top:0">الشكل النهائي</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>sama_pos/
+├── dbt_project.yml          إعدادات المشروع
+├── profiles.yml             الاتصال بـ DuckDB (محلي)
+├── sama_pos.duckdb          قاعدة البيانات (لا تُرفع)
+├── extract/
+│   └── sama_pos.py          الاستخراج والتحميل
+├── data/                    (لا تُرفع)
+│   ├── pdf/                 تقارير ساما الأسبوعية
+│   └── raw/                 CSVs الناتجة
+├── seeds/
+│   └── activity_mapping.csv ربط الأنشطة الجديدة بالقطاعات القديمة
+├── models/
+│   ├── staging/
+│   ├── intermediate/
+│   └── marts/
+├── analyses/  macros/  tests/</code></pre></div></div>
+<div><h3 style="margin-top:0">إنشاء الفولدرات</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>cd C:\Users\user\Downloads
+mkdir sama_pos
+cd sama_pos
+mkdir models\staging, models\intermediate, models\marts, seeds, extract, data, analyses, macros, tests</code></pre></div>
+<h3>ملف <code>.gitignore</code></h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>target/
+logs/
+dbt_packages/
+data/
+*.duckdb
+*.duckdb.wal
+.venv/
+__pycache__/</code></pre></div></div>
+</div>
+<h3>Git</h3>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>git init
+git add .
+git commit -m &quot;init sama_pos project&quot;
+# بعد إنشاء repo فاضي على GitHub:
+git remote add origin https://github.com/ahmedhas32/sama-pos.git
+git branch -M main
+git push -u origin main</code></pre></div>
+<p class="sub">اسم الـ repo في المثال افتراضي، فغيّره للاسم اللي هتعمله.</p>
+</div></section>
+
+<section id="run" class="band"><div class="wrap">
+<h2>تشغيل الاستخراج: أربع أوامر بالترتيب</h2>
+<p class="sub">من جذر المشروع. التحميل بياخد كام دقيقة، لأن فيه ثانية انتظار بين كل ملف والتاني عشان مانضغطش على موقع ساما.</p>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>python -m pip install requests pdfplumber pandas duckdb
+python extract\sama_pos.py kapsarc
+python extract\sama_pos.py download
+python extract\sama_pos.py parse
+python extract\sama_pos.py load</code></pre></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>الأمر</th><th>بيعمل إيه</th><th>الناتج</th></tr></thead>
+<tbody>
+<tr><td><code>kapsarc</code></td><td>بينزّل نسخة KAPSARC المنظمة (التاريخ القديم بالقطاعات القديمة).</td><td><code>data/raw/kapsarc_pos_raw.csv</code></td></tr>
+<tr><td><code>download</code></td><td>بيلف على صفحات ساما ويجمع لينكات الـ PDFs وينزّلها، وبيتخطى اللي نزل قبل كده.</td><td><code>data/pdf/*.pdf</code></td></tr>
+<tr><td><code>parse</code></td><td>بيحوّل كل PDF لصفوف: نشاط أو مدينة × أسبوع × عدد × قيمة.</td><td><code>sama_pos_long.csv</code> (بعد إزالة التكرار)<br><code>sama_pos_long_all.csv</code> (كل الصفوف)<br><code>sama_pos_revisions.csv</code><br><code>sama_pos_checks.csv</code><br><code>sama_pos_parse_log.csv</code></td></tr>
+<tr><td><code>load</code></td><td>بيحمّل الـ CSVs في DuckDB جوه schema اسمها <code>raw</code>.</td><td><code>raw.kapsarc_pos</code><br><code>raw.sama_pdf_pos</code><br><code>raw.sama_pdf_pos_all</code></td></tr>
+</tbody></table></div>
+<div class="note ok"><strong>راجع بعد <code>parse</code>:</strong> أي تقرير طلع منه 0 صفوف في <code>sama_pos_parse_log.csv</code> معناه إن شكله مختلف، والـ max gap في الفحوص المفروض يبقى قريب من صفر.</div>
+</div></section>
+
+<section id="map" class="band"><div class="wrap">
+<h2>تصور الكود: من صفحة ساما لحد DuckDB</h2>
+<p class="sub">الترتيب اللي الكود بيمشي بيه، خطوة بخطوة.</p>
+<ol class="steps">
+<li><strong><code>cmd_kapsarc</code>:</strong> أول وأسهل خطوة، تحميل نسخة KAPSARC المنظمة. ومستقلة عن باقي الخطوات.</li>
+<li><strong><code>links_from_listing_html</code>:</strong> بندوّر على لينكات التقارير في صفحة مؤسسة النقد، كل صفحة لوحدها. كل صفحة بترجّع حاجتين: لينكات الـ PDFs اللي فيها (10 في الصفحة)، ولينك الصفحة اللي بعدها (<code>NextHref</code>).</li>
+<li><strong><code>collect_links</code>:</strong> بتعمم الخطوة 2، فتفتح الصفحة، وتاخد لينكاتها، وتروح على <code>NextHref</code>. واللفّة بتقف في 3 حالات: لو مافيش <code>NextHref</code>، أو لو الصفحة اتفتحت قبل كده، أو لو وصلت لـ 100 صفحة، ودي حد أمان بس.</li>
+<li><strong><code>parse_pdf</code>:</strong> لما يبقى عندنا التقارير كاملة، بنمسكهم تقرير تقرير ونستخرج منهم الصفوف: نشاط أو مدينة × أسبوع، وفي كل صف عدد العمليات والقيمة.</li>
+<li><strong><code>cmd_parse</code>:</strong> بتدمج صفوف كل التقارير في ملف واحد، وبتشيل التكرار (آخر تقرير هو المرجع)، وبتطلّع ملف المراجعات وفحص sum-of-parts وسجل التقارير.</li>
+<li><strong><code>cmd_load</code>:</strong> بتحمّل الـ CSVs في DuckDB جوه schema اسمها <code>raw</code>، وكده تبقى جاهزة كـ sources لـ dbt.</li>
+</ol>
+<h3>خريطة الأوامر والدوال</h3>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>kapsarc   → تحميل KAPSARC (مستقل عن الباقي)
+download  → collect_links → links_from_listing_html (لكل صفحة)
+          → تنزيل الـ PDFs
+parse     → لكل PDF: parse_pdf → parse_text → detect_section / parse_weeks / split_row
+          → دمج + dedup + revisions + checks + log
+load      → CSVs → DuckDB (raw)</code></pre></div>
+</div></section>
+
+<section id="walk" class="band"><div class="wrap">
+<h2>شرح الكود: ست قرارات لازم تعرف تدافع عنها</h2>
+<p class="sub">تفاصيل الـ regex والـ argparse والـ error handling تقدر تعدّي عليها. اللي تحت ده هو اللي هتتسأل عنه.</p>
+
+<div class="dec"><div><h3>1. اللينكات مش في الـ HTML</h3><p>موقع ساما SharePoint. لينكات الـ PDFs محطوطة جوه object جافاسكريبت اسمه <code>WPQ1ListData</code>، مش كـ <code>href</code> عادي، و10 بس في كل صفحة من أصل 321. علشان كده أول نسخة من السكريبت مالقتش حاجة.</p><p class="why">القرار: نقرا <code>FileRef</code> من الـ object، ونمشي ورا <code>NextHref</code> لحد ما الصفحات تخلص.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>refs = re.findall(r&#x27;&quot;FileRef&quot;\s*:\s*&quot;([^&quot;]+?\.pdf)&quot;&#x27;, html)   # اللينكات من WPQ1ListData
+m = re.search(r&#x27;&quot;NextHref&quot;\s*:\s*&quot;([^&quot;]+)&quot;&#x27;, html)            # لينك الصفحة التالية
+# collect_links: افتح صفحة ← 10 لينكات ← NextHref ← كرر لحد ما تخلص</code></pre></div></div></div>
+
+<div class="dec"><div><h3>2. تحليل كل سطر من الآخر</h3><p>كل صف في التقرير عبارة عن اسم النشاط بالعربي والإنجليزي، وبعده 4 أسابيع، لكل أسبوع عدد وقيمة، وفي الآخر نسبتين تغير. فالسطر الصح لازم يخلص بـ 10 أرقام بالظبط.</p><p class="why">القرار: نعد الأرقام من آخر السطر، وأي رقم زيادة جوه الاسم يفضل جزء من الاسم.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code># &quot;Transportation 7,166 1,032,893 6,401 981,020 6,820 1,167,294 7,047 1,128,721 3.3 -3.3&quot;
+#  الاسم          ← 4 أسابيع × (عدد، قيمة) = 8 أرقام ← + 2 نسبة تغير
+expected = 2 * n_weeks + 2</code></pre></div></div></div>
+
+<div class="dec"><div><h3>3. نفس الأسبوع في 4 تقارير</h3><p>كل تقرير بيعرض آخر 4 أسابيع، فكل أسبوع بيتكرر في 4 تقارير متتالية.</p><p class="why">القرار: آخر تقرير اتنشر هو المرجع، لأنه بيشمل أي تعديل عملته ساما بعد النشر الأول.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>df[&quot;report_date&quot;] = df.groupby(&quot;source_file&quot;)[&quot;week_end&quot;].transform(&quot;max&quot;)
+key = [&quot;dimension&quot;, &quot;name_en&quot;, &quot;week_start&quot;]
+df = df.sort_values(&quot;report_date&quot;)
+latest = df.drop_duplicates(key, keep=&quot;last&quot;)    # آخر تقرير نُشر هو المرجع
+first  = df.drop_duplicates(key, keep=&quot;first&quot;)   # أول نشر، للمقارنة</code></pre></div></div></div>
+
+<div class="dec"><div><h3>4. ساما بتعدّل أرقامها</h3><p>لو قيمة أسبوع اتغيرت بين أول نشر وآخر نشر، يبقى ده تعديل. ودي معلومة بيزنس: الأرقام الأسبوعية الأولية مش نهائية، وأي حد بيبني عليها قرار لازم يعرف ده.</p><p class="why">القرار: نحفظ التعديلات في ملف لوحده بدل ما نمسحها بصمت.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>rev = first.merge(latest, on=key, suffixes=(&quot;_first&quot;, &quot;_latest&quot;))
+rev = rev[(rev.n_transactions_k_first != rev.n_transactions_k_latest) |
+          (rev.value_k_sar_first != rev.value_k_sar_latest)]</code></pre></div></div></div>
+
+<div class="dec"><div><h3>5. هل الـ parsing وقّع حاجة؟</h3><p>كل تقرير فيه صف Total. لو مجموع الأنشطة اللي قريناها مختلف عن الـ Total، يبقى فيه نشاط ماتقراش أو اتقرا غلط.</p><p class="why">القرار: فحص sum-of-parts لكل تقرير وكل أسبوع، وهيتحوّل بعد كده لـ dbt test.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>is_total = df.name_en.str.lower().eq(&quot;total&quot;)
+parts = df[~is_total].groupby([...])[[&quot;n_transactions_k&quot;,&quot;value_k_sar&quot;]].sum()
+tot   = df[is_total].groupby([...])[[&quot;n_transactions_k&quot;,&quot;value_k_sar&quot;]].first()
+chk[&quot;value_gap_pct&quot;] = 100 * (chk.value_k_sar_parts / chk.value_k_sar_total - 1)</code></pre></div></div></div>
+
+<div class="dec"><div><h3>6. التحميل كنصوص</h3><p>الأعمدة بتتحمّل في DuckDB كلها نصوص (<code>all_varchar</code>)، من غير ما DuckDB يخمّن نوعها.</p><p class="why">القرار: الأنواع بتتحدد في staging جوه dbt، فيبقى التحويل مكتوب ومتراجع ومتختبر، مش متخبي في خطوة التحميل.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>con.execute(f&quot;create or replace table raw.{table} as &quot;
+            f&quot;select * from read_csv_auto(?, header=true, all_varchar=true)&quot;, [str(f)])</code></pre></div></div></div>
+</div></section>
+
+<section id="code" class="band"><div class="wrap">
+<h2>الكود الكامل</h2>
+<p class="sub">النسخة الحالية من <code>extract/sama_pos.py</code>.</p>
+<details><summary>عرض <code>sama_pos.py</code> (346 سطر)</summary>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>&quot;&quot;&quot;
+SAMA Weekly Points-of-Sale (POS) extractor
+==========================================
+
+Four sub-commands:
+
+  python sama_pos.py kapsarc            # 1) download KAPSARC&#x27;s structured copy (history)
+  python sama_pos.py download           # 2) download SAMA weekly PDFs listed on SAMA&#x27;s POS page
+  python sama_pos.py parse              # 3) parse every PDF in data/pdf/ into tidy CSVs
+  python sama_pos.py load               # 4) load the CSVs into sama_pos.duckdb (schema raw)
+
+Outputs (data/raw/):
+  kapsarc_pos_raw.csv          KAPSARC export, untouched
+  sama_pos_long_all.csv        every row from every PDF (incl. overlapping weeks)
+  sama_pos_long.csv            one row per (dimension, name, week) - latest report wins
+  sama_pos_revisions.csv       weeks whose numbers changed between reports
+  sama_pos_checks.csv          sum-of-parts vs Total per report/section/week
+  sama_pos_parse_log.csv       rows parsed per PDF (0 rows = format not recognised)
+
+Requirements:  pip install requests pdfplumber pandas duckdb
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+import time
+from datetime import date, datetime
+from pathlib import Path
+from urllib.parse import urljoin
+
+_HERE = Path(__file__).resolve().parent
+BASE_DIR = _HERE.parent if _HERE.name == &quot;extract&quot; else _HERE   # project root
+DB_PATH = BASE_DIR / &quot;sama_pos.duckdb&quot;
+PDF_DIR = BASE_DIR / &quot;data&quot; / &quot;pdf&quot;
+RAW_DIR = BASE_DIR / &quot;data&quot; / &quot;raw&quot;
+
+KAPSARC_CSV = (
+    &quot;https://datasource.kapsarc.org/api/explore/v2.1/catalog/datasets/&quot;
+    &quot;point-of-sale-transactions-by-sector-and-city/exports/csv?delimiter=%2C&quot;
+)
+SAMA_LISTING_PAGES = [
+    &quot;https://www.sama.gov.sa/en-US/Statistics/Indices/Pages/POS.aspx&quot;,
+    &quot;https://www.sama.gov.sa/ar-sa/Statistics/Indices/Pages/POS.aspx&quot;,
+]
+HEADERS = {&quot;User-Agent&quot;: &quot;Mozilla/5.0 (personal research; POS time series)&quot;}
+
+MONTHS = {m: i for i, m in enumerate(
+    [&quot;jan&quot;, &quot;feb&quot;, &quot;mar&quot;, &quot;apr&quot;, &quot;may&quot;, &quot;jun&quot;, &quot;jul&quot;, &quot;aug&quot;, &quot;sep&quot;, &quot;oct&quot;, &quot;nov&quot;, &quot;dec&quot;], 1)}
+
+# &quot;08 Feb,26  -  14 Feb,26&quot;  /  &quot;1 Mar,26 - 7 Mar,26&quot;
+WEEK_RE = re.compile(
+    r&quot;(\d{1,2})\s*([A-Za-z]{3})\s*,\s*(\d{2})\s*-\s*(\d{1,2})\s*([A-Za-z]{3})\s*,\s*(\d{2})&quot;)
+# 1,032,893 | -3.3 | 12 | (8.0)
+NUM_RE = re.compile(r&quot;\(?-?\d[\d,]*(?:\.\d+)?\)?&quot;)
+ARABIC_RE = re.compile(r&quot;[؀-ۿ][؀-ۿ\s]*&quot;)
+ENGLISH_RE = re.compile(r&quot;[A-Za-z][A-Za-z&amp;,&#x27;./\-\s]*[A-Za-z.]|[A-Za-z]&quot;)
+
+
+# --------------------------------------------------------------------------- helpers
+def _d(day: str, mon: str, yy: str) -&gt; date:
+    return date(2000 + int(yy), MONTHS[mon.lower()], int(day))
+
+
+def parse_weeks(line: str) -&gt; list[tuple[date, date]]:
+    return [(_d(a, b, c), _d(d, e, f)) for a, b, c, d, e, f in WEEK_RE.findall(line)]
+
+
+def _num(tok: str) -&gt; float:
+    neg = tok.startswith(&quot;(&quot;) and tok.endswith(&quot;)&quot;)
+    v = float(tok.strip(&quot;()&quot;).replace(&quot;,&quot;, &quot;&quot;))
+    return -v if neg else v
+
+
+def split_row(line: str, n_weeks: int):
+    &quot;&quot;&quot;Return (label_text, numbers) if the line ends with 2*n_weeks + 2 numbers, else None.&quot;&quot;&quot;
+    expected = 2 * n_weeks + 2
+    tokens = line.split()
+    nums: list[str] = []
+    i = len(tokens) - 1
+    while i &gt;= 0 and NUM_RE.fullmatch(tokens[i]):
+        nums.append(tokens[i])
+        i -= 1
+    nums.reverse()
+    if len(nums) &lt; expected:
+        return None
+    nums = nums[-expected:]                     # numeric junk inside a label stays in the label
+    label = &quot; &quot;.join(tokens[: len(tokens) - expected]).strip()
+    if not re.search(r&quot;[A-Za-z؀-ۿ]&quot;, label):
+        return None
+    return label, [_num(t) for t in nums]
+
+
+def clean_en(label: str) -&gt; str:
+    parts = [p.strip(&quot; ,&quot;) for p in ENGLISH_RE.findall(label)]
+    return &quot; &quot;.join(p for p in parts if p).strip()
+
+
+def clean_ar(label: str) -&gt; str:
+    m = ARABIC_RE.findall(label)
+    return &quot; &quot;.join(x.strip() for x in m if x.strip())
+
+
+def detect_section(line: str, current: str | None) -&gt; str | None:
+    low = line.lower()
+    if re.search(r&quot;table\s*1\b|by\s+activit|by\s+sector&quot;, low):
+        return &quot;activity&quot;
+    if re.search(r&quot;table\s*2(\.\d)?\b|by\s+cit&quot;, low):
+        return &quot;city&quot;
+    stripped = low.strip()
+    if stripped in {&quot;activity&quot;, &quot;sector&quot;}:
+        return &quot;activity&quot;
+    if stripped == &quot;city&quot;:
+        return &quot;city&quot;
+    return current
+
+
+# --------------------------------------------------------------------------- parsing
+def parse_text(text_pages: list[str], source: str) -&gt; list[dict]:
+    rows: list[dict] = []
+    section: str | None = None
+    weeks: list[tuple[date, date]] = []
+    prev_line = &quot;&quot;
+    for page_no, text in enumerate(text_pages, 1):
+        for raw in text.splitlines():
+            line = raw.strip()
+            if not line:
+                continue
+            section = detect_section(line, section)
+            found = parse_weeks(line)
+            if len(found) &gt;= 2:
+                weeks = found
+                prev_line = line
+                continue
+            if not weeks or section is None:
+                prev_line = line
+                continue
+            hit = split_row(line, len(weeks))
+            if hit is None:
+                prev_line = line
+                continue
+            label, nums = hit
+            name_en = clean_en(label)
+            name_ar = clean_ar(label) or clean_ar(prev_line)
+            if not name_en:
+                prev_line = line
+                continue
+            for k, (ws, we) in enumerate(weeks):
+                rows.append({
+                    &quot;source_file&quot;: source,
+                    &quot;page&quot;: page_no,
+                    &quot;dimension&quot;: section,
+                    &quot;name_en&quot;: name_en,
+                    &quot;name_ar&quot;: name_ar,
+                    &quot;week_start&quot;: ws.isoformat(),
+                    &quot;week_end&quot;: we.isoformat(),
+                    &quot;n_transactions_k&quot;: nums[2 * k],
+                    &quot;value_k_sar&quot;: nums[2 * k + 1],
+                })
+            prev_line = line
+    return rows
+
+
+def parse_pdf(path: Path) -&gt; list[dict]:
+    import pdfplumber
+    with pdfplumber.open(path) as pdf:
+        pages = [(p.extract_text() or &quot;&quot;) for p in pdf.pages]
+    return parse_text(pages, path.name)
+
+
+# --------------------------------------------------------------------------- commands
+def cmd_kapsarc(_args):
+    import requests
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    out = RAW_DIR / &quot;kapsarc_pos_raw.csv&quot;
+    r = requests.get(KAPSARC_CSV, headers=HEADERS, timeout=120)
+    r.raise_for_status()
+    out.write_bytes(r.content)
+    import pandas as pd
+    df = pd.read_csv(out)
+    print(f&quot;saved {out}  rows={len(df):,}  cols={list(df.columns)}&quot;)
+    for c in df.columns:
+        if &quot;date&quot; in c.lower():
+            print(f&quot;  {c}: {df[c].min()} -&gt; {df[c].max()}&quot;)
+
+
+def links_from_listing_html(html: str, page_url: str) -&gt; tuple[list[str], str | None]:
+    &quot;&quot;&quot;SAMA&#x27;s page is SharePoint: the PDF list sits in a JS object (WPQ1ListData),
+    10 files per page, with a NextHref pointing to the following page.&quot;&quot;&quot;
+    import json
+    refs = [json.loads(f&#x27;&quot;{r}&quot;&#x27;) for r in re.findall(r&#x27;&quot;FileRef&quot;\s*:\s*&quot;([^&quot;]+?\.pdf)&quot;&#x27;, html, re.I)]
+    links = [urljoin(page_url, r.replace(&quot; &quot;, &quot;%20&quot;)) for r in refs]
+    m = re.search(r&#x27;&quot;NextHref&quot;\s*:\s*&quot;([^&quot;]+)&quot;&#x27;, html)
+    nxt = urljoin(page_url.split(&quot;?&quot;)[0], json.loads(f&#x27;&quot;{m.group(1)}&quot;&#x27;)) if m else None
+    return links, nxt
+
+
+def collect_links(start_url: str, max_pages: int = 100) -&gt; list[str]:
+    import requests
+    links, url, seen = [], start_url, set()
+    for _ in range(max_pages):
+        if not url or url in seen:
+            break
+        seen.add(url)
+        html = requests.get(url, headers=HEADERS, timeout=60).text
+        page_links, url = links_from_listing_html(html, start_url)
+        links += page_links
+        print(f&quot;  page {len(seen)}: {len(page_links)} files (total {len(links)})&quot;)
+        time.sleep(1)
+    return links
+
+
+def cmd_download(args):
+    import requests
+    PDF_DIR.mkdir(parents=True, exist_ok=True)
+    links: set[str] = set()
+    pages = [args.listing_url] if args.listing_url else SAMA_LISTING_PAGES[:1]
+    for page in pages:
+        try:
+            links |= set(collect_links(page))
+        except Exception as e:                                  # noqa: BLE001
+            print(f&quot;! could not open {page}: {e}&quot;)
+    if args.urls_file:
+        links |= {u.strip() for u in Path(args.urls_file).read_text().splitlines() if u.strip()}
+    if not links:
+        print(&quot;No PDF links found. Open the SAMA POS page in a browser, copy the report links &quot;
+              &quot;into a text file (one per line) and run:  python sama_pos.py download --urls-file links.txt&quot;)
+        return
+    print(f&quot;{len(links)} PDF links found&quot;)
+    for url in sorted(links):
+        name = url.rsplit(&quot;/&quot;, 1)[-1].replace(&quot;%20&quot;, &quot;_&quot;)
+        dest = PDF_DIR / name
+        if dest.exists():
+            continue
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=120)
+            r.raise_for_status()
+            dest.write_bytes(r.content)
+            print(f&quot;  + {name}&quot;)
+        except Exception as e:                                  # noqa: BLE001
+            print(f&quot;  ! {name}: {e}&quot;)
+        time.sleep(1)                                           # be polite
+
+
+def cmd_parse(_args):
+    import pandas as pd
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    pdfs = sorted(PDF_DIR.glob(&quot;*.pdf&quot;))
+    if not pdfs:
+        sys.exit(f&quot;No PDFs in {PDF_DIR}&quot;)
+    all_rows, log = [], []
+    for p in pdfs:
+        try:
+            rows = parse_pdf(p)
+        except Exception as e:                                  # noqa: BLE001
+            rows = []
+            print(f&quot;! {p.name}: {e}&quot;)
+        all_rows += rows
+        log.append({&quot;source_file&quot;: p.name, &quot;rows&quot;: len(rows),
+                    &quot;weeks&quot;: len({r[&quot;week_start&quot;] for r in rows})})
+    pd.DataFrame(log).to_csv(RAW_DIR / &quot;sama_pos_parse_log.csv&quot;, index=False)
+    bad = [l[&quot;source_file&quot;] for l in log if l[&quot;rows&quot;] == 0]
+    if bad:
+        print(f&quot;! {len(bad)} PDF(s) gave 0 rows (format not recognised): {bad[:5]}...&quot;)
+    if not all_rows:
+        sys.exit(&quot;Nothing parsed.&quot;)
+
+    df = pd.DataFrame(all_rows)
+    # report date = last week_end in the file; later reports override earlier ones
+    df[&quot;report_date&quot;] = df.groupby(&quot;source_file&quot;)[&quot;week_end&quot;].transform(&quot;max&quot;)
+    df.to_csv(RAW_DIR / &quot;sama_pos_long_all.csv&quot;, index=False, encoding=&quot;utf-8-sig&quot;)
+
+    key = [&quot;dimension&quot;, &quot;name_en&quot;, &quot;week_start&quot;]
+    df = df.sort_values(&quot;report_date&quot;)
+    latest = df.drop_duplicates(key, keep=&quot;last&quot;)
+    first = df.drop_duplicates(key, keep=&quot;first&quot;)
+    rev = first.merge(latest, on=key, suffixes=(&quot;_first&quot;, &quot;_latest&quot;))
+    rev = rev[(rev.n_transactions_k_first != rev.n_transactions_k_latest) |
+              (rev.value_k_sar_first != rev.value_k_sar_latest)]
+    rev.to_csv(RAW_DIR / &quot;sama_pos_revisions.csv&quot;, index=False, encoding=&quot;utf-8-sig&quot;)
+
+    latest = latest.sort_values([&quot;dimension&quot;, &quot;name_en&quot;, &quot;week_start&quot;])
+    latest.drop(columns=[&quot;page&quot;]).to_csv(RAW_DIR / &quot;sama_pos_long.csv&quot;, index=False,
+                                         encoding=&quot;utf-8-sig&quot;)
+
+    # sum-of-parts check against the Total row
+    is_total = df.name_en.str.lower().eq(&quot;total&quot;)
+    parts = (df[~is_total].groupby([&quot;source_file&quot;, &quot;dimension&quot;, &quot;week_start&quot;])
+             [[&quot;n_transactions_k&quot;, &quot;value_k_sar&quot;]].sum())
+    tot = (df[is_total].groupby([&quot;source_file&quot;, &quot;dimension&quot;, &quot;week_start&quot;])
+           [[&quot;n_transactions_k&quot;, &quot;value_k_sar&quot;]].first())
+    chk = parts.join(tot, lsuffix=&quot;_parts&quot;, rsuffix=&quot;_total&quot;, how=&quot;outer&quot;)
+    chk[&quot;value_gap_pct&quot;] = 100 * (chk.value_k_sar_parts / chk.value_k_sar_total - 1)
+    chk.reset_index().to_csv(RAW_DIR / &quot;sama_pos_checks.csv&quot;, index=False)
+
+    print(f&quot;PDFs parsed: {len(pdfs) - len(bad)}/{len(pdfs)}&quot;)
+    print(f&quot;rows (all): {len(df):,}   rows (deduplicated): {len(latest):,}&quot;)
+    print(f&quot;weeks covered: {latest.week_start.min()} -&gt; {latest.week_start.max()} &quot;
+          f&quot;({latest.week_start.nunique()} weeks)&quot;)
+    print(f&quot;activities: {latest[latest.dimension==&#x27;activity&#x27;].name_en.nunique()}   &quot;
+          f&quot;cities: {latest[latest.dimension==&#x27;city&#x27;].name_en.nunique()}&quot;)
+    print(f&quot;revised week-rows between reports: {len(rev):,}&quot;)
+    gaps = chk[&quot;value_gap_pct&quot;].abs()
+    print(f&quot;sum-of-parts vs Total, max |gap|: {gaps.max():.2f}%  (see sama_pos_checks.csv)&quot;)
+
+
+def cmd_load(_args):
+    &quot;&quot;&quot;Load CSVs from data/raw into DuckDB schema `raw`, ready for dbt sources.&quot;&quot;&quot;
+    import duckdb
+    files = {
+        &quot;kapsarc_pos&quot;: RAW_DIR / &quot;kapsarc_pos_raw.csv&quot;,
+        &quot;sama_pdf_pos&quot;: RAW_DIR / &quot;sama_pos_long.csv&quot;,
+        &quot;sama_pdf_pos_all&quot;: RAW_DIR / &quot;sama_pos_long_all.csv&quot;,
+    }
+    con = duckdb.connect(str(DB_PATH))
+    con.execute(&quot;create schema if not exists raw&quot;)
+    for table, f in files.items():
+        if not f.exists():
+            print(f&quot;  - skip {table}: {f.name} not found&quot;)
+            continue
+        con.execute(f&quot;create or replace table raw.{table} as &quot;
+                    f&quot;select * from read_csv_auto(?, header=true, all_varchar=true)&quot;, [str(f)])
+        n = con.execute(f&quot;select count(*) from raw.{table}&quot;).fetchone()[0]
+        print(f&quot;  + raw.{table}: {n:,} rows&quot;)
+    con.close()
+    print(f&quot;database: {DB_PATH}&quot;)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest=&quot;cmd&quot;, required=True)
+    sub.add_parser(&quot;kapsarc&quot;).set_defaults(func=cmd_kapsarc)
+    d = sub.add_parser(&quot;download&quot;)
+    d.add_argument(&quot;--listing-url&quot;, help=&quot;SAMA page that lists the POS PDFs&quot;)
+    d.add_argument(&quot;--urls-file&quot;, help=&quot;text file with one PDF URL per line&quot;)
+    d.set_defaults(func=cmd_download)
+    sub.add_parser(&quot;parse&quot;).set_defaults(func=cmd_parse)
+    sub.add_parser(&quot;load&quot;).set_defaults(func=cmd_load)
+    args = ap.parse_args()
+    args.func(args)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div>
+</details>
+</div></section>
+
+<section id="next" class="band"><div class="wrap">
+<h2>الخطوة الجاية: أول models في dbt</h2>
+<ol class="steps">
+<li>نراجع مخرجات <code>kapsarc</code>: أول وآخر تاريخ، والأعمدة، ونحدد فترة التداخل مع الـ PDFs.</li>
+<li><code>models/staging/sources.yml</code> يعرّف جداول <code>raw</code> كـ sources.</li>
+<li><code>stg_kapsarc_pos</code> و<code>stg_sama_pdf_pos</code>: توحيد الأسماء والأنواع والتواريخ.</li>
+<li><code>seeds/activity_mapping.csv</code>: ربط الأنشطة الجديدة بالقطاعات القديمة، وده قرار بشري.</li>
+<li>Tests: <code>unique</code> على الـ grain، و<code>relationships</code> للـ mapping، وsum-of-parts، وتسوية فترة التداخل في حدود 0.5%.</li>
+</ol>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">مصادر البيانات: البنك المركزي السعودي (ساما)، تقارير نقاط البيع الأسبوعية؛ وKAPSARC Data Portal.</div></footer>
+<script>
+{
+const btns=document.querySelectorAll('.cp');
+btns.forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.parentElement.querySelector('code').textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='اتنسخ';}catch(e){b.textContent='انسخ يدويًا';}
+  setTimeout(()=>{b.textContent='نسخ';},1600);
+}));
+}
+</script>
+</body>
+</html>

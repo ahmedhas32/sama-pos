@@ -1,0 +1,147 @@
+==================== 2026-11-26T11:59:30.379165Z | 01a217b9-9e3e-7ed1-a6e1-1ef61ef9ca9a ====================
+11:59:30.379469 [info ]: Installing dbt project and profile setup
+11:59:30.504217 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+11:59:30.505271 [info ]: Success Project created successfully!
+11:59:30.505559 [info ]: Info Project name: jaffle_shop
+11:59:30.505750 [info ]: Info Project directory: jaffle_shop
+==================== 2026-11-26T12:08:47.436745Z | 01a217c2-1e42-7a81-89f7-0e0f4736238c ====================
+12:08:47.436993 [info ]: Installing dbt project and profile setup
+12:08:47.557357 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+12:08:47.558172 [info ]: Success Project created successfully!
+12:08:47.558451 [info ]: Info Project name: jaffle_shop
+12:08:47.558693 [info ]: Info Project directory: jaffle_shop
+12:09:00.089679 [info ]: Info Using existing profile 'jaffle_shop'
+12:09:00.092399 [info ]: Success Set profile 'jaffle_shop' in dbt_project.yml
+12:09:00.092882 [info ]: Validating profile inputs, adapters, and connection
+
+12:09:00.093174 [info ]: dbt 2.0.12
+12:09:00.093832 [info ]: Started loading project
+12:09:00.095715 [info ]: Loading ~/.dbt/profiles.yml
+12:09:00.098338 [info ]: Finished loading project [  0.00s]
+12:09:00.098622 [info ]: Started debugging
+12:09:00.098787 [info ]: Debugging profile: dev
+12:09:00.099122 [info ]: Debugging dbt version: 2.0.12
+12:09:00.099473 [info ]: Debugging platform: windows x86_64 (windows)
+12:09:00.099725 [info ]: Debugging adapter type: snowflake (remote)
+12:09:00.345498 [info ]: Debugging dependencies:
+  git: OK
+12:09:00.346234 [info ]: Debugging connection:
+  "account": "UQTSPKF-GB24440",
+  "user": "FIRSTUSER",
+  "database": "analytics",
+  "warehouse": "transforming",
+  "schema": "dbt_ahassan",
+  "role": "ACCOUNTADMIN"
+12:09:00.348153 [debug]: Snowflake driver resolved: snowflake 0.21.0.dev+dbt0.21.21
+12:09:04.505290 [info ]: Debugging connection test: ERROR
+12:09:04.507977 [info ]: Finished debugging [  4.41s]
+12:09:04.509339 [error]: [AuthenticationFailed (dbt1011)]: dbt was unable to connect to the database configured for the `snowflake` adapter.
+The following error was returned:
+
+[Snowflake] 390913 (08004): Your free trial has ended and all of your virtual warehouses have been suspended. Add billing information in the Snowflake web UI to continue using the full set of Snowflake features. [7505ca97-8dc8-4bea-bd1d-9b7393703dd1]
+
+Check your database credentials and try again. For more information, visit:
+https://docs.getdbt.com/docs/core/connect-data-platform/connection-profiles
+12:09:04.509487 [info ]: New version available 2.0.13 (run `dbt system update`)
+12:09:04.651424 [info ]: 
+==================== Execution Summary =====================
+Finished 'init' with 1 error for target 'dev' [17.2s]
+==================== 2026-11-26T12:11:08.980860Z | 01a217c4-4724-7803-8d20-5e0ae37b555a ====================
+12:11:08.981122 [info ]: dbt 2.0.12
+12:11:08.981741 [info ]: Started loading project
+12:11:08.990777 [info ]: Loading profiles.yml
+12:11:08.992596 [info ]: Finished loading project [  0.01s]
+12:11:08.992802 [info ]: Started debugging
+12:11:08.992925 [info ]: Debugging profile: dev
+12:11:08.993199 [info ]: Debugging dbt version: 2.0.12
+12:11:08.993413 [info ]: Debugging platform: windows x86_64 (windows)
+12:11:08.993702 [info ]: Debugging adapter type: duckdb (remote)
+12:11:09.239672 [info ]: Debugging dependencies:
+  git: OK
+12:11:09.240254 [info ]: Debugging connection:
+  "path": "sama_pos.duckdb"
+12:11:09.247810 [debug]: DuckDB driver resolved: duckdb 1.5.4
+12:11:09.630974 [debug]: borrow_tlocal_connection() took 389.2716ms
+12:11:09.632915 [debug]: create_debug_span(...).entered() took 64.3µs
+12:11:09.640182 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 2.8448ms
+12:11:09.640211 [debug]: reader.schema() took 15.6µs
+12:11:09.640250 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 7.3189ms
+12:11:09.640343 [debug]: concat_batches + normalize_result_column_names took 87.9µs
+12:11:09.640376 [debug]: record_current_span_status_from_attrs took 26.4µs
+12:11:09.640391 [debug]: Query executed on node unknown:
+select 1 as id
+12:11:09.640414 [debug]: drop(query_span_guard) (span exit/export) took 31.1µs
+12:11:09.640715 [debug]: adapter.execute() (full call, incl. adbc_execute_with_options) took 9.7174ms
+12:11:09.641204 [info ]: Debugging connection test: OK
+12:11:09.647013 [info ]: Debugged All checks passed!
+12:11:09.647617 [info ]: Finished debugging [  0.65s]
+12:11:10.486535 [info ]: New version available 2.0.13 (run `dbt system update`)
+12:11:12.383424 [info ]: 
+==================== Execution Summary =====================
+Finished 'debug' successfully for target 'dev' [3.4s]
+==================== 2026-11-26T12:11:22.149149Z | 01a217c4-7a97-7211-be20-17e4024fa006 ====================
+12:11:22.149382 [info ]: dbt 2.0.12
+12:11:22.150095 [info ]: Started loading project
+12:11:22.158746 [info ]: Loading profiles.yml
+12:11:22.160432 [info ]: Finished loading project [  0.01s]
+12:11:22.160776 [info ]: Started debugging
+12:11:22.161092 [info ]: Debugging profile: dev
+12:11:22.161460 [info ]: Debugging dbt version: 2.0.12
+12:11:22.161730 [info ]: Debugging platform: windows x86_64 (windows)
+12:11:22.162000 [info ]: Debugging adapter type: duckdb (remote)
+12:11:22.404573 [info ]: Debugging dependencies:
+  git: OK
+12:11:22.405158 [info ]: Debugging connection:
+  "path": "sama_pos.duckdb"
+12:11:22.412583 [debug]: DuckDB driver resolved: duckdb 1.5.4
+12:11:22.477993 [debug]: borrow_tlocal_connection() took 71.2274ms
+12:11:22.479505 [debug]: create_debug_span(...).entered() took 31.9µs
+12:11:22.480119 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 192.8µs
+12:11:22.480138 [debug]: reader.schema() took 5.1µs
+12:11:22.480182 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 664.7µs
+12:11:22.480245 [debug]: concat_batches + normalize_result_column_names took 48.6µs
+12:11:22.480287 [debug]: record_current_span_status_from_attrs took 28.5µs
+12:11:22.480313 [debug]: Query executed on node unknown:
+select 1 as id
+12:11:22.480352 [debug]: drop(query_span_guard) (span exit/export) took 50.8µs
+12:11:22.480472 [debug]: adapter.execute() (full call, incl. adbc_execute_with_options) took 2.4578ms
+12:11:22.480562 [info ]: Debugging connection test: OK
+12:11:22.485885 [info ]: Debugged All checks passed!
+12:11:22.486504 [info ]: Finished debugging [  0.33s]
+12:11:23.504686 [info ]: New version available 2.0.13 (run `dbt system update`)
+12:11:24.359220 [info ]: 
+==================== Execution Summary =====================
+Finished 'debug' successfully for target 'dev' [2.2s]
+==================== 2026-11-28T06:15:25.116098Z | 01a220cb-50ab-7b93-a53b-f04857200bd2 ====================
+06:15:25.116298 [info ]: dbt 2.0.12
+06:15:25.117000 [info ]: Started loading project
+06:15:25.127078 [info ]: Loading profiles.yml
+06:15:25.129211 [info ]: Finished loading project [  0.01s]
+06:15:25.129418 [info ]: Started debugging
+06:15:25.129570 [info ]: Debugging profile: dev
+06:15:25.129922 [info ]: Debugging dbt version: 2.0.12
+06:15:25.130184 [info ]: Debugging platform: windows x86_64 (windows)
+06:15:25.130494 [info ]: Debugging adapter type: duckdb (remote)
+06:15:25.419079 [info ]: Debugging dependencies:
+  git: OK
+06:15:25.419630 [info ]: Debugging connection:
+  "path": "sama_pos.duckdb"
+06:15:25.427442 [debug]: DuckDB driver resolved: duckdb 1.5.4
+06:15:25.505658 [debug]: borrow_tlocal_connection() took 84.5764ms
+06:15:25.507180 [debug]: create_debug_span(...).entered() took 34.6µs
+06:15:25.507811 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 171.4µs
+06:15:25.507836 [debug]: reader.schema() took 2.3µs
+06:15:25.507855 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 664.3µs
+06:15:25.507874 [debug]: concat_batches + normalize_result_column_names took 14.7µs
+06:15:25.507888 [debug]: record_current_span_status_from_attrs took 9.8µs
+06:15:25.507901 [debug]: Query executed on node unknown:
+select 1 as id
+06:15:25.507933 [debug]: drop(query_span_guard) (span exit/export) took 36.9µs
+06:15:25.508049 [debug]: adapter.execute() (full call, incl. adbc_execute_with_options) took 2.3677ms
+06:15:25.508167 [info ]: Debugging connection test: OK
+06:15:25.512912 [info ]: Debugged All checks passed!
+06:15:25.513656 [info ]: Finished debugging [  0.38s]
+06:15:26.971887 [info ]: New version available 2.0.13 (run `dbt system update`)
+06:15:27.086217 [info ]: 
+==================== Execution Summary =====================
+Finished 'debug' successfully for target 'dev' [2.0s]

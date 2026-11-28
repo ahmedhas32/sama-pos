@@ -1,0 +1,19 @@
+name: sama_pos
+version: "1.0.0"
+profile: sama_pos
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+clean-targets: ["target"]
+
+models:
+  sama_pos:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
