@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: int_sama__pos_weekly_latest
+    description: "صف لكل (نشاط أو مدينة) × أسبوع. آخر تقرير منشور هو المرجع."
+    columns:
+      - name: pos_week_id
+        data_tests: [unique, not_null]

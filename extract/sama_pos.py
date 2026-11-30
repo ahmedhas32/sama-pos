@@ -99,7 +99,7 @@ def clean_en(label: str) -> str:
 
 def clean_ar(label: str) -> str:
     m = ARABIC_RE.findall(label)
-    return " ".join(x.strip() for x in m if x.strip())
+    return " ".join(x.strip() for x in m if x.strip())[::-1]
 
 
 def detect_section(line: str, current: str | None) -> str | None:
@@ -271,18 +271,7 @@ def cmd_parse(_args):
     df["report_date"] = df.groupby("source_file")["week_end"].transform("max")
     df.to_csv(RAW_DIR / "sama_pos_long_all.csv", index=False, encoding="utf-8-sig")
 
-    key = ["dimension", "name_en", "week_start"]
-    df = df.sort_values("report_date")
-    latest = df.drop_duplicates(key, keep="last")
-    first = df.drop_duplicates(key, keep="first")
-    rev = first.merge(latest, on=key, suffixes=("_first", "_latest"))
-    rev = rev[(rev.n_transactions_k_first != rev.n_transactions_k_latest) |
-              (rev.value_k_sar_first != rev.value_k_sar_latest)]
-    rev.to_csv(RAW_DIR / "sama_pos_revisions.csv", index=False, encoding="utf-8-sig")
 
-    latest = latest.sort_values(["dimension", "name_en", "week_start"])
-    latest.drop(columns=["page"]).to_csv(RAW_DIR / "sama_pos_long.csv", index=False,
-                                         encoding="utf-8-sig")
 
     # sum-of-parts check against the Total row
     is_total = df.name_en.str.lower().eq("total")
@@ -295,12 +284,13 @@ def cmd_parse(_args):
     chk.reset_index().to_csv(RAW_DIR / "sama_pos_checks.csv", index=False)
 
     print(f"PDFs parsed: {len(pdfs) - len(bad)}/{len(pdfs)}")
-    print(f"rows (all): {len(df):,}   rows (deduplicated): {len(latest):,}")
-    print(f"weeks covered: {latest.week_start.min()} -> {latest.week_start.max()} "
-          f"({latest.week_start.nunique()} weeks)")
-    print(f"activities: {latest[latest.dimension=='activity'].name_en.nunique()}   "
-          f"cities: {latest[latest.dimension=='city'].name_en.nunique()}")
-    print(f"revised week-rows between reports: {len(rev):,}")
+    print(f"rows (all reports, incl. overlapping weeks): {len(df):,}")
+    print(f"weeks covered: {df.week_start.min()} -> {df.week_start.max()} "
+      f"({df.week_start.nunique()} weeks)")
+    print(f"distinct names (case-insensitive) - activities: "
+      f"{df[df.dimension=='activity'].name_en.str.lower().nunique()}   "
+      f"cities: {df[df.dimension=='city'].name_en.str.lower().nunique()}")
+   
     gaps = chk["value_gap_pct"].abs()
     print(f"sum-of-parts vs Total, max |gap|: {gaps.max():.2f}%  (see sama_pos_checks.csv)")
 
@@ -310,7 +300,6 @@ def cmd_load(_args):
     import duckdb
     files = {
         "kapsarc_pos": RAW_DIR / "kapsarc_pos_raw.csv",
-        "sama_pdf_pos": RAW_DIR / "sama_pos_long.csv",
         "sama_pdf_pos_all": RAW_DIR / "sama_pos_long_all.csv",
     }
     con = duckdb.connect(str(DB_PATH))

@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_sama__pos_report_rows
+    description: "صف لكل (نشاط أو مدينة) × أسبوع من تقارير ساما، بأنواع وأسماء موحدة"
+    columns:
+      - name: pos_week_id
+        data_tests: [ not_null]
+      - name: dimension
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['activity', 'city']
+      - name: week_start
+        data_tests: [not_null]
+      - name: value_k_sar
+        data_tests: [not_null]

@@ -1,0 +1,1 @@
+select * from raw.sama_pdf_pos

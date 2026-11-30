@@ -5,26 +5,6 @@ sources:
     description: "تقارير نقاط البيع الأسبوعية من البنك المركزي السعودي، مستخرجة من ملفات PDF عن طريق extract/sama_pos.py"
     schema: raw
     tables:
-      - name: sama_pdf_pos
-        description: "صف لكل (نشاط أو مدينة) × أسبوع، بعد إزالة التكرار. آخر تقرير منشور هو المرجع."
-        columns:
-          - name: dimension
-            description: "activity أو city"
-            data_tests: [not_null]
-          - name: name_en
-            data_tests: [not_null]
-          - name: name_ar
-          - name: week_start
-            data_tests: [not_null]
-          - name: week_end
-          - name: n_transactions_k
-            description: "عدد العمليات بالألف"
-          - name: value_k_sar
-            description: "قيمة العمليات بالألف ريال"
-          - name: source_file
-            description: "التقرير اللي اتاخدت منه القيمة"
-          - name: report_date
-            description: "آخر أسبوع في التقرير المصدر"
 
       - name: sama_pdf_pos_all
         description: "كل الصفوف من كل التقارير قبل إزالة التكرار. بيُستخدم لتتبع المراجعات بس."
