@@ -83,15 +83,15 @@ footer{color:var(--mute);font-size:14px}
 <p class="lede">المشروع كله بيشتغل على جهازك، من غير Snowflake ولا حساب dbt. Python بينزّل بيانات نقاط البيع من ساما وKAPSARC ويحمّلها في DuckDB، وبعدها dbt بيعمل كل التحويلات.</p>
 <div class="pipe" aria-label="مراحل المشروع">
  <div class="st"><b>الاستخراج</b><span class="tool">extract/sama_pos.py</span><ul><li>KAPSARC: التاريخ القديم</li><li>321 تقرير PDF من ساما</li></ul></div>
- <div class="st"><b>ملفات CSV</b><span class="tool">data/raw/</span><ul><li>صف لكل نشاط × أسبوع</li><li>ملف المراجعات والفحوص</li></ul></div>
+ <div class="st"><b>ملفات CSV</b><span class="tool">data/raw/</span><ul><li>صف لكل نشاط × أسبوع</li><li>سجل التقارير والفحوص</li></ul></div>
  <div class="st"><b>DuckDB raw</b><span class="tool">sama_pos.duckdb</span><ul><li>كل الأعمدة نصوص</li><li>جاهزة كـ sources</li></ul></div>
- <div class="st dbt"><b>طبقات dbt</b><span class="tool">staging → marts</span><ul><li>توحيد الأنواع والتواريخ</li><li>mapping والاختبارات</li></ul></div>
+ <div class="st dbt"><b>طبقات dbt</b><span class="tool">staging → marts</span><ul><li>توحيد الأنواع والتواريخ</li><li>dedup والـ mapping والاختبارات</li></ul></div>
 </div>
 <div class="legend"><span>Python (برّه dbt)</span><span class="d">dbt (التحويل)</span></div>
 </div></header>
 
 <nav class="toc"><div class="wrap">
-<a href="#setup">الإعداد</a><a href="#dirs">الفولدرات</a><a href="#run">التشغيل</a><a href="#map">تصور الكود</a><a href="#walk">شرح الكود</a><a href="#code">الكود الكامل</a><a href="#next">الخطوة الجاية</a>
+<a href="#setup">الإعداد</a><a href="#dirs">الفولدرات</a><a href="#run">التشغيل</a><a href="#map">تصور الكود</a><a href="#walk">شرح الكود</a><a href="#change">تعديل الـ dedup</a><a href="#code">الكود الكامل</a><a href="#next">الخطوة الجاية</a>
 </div></nav>
 
 <main>
@@ -206,14 +206,14 @@ python extract\sama_pos.py load</code></pre></div>
 <tbody>
 <tr><td><code>kapsarc</code></td><td>بينزّل نسخة KAPSARC المنظمة (التاريخ القديم بالقطاعات القديمة).</td><td><code>data/raw/kapsarc_pos_raw.csv</code></td></tr>
 <tr><td><code>download</code></td><td>بيلف على صفحات ساما ويجمع لينكات الـ PDFs وينزّلها، وبيتخطى اللي نزل قبل كده.</td><td><code>data/pdf/*.pdf</code></td></tr>
-<tr><td><code>parse</code></td><td>بيحوّل كل PDF لصفوف: نشاط أو مدينة × أسبوع × عدد × قيمة.</td><td><code>sama_pos_long.csv</code> (بعد إزالة التكرار)<br><code>sama_pos_long_all.csv</code> (كل الصفوف)<br><code>sama_pos_revisions.csv</code><br><code>sama_pos_checks.csv</code><br><code>sama_pos_parse_log.csv</code></td></tr>
-<tr><td><code>load</code></td><td>بيحمّل الـ CSVs في DuckDB جوه schema اسمها <code>raw</code>.</td><td><code>raw.kapsarc_pos</code><br><code>raw.sama_pdf_pos</code><br><code>raw.sama_pdf_pos_all</code></td></tr>
+<tr><td><code>parse</code></td><td>بيحوّل كل PDF لصفوف: نشاط أو مدينة × أسبوع × عدد × قيمة.</td><td><code>sama_pos_long_all.csv</code> (كل الصفوف من كل التقارير)<br><code>sama_pos_checks.csv</code><br><code>sama_pos_parse_log.csv</code></td></tr>
+<tr><td><code>load</code></td><td>بيحمّل الـ CSVs في DuckDB جوه schema اسمها <code>raw</code>.</td><td><code>raw.kapsarc_pos</code><br><code>raw.sama_pdf_pos_all</code></td></tr>
 </tbody></table></div>
 <div class="note ok"><strong>راجع بعد <code>parse</code>:</strong> أي تقرير طلع منه 0 صفوف في <code>sama_pos_parse_log.csv</code> معناه إن شكله مختلف، والـ max gap في الفحوص المفروض يبقى قريب من صفر.</div>
 <h3>التحقق بعد <code>load</code>: قبل أي ملف dbt</h3>
 <p>الأمرين دول بيكلموا DuckDB مباشرة عن طريق <code>information_schema</code>، فمش محتاجين ملف sources. الأول بيتأكد إن الجداول وصلت، والتاني إنها مش فاضية.</p>
 <div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline "select table_schema, table_name from information_schema.tables" --limit 20</code></pre></div>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline "select 'kapsarc_pos' as t, count(*) as n from raw.kapsarc_pos union all select 'sama_pdf_pos', count(*) from raw.sama_pdf_pos union all select 'sama_pdf_pos_all', count(*) from raw.sama_pdf_pos_all"</code></pre></div>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline "select 'kapsarc_pos' as t, count(*) as n from raw.kapsarc_pos union all select 'sama_pdf_pos_all', count(*) from raw.sama_pdf_pos_all"</code></pre></div>
 <div class="note ok"><strong>ملف <code>_source.yml</code> مش شرط عشان الداتا تتقري.</strong> تقدر تقرا <code>raw.sama_pdf_pos</code> بالاسم مباشرة. الملف موجود عشان تستدعي الجداول بـ <code>source()</code> في الـ staging وباقي الـ models، وعشان dbt يرسم الـ lineage، ويشغّل الاختبارات على البيانات الخام.</div>
 <h3>الترتيب الكامل</h3>
 <ol class="steps">
@@ -232,7 +232,8 @@ python extract\sama_pos.py load</code></pre></div>
 <li><strong><code>links_from_listing_html</code>:</strong> بندوّر على لينكات التقارير في صفحة مؤسسة النقد، كل صفحة لوحدها. كل صفحة بترجّع حاجتين: لينكات الـ PDFs اللي فيها (10 في الصفحة)، ولينك الصفحة اللي بعدها (<code>NextHref</code>).</li>
 <li><strong><code>collect_links</code>:</strong> بتعمم الخطوة 2، فتفتح الصفحة، وتاخد لينكاتها، وتروح على <code>NextHref</code>. واللفّة بتقف في 3 حالات: لو مافيش <code>NextHref</code>، أو لو الصفحة اتفتحت قبل كده، أو لو وصلت لـ 100 صفحة، ودي حد أمان بس.</li>
 <li><strong><code>parse_pdf</code>:</strong> لما يبقى عندنا التقارير كاملة، بنمسكهم تقرير تقرير ونستخرج منهم الصفوف: نشاط أو مدينة × أسبوع، وفي كل صف عدد العمليات والقيمة.</li>
-<li><strong><code>cmd_parse</code>:</strong> بتدمج صفوف كل التقارير في ملف واحد، وبتشيل التكرار (آخر تقرير هو المرجع)، وبتطلّع ملف المراجعات وفحص sum-of-parts وسجل التقارير.</li>
+<li><strong><code>cmd_parse</code>:</strong> بتدمج صفوف كل التقارير في ملف واحد، وبتحسب <code>report_date</code> لكل تقرير، وبتطلّع فحص sum-of-parts وسجل التقارير. أما إزالة التكرار فبقت في dbt.</li>
+<li><strong>dbt:</strong> <code>stg_sama__pos_report_rows</code> بيوحّد الأنواع والأسماء، وبعده <code>int_sama__pos_weekly_latest</code> بيشيل التكرار (آخر تقرير هو المرجع).</li>
 <li><strong><code>cmd_load</code>:</strong> بتحمّل الـ CSVs في DuckDB جوه schema اسمها <code>raw</code>، وكده تبقى جاهزة كـ sources لـ dbt.</li>
 </ol>
 <h3>خريطة الأوامر والدوال</h3>
@@ -240,8 +241,9 @@ python extract\sama_pos.py load</code></pre></div>
 download  → collect_links → links_from_listing_html (لكل صفحة)
           → تنزيل الـ PDFs
 parse     → لكل PDF: parse_pdf → parse_text → detect_section / parse_weeks / split_row
-          → دمج + dedup + revisions + checks + log
-load      → CSVs → DuckDB (raw)</code></pre></div>
+          → دمج + report_date + checks + log
+load      → CSVs → DuckDB (raw)
+dbt       → stg_sama__pos_report_rows → int_sama__pos_weekly_latest (dedup)</code></pre></div>
 </div></section>
 
 <section id="walk" class="band"><div class="wrap">
@@ -256,15 +258,25 @@ m = re.search(r&#x27;&quot;NextHref&quot;\s*:\s*&quot;([^&quot;]+)&quot;&#x27;, 
 #  الاسم          ← 4 أسابيع × (عدد، قيمة) = 8 أرقام ← + 2 نسبة تغير
 expected = 2 * n_weeks + 2</code></pre></div></div></div>
 
-<div class="dec"><div><h3>3. نفس الأسبوع في 4 تقارير</h3><p>كل تقرير بيعرض آخر 4 أسابيع، فكل أسبوع بيتكرر في 4 تقارير متتالية.</p><p class="why">القرار: آخر تقرير اتنشر هو المرجع، لأنه بيشمل أي تعديل عملته ساما بعد النشر الأول.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>df[&quot;report_date&quot;] = df.groupby(&quot;source_file&quot;)[&quot;week_end&quot;].transform(&quot;max&quot;)
-key = [&quot;dimension&quot;, &quot;name_en&quot;, &quot;week_start&quot;]
-df = df.sort_values(&quot;report_date&quot;)
-latest = df.drop_duplicates(key, keep=&quot;last&quot;)    # آخر تقرير نُشر هو المرجع
-first  = df.drop_duplicates(key, keep=&quot;first&quot;)   # أول نشر، للمقارنة</code></pre></div></div></div>
+<div class="dec"><div><h3>3. نفس الأسبوع في 4 تقارير</h3><p>كل تقرير بيعرض آخر 4 أسابيع، فكل أسبوع بيتكرر في 4 تقارير متتالية. Python بيحسب بس <code>report_date</code> لكل تقرير (آخر أسبوع فيه)، ويسيب كل الصفوف زي ما هي.</p><p class="why">القرار: آخر تقرير اتنشر هو المرجع، والـ dedup بيتعمل في intermediate model في dbt على <code>name_key</code> بعد التوحيد.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>-- models/intermediate/int_sama__pos_weekly_latest.sql
+select
+    *,
+    dimension || &#x27;|&#x27; || name_key || &#x27;|&#x27; || cast(week_start as varchar) as pos_week_id
+from {{ ref(&#x27;stg_sama__pos_report_rows&#x27;) }}
+qualify row_number() over (
+    partition by dimension, name_key, week_start
+    order by report_date desc
+) = 1</code></pre></div></div></div>
 
-<div class="dec"><div><h3>4. ساما بتعدّل أرقامها</h3><p>لو قيمة أسبوع اتغيرت بين أول نشر وآخر نشر، يبقى ده تعديل. ودي معلومة بيزنس: الأرقام الأسبوعية الأولية مش نهائية، وأي حد بيبني عليها قرار لازم يعرف ده.</p><p class="why">القرار: نحفظ التعديلات في ملف لوحده بدل ما نمسحها بصمت.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>rev = first.merge(latest, on=key, suffixes=(&quot;_first&quot;, &quot;_latest&quot;))
-rev = rev[(rev.n_transactions_k_first != rev.n_transactions_k_latest) |
-          (rev.value_k_sar_first != rev.value_k_sar_latest)]</code></pre></div></div></div>
+<div class="dec"><div><h3>4. ساما بتعدّل أرقامها</h3><p>لو قيمة أسبوع اتغيرت بين أول نشر وآخر نشر، يبقى ده تعديل. ودي معلومة بيزنس: الأرقام الأسبوعية الأولية مش نهائية، وأي حد بيبني عليها قرار لازم يعرف ده.</p><p class="why">القرار: نحفظ التعديلات بدل ما نمسحها بصمت. وهتتبني كـ model في dbt على <code>name_key</code>، بدل ملف CSV من Python.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>-- models/intermediate (مخطط): أول نشر مقابل آخر نشر
+first_vs_latest as (
+    select dimension, name_key, week_start,
+           arg_min(value_k_sar, report_date) as value_first,
+           arg_max(value_k_sar, report_date) as value_latest
+    from {{ ref(&#x27;stg_sama__pos_report_rows&#x27;) }}
+    group by all
+)
+select * from first_vs_latest where value_first &lt;&gt; value_latest</code></pre></div></div></div>
 
 <div class="dec"><div><h3>5. هل الـ parsing وقّع حاجة؟</h3><p>كل تقرير فيه صف Total. لو مجموع الأنشطة اللي قريناها مختلف عن الـ Total، يبقى فيه نشاط ماتقراش أو اتقرا غلط.</p><p class="why">القرار: فحص sum-of-parts لكل تقرير وكل أسبوع، وهيتحوّل بعد كده لـ dbt test.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>is_total = df.name_en.str.lower().eq(&quot;total&quot;)
 parts = df[~is_total].groupby([...])[[&quot;n_transactions_k&quot;,&quot;value_k_sar&quot;]].sum()
@@ -275,10 +287,54 @@ chk[&quot;value_gap_pct&quot;] = 100 * (chk.value_k_sar_parts / chk.value_k_sar_
             f&quot;select * from read_csv_auto(?, header=true, all_varchar=true)&quot;, [str(f)])</code></pre></div></div></div>
 </div></section>
 
+<section id="change" class="band"><div class="wrap">
+<h2>تعديل: التأكد من صف واحد لكل بُعد وأسبوع اتنقل من Python لـ dbt</h2>
+<p class="sub">Commit: <code>Transferred making sure of unique record per dimension and week from Python to intermediate model</code></p>
+<div class="two">
+<div>
+<h3 style="margin-top:0">المشكلة</h3>
+<p>الـ dedup في Python كان بيقارن <code>name_en</code> زي ما هي، والمقارنة حساسة لحالة الحروف. فلو الأسبوع نفسه جه في تقرير قديم باسم <code>ABHA</code> وفي تقرير أحدث باسم <code>Abha</code>، الاتنين كانوا بيعدّوا كأنهم مدينتين. وبعد ما الـ staging يوحّد الاسم في <code>name_key</code>، كانوا هيطلعوا تكرار.</p>
+<h3>القرار</h3>
+<p>"آخر تقرير هو المرجع" قرار بيزنس، ومكانه intermediate، مش staging ولا Python. الـ staging بيفضل صورة طبق الأصل من المصدر: أسماء وأنواع وتنضيف خفيف بس. وكده القرار يبقى مكتوب في SQL، ومتختبر، وظاهر في الـ lineage.</p>
+</div>
+<div>
+<h3 style="margin-top:0">اللي اتشال من <code>sama_pos.py</code></h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>key = [&quot;dimension&quot;, &quot;name_en&quot;, &quot;week_start&quot;]
+df = df.sort_values(&quot;report_date&quot;)
+latest = df.drop_duplicates(key, keep=&quot;last&quot;)
+first = df.drop_duplicates(key, keep=&quot;first&quot;)
+rev = first.merge(latest, on=key, suffixes=(&quot;_first&quot;, &quot;_latest&quot;))
+rev = rev[...]
+rev.to_csv(RAW_DIR / &quot;sama_pos_revisions.csv&quot;, ...)
+latest = latest.sort_values([...])
+latest.drop(columns=[&quot;page&quot;]).to_csv(RAW_DIR / &quot;sama_pos_long.csv&quot;, ...)
+# + الـ prints اللي بتستخدم latest و rev
+# + &quot;sama_pdf_pos&quot;: RAW_DIR / &quot;sama_pos_long.csv&quot;   في cmd_load</code></pre></div>
+<h3>اللي فضل، ومهم</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>df[&quot;report_date&quot;] = df.groupby(&quot;source_file&quot;)[&quot;week_end&quot;].transform(&quot;max&quot;)</code></pre></div>
+<p>dbt محتاج <code>report_date</code> عشان يعرف أنهي تقرير أحدث.</p>
+</div>
+</div>
+<h3>قبل وبعد</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>البند</th><th>قبل</th><th>بعد</th></tr></thead>
+<tbody>
+<tr><td>إزالة التكرار</td><td>في Python، على <code>name_en</code> زي ما هي</td><td>في dbt intermediate، على <code>name_key</code> بعد التوحيد</td></tr>
+<tr><td>ملفات <code>parse</code></td><td><code>sama_pos_long.csv</code> و<code>sama_pos_long_all.csv</code> و<code>sama_pos_revisions.csv</code> والفحوص والسجل</td><td><code>sama_pos_long_all.csv</code> والفحوص والسجل</td></tr>
+<tr><td>جداول <code>raw</code></td><td><code>kapsarc_pos</code> و<code>sama_pdf_pos</code> و<code>sama_pdf_pos_all</code></td><td><code>kapsarc_pos</code> و<code>sama_pdf_pos_all</code></td></tr>
+<tr><td>مصدر الـ staging</td><td><code>sama_pdf_pos</code></td><td><code>sama_pdf_pos_all</code></td></tr>
+<tr><td>المراجعات</td><td>CSV من Python</td><td>model في dbt (لسه هيتبني)</td></tr>
+</tbody></table></div>
+<h3>اختبار <code>unique</code> في كل طبقة</h3>
+<ol class="steps">
+<li><strong><code>report_row_id</code> في <code>stg_sama__pos_report_rows</code>:</strong> تقرير × بُعد × اسم × أسبوع. لو فشل، يبقى نفس الاسم ظهر مرتين جوه تقرير واحد، ودي مشكلة parsing.</li>
+<li><strong><code>pos_week_id</code> في <code>int_sama__pos_weekly_latest</code>:</strong> بُعد × اسم × أسبوع. لو فشل، يبقى الـ dedup نفسه فيه مشكلة.</li>
+</ol>
+<div class="note ok">جدول <code>raw.sama_pdf_pos</code> القديم ممكن يفضل في DuckDB من تشغيل قبل كده. امسحه بـ <code>dbt show --inline "drop table raw.sama_pdf_pos"</code> وشيله من <code>_source.yml</code>.</div>
+</div></section>
+
 <section id="code" class="band"><div class="wrap">
 <h2>الكود الكامل</h2>
 <p class="sub">النسخة الحالية من <code>extract/sama_pos.py</code>.</p>
-<details><summary>عرض <code>sama_pos.py</code> (346 سطر)</summary>
+<details><summary>عرض <code>sama_pos.py</code> (334 سطر)</summary>
 <div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>&quot;&quot;&quot;
 SAMA Weekly Points-of-Sale (POS) extractor
 ==========================================
@@ -292,9 +348,8 @@ Four sub-commands:
 
 Outputs (data/raw/):
   kapsarc_pos_raw.csv          KAPSARC export, untouched
-  sama_pos_long_all.csv        every row from every PDF (incl. overlapping weeks)
-  sama_pos_long.csv            one row per (dimension, name, week) - latest report wins
-  sama_pos_revisions.csv       weeks whose numbers changed between reports
+  sama_pos_long_all.csv        every row from every PDF (incl. overlapping weeks);
+                               dedup + revisions are done in dbt
   sama_pos_checks.csv          sum-of-parts vs Total per report/section/week
   sama_pos_parse_log.csv       rows parsed per PDF (0 rows = format not recognised)
 
@@ -552,18 +607,8 @@ def cmd_parse(_args):
     df[&quot;report_date&quot;] = df.groupby(&quot;source_file&quot;)[&quot;week_end&quot;].transform(&quot;max&quot;)
     df.to_csv(RAW_DIR / &quot;sama_pos_long_all.csv&quot;, index=False, encoding=&quot;utf-8-sig&quot;)
 
-    key = [&quot;dimension&quot;, &quot;name_en&quot;, &quot;week_start&quot;]
-    df = df.sort_values(&quot;report_date&quot;)
-    latest = df.drop_duplicates(key, keep=&quot;last&quot;)
-    first = df.drop_duplicates(key, keep=&quot;first&quot;)
-    rev = first.merge(latest, on=key, suffixes=(&quot;_first&quot;, &quot;_latest&quot;))
-    rev = rev[(rev.n_transactions_k_first != rev.n_transactions_k_latest) |
-              (rev.value_k_sar_first != rev.value_k_sar_latest)]
-    rev.to_csv(RAW_DIR / &quot;sama_pos_revisions.csv&quot;, index=False, encoding=&quot;utf-8-sig&quot;)
-
-    latest = latest.sort_values([&quot;dimension&quot;, &quot;name_en&quot;, &quot;week_start&quot;])
-    latest.drop(columns=[&quot;page&quot;]).to_csv(RAW_DIR / &quot;sama_pos_long.csv&quot;, index=False,
-                                         encoding=&quot;utf-8-sig&quot;)
+    # Deduplication (&quot;latest report wins&quot;) and revisions now live in dbt
+    # (int_sama__pos_weekly_latest), on a normalised name key.
 
     # sum-of-parts check against the Total row
     is_total = df.name_en.str.lower().eq(&quot;total&quot;)
@@ -576,12 +621,12 @@ def cmd_parse(_args):
     chk.reset_index().to_csv(RAW_DIR / &quot;sama_pos_checks.csv&quot;, index=False)
 
     print(f&quot;PDFs parsed: {len(pdfs) - len(bad)}/{len(pdfs)}&quot;)
-    print(f&quot;rows (all): {len(df):,}   rows (deduplicated): {len(latest):,}&quot;)
-    print(f&quot;weeks covered: {latest.week_start.min()} -&gt; {latest.week_start.max()} &quot;
-          f&quot;({latest.week_start.nunique()} weeks)&quot;)
-    print(f&quot;activities: {latest[latest.dimension==&#x27;activity&#x27;].name_en.nunique()}   &quot;
-          f&quot;cities: {latest[latest.dimension==&#x27;city&#x27;].name_en.nunique()}&quot;)
-    print(f&quot;revised week-rows between reports: {len(rev):,}&quot;)
+    print(f&quot;rows (all reports, incl. overlapping weeks): {len(df):,}&quot;)
+    print(f&quot;weeks covered: {df.week_start.min()} -&gt; {df.week_start.max()} &quot;
+          f&quot;({df.week_start.nunique()} weeks)&quot;)
+    print(f&quot;distinct names (case-insensitive) - activities: &quot;
+          f&quot;{df[df.dimension==&#x27;activity&#x27;].name_en.str.lower().nunique()}   &quot;
+          f&quot;cities: {df[df.dimension==&#x27;city&#x27;].name_en.str.lower().nunique()}&quot;)
     gaps = chk[&quot;value_gap_pct&quot;].abs()
     print(f&quot;sum-of-parts vs Total, max |gap|: {gaps.max():.2f}%  (see sama_pos_checks.csv)&quot;)
 
@@ -591,7 +636,6 @@ def cmd_load(_args):
     import duckdb
     files = {
         &quot;kapsarc_pos&quot;: RAW_DIR / &quot;kapsarc_pos_raw.csv&quot;,
-        &quot;sama_pdf_pos&quot;: RAW_DIR / &quot;sama_pos_long.csv&quot;,
         &quot;sama_pdf_pos_all&quot;: RAW_DIR / &quot;sama_pos_long_all.csv&quot;,
     }
     con = duckdb.connect(str(DB_PATH))
@@ -633,7 +677,7 @@ if __name__ == &quot;__main__&quot;:
 <ol class="steps">
 <li>نراجع مخرجات <code>kapsarc</code>: أول وآخر تاريخ، والأعمدة، ونحدد فترة التداخل مع الـ PDFs.</li>
 <li><code>models/staging/sources.yml</code> يعرّف جداول <code>raw</code> كـ sources.</li>
-<li><code>stg_kapsarc_pos</code> و<code>stg_sama_pdf_pos</code>: توحيد الأسماء والأنواع والتواريخ.</li>
+<li><code>stg_kapsarc__pos_weekly</code> و<code>stg_sama__pos_report_rows</code>: توحيد الأسماء والأنواع والتواريخ، وبعدهم <code>int_sama__pos_weekly_latest</code> للـ dedup.</li>
 <li><code>seeds/activity_mapping.csv</code>: ربط الأنشطة الجديدة بالقطاعات القديمة، وده قرار بشري.</li>
 <li>Tests: <code>unique</code> على الـ grain، و<code>relationships</code> للـ mapping، وsum-of-parts، وتسوية فترة التداخل في حدود 0.5%.</li>
 </ol>
