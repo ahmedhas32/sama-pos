@@ -9333,3 +9333,872 @@ There are 1 unused configuration paths:
 08:33:48.710115 [info ]: 
 ==================== Execution Summary =====================
 Finished 'show' with 1 warning for target 'dev' [1.5s]
+==================== 2026-12-01T08:46:38.486493Z | 01a230c8-d78c-7eb3-906d-2f7905f597de ====================
+08:46:38.486815 [info ]: dbt 2.0.12
+08:46:38.487723 [info ]: Started loading project
+08:46:38.494433 [info ]: Loading profiles.yml
+08:46:38.521663 [debug]:    Started loading packages
+08:46:38.532556 [debug]:     Loaded [  0.01s] packages
+08:46:38.537189 [info ]: Finished loading project [  0.05s]
+08:46:38.538272 [info ]: Started parsing (9 nodes)
+08:46:38.608275 [debug]:    Started building model nodes
+08:46:38.608316 [debug]:   Finished [  0.00s] building model nodes
+08:46:38.608328 [debug]:    Started building model nodes
+08:46:38.608357 [debug]:   Finished [  0.00s] building model nodes
+08:46:38.606552 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+08:46:38.609925 [debug]:    Started resolving data tests
+08:46:38.609999 [debug]:   Finished [  0.00s] resolving data tests
+08:46:38.610348 [debug]:    Started resolving data tests
+08:46:38.610414 [debug]:   Finished [  0.00s] resolving data tests
+08:46:38.610053 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+08:46:38.610445 [debug]: Finished parsing target\inline_50e10f8c.sql [  0.00s]
+08:46:38.611160 [debug]:    Started building model nodes
+08:46:38.611388 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+08:46:38.612533 [debug]:   Finished [  0.00s] building model nodes
+08:46:38.614295 [debug]:    Started resolving data tests
+08:46:38.614388 [debug]:   Finished [  0.00s] resolving data tests
+08:46:38.616160 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+08:46:38.617607 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+08:46:38.619485 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+08:46:38.620177 [debug]:    Started building model nodes
+08:46:38.642848 [debug]:   Finished [  0.02s] building model nodes
+08:46:38.644139 [debug]:    Started resolving data tests
+08:46:38.645374 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+08:46:38.646899 [debug]: Finished parsing tests/unique_tests_raw.sql [  0.00s]
+08:46:38.648829 [debug]: Finished parsing target\generic_tests\unique_int_sama__pos_weekly_latest_pos_week_id.sql [  0.00s]
+08:46:38.650631 [debug]: Finished parsing target\generic_tests\not_null_int_sama__pos_weekly_latest_pos_week_id.sql [  0.00s]
+08:46:38.652139 [debug]: Finished parsing target\generic_tests\accepted_values_stg_sama__pos__6681e8eeee548b899b762c4e1b2056f7.sql [  0.00s]
+08:46:38.653313 [debug]: Finished parsing target\generic_tests\not_null_stg_sama__pos_report_rows_pos_week_id.sql [  0.00s]
+08:46:38.654269 [debug]: Finished parsing target\generic_tests\not_null_stg_sama__pos_report_rows_value_k_sar.sql [  0.00s]
+08:46:38.655139 [debug]: Finished parsing target\generic_tests\not_null_stg_sama__pos_report_rows_week_start.sql [  0.00s]
+08:46:38.660956 [debug]:   Finished [  0.02s] resolving data tests
+08:46:38.662048 [debug]:    Started typechecking macros
+08:46:39.089820 [debug]:   Finished [  0.43s] typechecking macros
+08:46:39.090422 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+08:46:39.091772 [info ]: Finished parsing [  0.55s] (9 nodes, 0 skipped, 0 errors)
+08:46:39.143131 [info ]: Started scheduling
+08:46:39.143438 [info ]: Finished scheduling [  0.00s]
+08:46:39.149468 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+08:46:39.152183 [info ]: Started building task graph
+08:46:39.152422 [info ]: Finished building task graph [  0.00s]
+08:46:39.427951 [info ]: Started rendering (1 nodes)
+08:46:39.428174 [info ]: Started model main.inline
+08:46:39.428187 [debug]: Started rendering model main.inline
+08:46:39.433139 [debug]: Compiled SQL for node model..inline at target\compiled\target\inline_50e10f8c.sql
+08:46:39.433312 [debug]: Finished rendering [  0.01s] model main.inline [success]
+08:46:39.433798 [info ]: Finished rendering [  0.01s] (1 nodes, 0 skipped, 0 errors)
+08:46:39.434224 [info ]: Started analyzing (1 nodes)
+08:46:39.434425 [debug]: Started analyzing model main.inline
+08:46:39.443445 [debug]: Finished analyzing [  0.01s] model main.inline [success]
+08:46:39.443759 [info ]: Finished analyzing [  0.01s] (1 nodes, 0 skipped, 0 errors)
+08:46:39.444287 [info ]: Started running (1 nodes)
+08:46:39.444433 [info ]: Started running model main.inline
+08:46:39.449289 [debug]: DuckDB driver resolved: duckdb 1.5.4
+08:46:39.490333 [debug]: Query executed on node unknown:
+
+  
+  select min(week_start), max(week_start), count(distinct week_start) from "sama_pos"."raw"."sama_pdf_pos_all"
+  
+  limit 10
+
+08:46:39.491768 [info ]: [34m[1mQuery[0m [1mshow_sql_operation_inline[0m
+┌─────────────────┬─────────────────┬────────────────────────────┐
+│[1m min(week_start) [0m┆[1m max(week_start) [0m┆[1m count(DISTINCT week_start) [0m│
+╞═════════════════╪═════════════════╪════════════════════════════╡
+│ 2024-11-03      ┆ 2026-11-15      ┆ 107                        │
+└─────────────────┴─────────────────┴────────────────────────────┘
+1 rows.
+08:46:39.492596 [info ]: Finished running [  0.05s] model main.inline [success]
+08:46:39.493191 [info ]: Finished running [  0.05s] (1 nodes, 0 skipped, 0 errors)
+08:46:39.493778 [info ]:  Succeeded model main.inline (ephemeral) [1 of 1 in 0.06s]
+08:46:40.036494 [info ]: New version available 2.0.13 (run `dbt system update`)
+08:46:40.144002 [info ]: 
+==================== Execution Summary =====================
+Finished 'show' with 1 warning for target 'dev' [1.7s]
+==================== 2026-12-02T06:32:17.601829Z | 01a23574-33b9-79d2-8593-5545ac6aa532 ====================
+06:32:18.420462 [info ]: 
+==================== Execution Summary =====================
+Finished 'internal' successfully [818ms]
+==================== 2026-12-02T07:16:15.998915Z | 01a2359c-75f4-7082-aa45-5d3118ba9370 ====================
+07:16:16.000187 [info ]: dbt 2.0.12
+07:16:16.004687 [info ]: Started loading project
+07:16:16.018471 [info ]: Loading profiles.yml
+07:16:16.069703 [debug]:    Started loading packages
+07:16:16.081509 [debug]:     Loaded [  0.01s] packages
+07:16:16.088328 [info ]: Finished loading project [  0.08s]
+07:16:16.090493 [info ]: Started parsing (9 nodes)
+07:16:16.136052 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+07:16:16.137105 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+07:16:16.137740 [debug]:    Started building model nodes
+07:16:16.137772 [debug]:   Finished [  0.00s] building model nodes
+07:16:16.137867 [debug]:    Started building model nodes
+07:16:16.137897 [debug]:   Finished [  0.00s] building model nodes
+07:16:16.137983 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+07:16:16.139725 [debug]:    Started resolving data tests
+07:16:16.139784 [debug]:   Finished [  0.00s] resolving data tests
+07:16:16.139403 [debug]: Finished parsing target\inline_2df55a8e.sql [  0.00s]
+07:16:16.139830 [debug]:    Started building model nodes
+07:16:16.139939 [debug]:    Started resolving data tests
+07:16:16.140011 [debug]:   Finished [  0.00s] resolving data tests
+07:16:16.142705 [debug]:   Finished [  0.00s] building model nodes
+07:16:16.143553 [debug]:    Started resolving data tests
+07:16:16.143626 [debug]:   Finished [  0.00s] resolving data tests
+07:16:16.143290 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+07:16:16.144570 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+07:16:16.146193 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+07:16:16.146785 [debug]:    Started building model nodes
+07:16:16.180020 [debug]:   Finished [  0.03s] building model nodes
+07:16:16.180852 [debug]:    Started resolving data tests
+07:16:16.183132 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+07:16:16.185694 [debug]: Finished parsing tests/unique_tests_raw.sql [  0.00s]
+07:16:16.187996 [debug]: Finished parsing target\generic_tests\unique_int_sama__pos_weekly_latest_pos_week_id.sql [  0.00s]
+07:16:16.189073 [debug]: Finished parsing target\generic_tests\not_null_int_sama__pos_weekly_latest_pos_week_id.sql [  0.00s]
+07:16:16.190394 [debug]: Finished parsing target\generic_tests\accepted_values_stg_sama__pos__6681e8eeee548b899b762c4e1b2056f7.sql [  0.00s]
+07:16:16.191183 [debug]: Finished parsing target\generic_tests\not_null_stg_sama__pos_report_rows_pos_week_id.sql [  0.00s]
+07:16:16.191903 [debug]: Finished parsing target\generic_tests\not_null_stg_sama__pos_report_rows_value_k_sar.sql [  0.00s]
+07:16:16.192618 [debug]: Finished parsing target\generic_tests\not_null_stg_sama__pos_report_rows_week_start.sql [  0.00s]
+07:16:16.199470 [debug]:   Finished [  0.02s] resolving data tests
+07:16:16.200590 [debug]:    Started typechecking macros
+07:16:16.419296 [debug]:   Finished [  0.22s] typechecking macros
+07:16:16.419883 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+07:16:16.421732 [info ]: Finished parsing [  0.33s] (9 nodes, 0 skipped, 0 errors)
+07:16:16.428830 [info ]: Started scheduling
+07:16:16.430083 [info ]: Finished scheduling [  0.00s]
+07:16:16.435266 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "main", table: "stg_sama__pos_report_rows" }) and interval: None
+07:16:16.439589 [info ]: Started building task graph
+07:16:16.440008 [info ]: Finished building task graph [  0.00s]
+07:16:16.699582 [info ]: Started rendering (1 nodes)
+07:16:16.699815 [info ]: Started model main.inline
+07:16:16.699829 [debug]: Started rendering model main.inline
+07:16:16.705434 [debug]: Compiled SQL for node model..inline at target\compiled\target\inline_2df55a8e.sql
+07:16:16.705541 [debug]: Finished rendering [  0.01s] model main.inline [success]
+07:16:16.705949 [info ]: Finished rendering [  0.01s] (1 nodes, 0 skipped, 0 errors)
+07:16:16.706375 [info ]: Started analyzing (1 nodes)
+07:16:16.706518 [debug]: Started analyzing model main.inline
+07:16:16.719875 [debug]: Finished analyzing [  0.01s] model main.inline [success]
+07:16:16.720375 [info ]: Finished analyzing [  0.01s] (1 nodes, 0 skipped, 0 errors)
+07:16:16.720718 [info ]: Started running (1 nodes)
+07:16:16.720900 [info ]: Started running model main.inline
+07:16:16.725709 [debug]: DuckDB driver resolved: duckdb 1.5.4
+07:16:16.795265 [debug]: Query executed on node unknown:
+
+  
+  select dimension, count(*) as n, count(distinct source_file) as files from "sama_pos"."main"."stg_sama__pos_report_rows" group by 1
+  
+  limit 10
+
+07:16:16.801288 [info ]: [34m[1mQuery[0m [1mshow_sql_operation_inline[0m
+┌───────────┬───────┬───────┐
+│[1m dimension [0m┆[1m n     [0m┆[1m files [0m│
+╞═══════════╪═══════╪═══════╡
+│ city      ┆ 17712 ┆ 98    │
+└───────────┴───────┴───────┘
+1 rows.
+07:16:16.801934 [info ]: Finished running [  0.08s] model main.inline [success]
+07:16:16.802260 [info ]: Finished running [  0.08s] (1 nodes, 0 skipped, 0 errors)
+07:16:16.802635 [info ]:  Succeeded model main.inline (ephemeral) [1 of 1 in 0.10s]
+07:16:17.456967 [info ]: New version available 2.0.13 (run `dbt system update`)
+07:16:17.729735 [info ]: 
+==================== Execution Summary =====================
+Finished 'show' with 1 warning for target 'dev' [1.7s]
+==================== 2026-12-02T07:38:23.735683Z | 01a235b0-b768-72f3-8ae4-5d250199c40e ====================
+07:38:23.736217 [info ]: dbt 2.0.12
+07:38:23.738227 [info ]: Started loading project
+07:38:23.746300 [info ]: Loading profiles.yml
+07:38:23.773259 [debug]:    Started loading packages
+07:38:23.782835 [debug]:     Loaded [  0.01s] packages
+07:38:23.783933 [info ]: Finished loading project [  0.05s]
+07:38:23.785844 [info ]: Started parsing (8 nodes)
+07:38:23.833225 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+07:38:23.834316 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+07:38:23.835178 [debug]:    Started building model nodes
+07:38:23.835174 [debug]:    Started building model nodes
+07:38:23.835211 [debug]:   Finished [  0.00s] building model nodes
+07:38:23.835208 [debug]:   Finished [  0.00s] building model nodes
+07:38:23.836147 [debug]:    Started resolving data tests
+07:38:23.836147 [debug]:    Started resolving data tests
+07:38:23.836194 [debug]:   Finished [  0.00s] resolving data tests
+07:38:23.836194 [debug]:   Finished [  0.00s] resolving data tests
+07:38:23.836022 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+07:38:23.839088 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+07:38:23.840602 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+07:38:23.841936 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+07:38:23.842371 [debug]:    Started building model nodes
+07:38:23.860669 [debug]:   Finished [  0.02s] building model nodes
+07:38:23.861511 [debug]:    Started resolving data tests
+07:38:23.863381 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+07:38:23.864807 [debug]: Finished parsing tests/unique_tests_raw.sql [  0.00s]
+07:38:23.866060 [debug]: Finished parsing target\generic_tests\unique_int_sama__pos_weekly_latest_pos_week_id.sql [  0.00s]
+07:38:23.866881 [debug]: Finished parsing target\generic_tests\not_null_int_sama__pos_weekly_latest_pos_week_id.sql [  0.00s]
+07:38:23.867670 [debug]: Finished parsing target\generic_tests\accepted_values_stg_sama__pos__6681e8eeee548b899b762c4e1b2056f7.sql [  0.00s]
+07:38:23.868459 [debug]: Finished parsing target\generic_tests\not_null_stg_sama__pos_report_rows_pos_week_id.sql [  0.00s]
+07:38:23.869229 [debug]: Finished parsing target\generic_tests\not_null_stg_sama__pos_report_rows_value_k_sar.sql [  0.00s]
+07:38:23.870024 [debug]: Finished parsing target\generic_tests\not_null_stg_sama__pos_report_rows_week_start.sql [  0.00s]
+07:38:23.875244 [debug]:   Finished [  0.01s] resolving data tests
+07:38:23.876682 [debug]:    Started typechecking macros
+07:38:24.110457 [debug]:   Finished [  0.23s] typechecking macros
+07:38:24.111645 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+07:38:24.113527 [info ]: Finished parsing [  0.33s] (8 nodes, 0 skipped, 0 errors)
+07:38:24.288606 [info ]: Started scheduling
+07:38:24.289168 [info ]: Finished scheduling [  0.00s]
+07:38:24.296327 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+07:38:24.299327 [info ]: Started building task graph
+07:38:24.302528 [info ]: Finished building task graph [  0.00s]
+07:38:24.608615 [debug]: DuckDB driver resolved: duckdb 1.5.4
+07:38:24.702680 [debug]: create_debug_span(...).entered() took 1.228ms
+07:38:24.711852 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 2.3516ms
+07:38:24.711881 [debug]: reader.schema() took 400ns
+07:38:24.711934 [debug]: batch-consume loop (for res in reader) took 48.1µs
+07:38:24.711954 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 9.2548ms
+07:38:24.713452 [debug]: concat_batches + normalize_result_column_names took 1.4902ms
+07:38:24.714241 [debug]: record_current_span_status_from_attrs took 770.4µs
+07:38:24.715117 [debug]: Query executed on node unknown:
+/* {"app": "dbt", "connection_name": "", "dbt_version": "2.0.0", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"sama_pos"'
+    
+  
+  
+07:38:24.715164 [debug]: drop(query_span_guard) (span exit/export) took 904.9µs
+07:38:24.731001 [debug]: create_debug_span(...).entered() took 18.3µs
+07:38:24.732477 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 1.0014ms
+07:38:24.732490 [debug]: reader.schema() took 200ns
+07:38:24.732511 [debug]: batch-consume loop (for res in reader) took 16.2µs
+07:38:24.732526 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.5063ms
+07:38:24.732536 [debug]: concat_batches + normalize_result_column_names took 5.7µs
+07:38:24.732541 [debug]: record_current_span_status_from_attrs took 2µs
+07:38:24.732547 [debug]: Query executed on node unknown:
+/* {"app": "dbt", "connection_name": "", "dbt_version": "2.0.0", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='sama_pos'
+        and type='sqlite'
+    
+  
+07:38:24.732567 [debug]: drop(query_span_guard) (span exit/export) took 22.4µs
+07:38:24.735191 [debug]: create_debug_span(...).entered() took 7.5µs
+07:38:24.738315 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 428.8µs
+07:38:24.738327 [debug]: reader.schema() took 100ns
+07:38:24.738342 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 3.1384ms
+07:38:24.738349 [debug]: concat_batches + normalize_result_column_names took 2.8µs
+07:38:24.738353 [debug]: record_current_span_status_from_attrs took 900ns
+07:38:24.738358 [debug]: Query executed on node unknown:
+/* {"app": "dbt", "connection_name": "", "dbt_version": "2.0.0", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    
+        create schema if not exists "sama_pos"."main"
+    
+07:38:24.738373 [debug]: drop(query_span_guard) (span exit/export) took 16µs
+07:38:24.740680 [info ]: Started rendering (11 nodes)
+07:38:24.740922 [info ]: Started model main.stg_sama__pos_report_rows
+07:38:24.740938 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:38:24.745597 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:38:24.745730 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:38:24.746134 [info ]: Started analyzing (11 nodes)
+07:38:24.746306 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:38:24.769434 [debug]: Finished analyzing [  0.02s] model main.stg_sama__pos_report_rows [success]
+07:38:24.770299 [info ]: Started running (11 nodes)
+07:38:24.770490 [info ]: Started running model main.stg_sama__pos_report_rows
+07:38:24.839337 [debug]: create_debug_span(...).entered() took 20µs
+07:38:24.852332 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 6.5485ms
+07:38:24.852356 [debug]: reader.schema() took 300ns
+07:38:24.853062 [debug]: batch-consume loop (for res in reader) took 689.8µs
+07:38:24.853719 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 14.3482ms
+07:38:24.854909 [debug]: concat_batches + normalize_result_column_names took 1.1518ms
+07:38:24.854937 [debug]: record_current_span_status_from_attrs took 2.7µs
+07:38:24.854947 [debug]: Query executed on node model.sama_pos.stg_sama__pos_report_rows:
+SELECT table_catalog, table_schema, table_name, table_type FROM information_schema.tables WHERE table_schema = 'main' AND lower(table_catalog) = lower('sama_pos')
+07:38:24.854974 [debug]: drop(query_span_guard) (span exit/export) took 31.3µs
+07:38:24.865711 [debug]: Writing runtime sql for node "model.sama_pos.stg_sama__pos_report_rows"
+07:38:24.869464 [debug]: create_debug_span(...).entered() took 18µs
+07:38:24.874239 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 3.7218ms
+07:38:24.874271 [debug]: reader.schema() took 400ns
+07:38:24.874342 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 4.8607ms
+07:38:24.874362 [debug]: concat_batches + normalize_result_column_names took 7µs
+07:38:24.874374 [debug]: record_current_span_status_from_attrs took 4µs
+07:38:24.874390 [debug]: Query executed on node model.sama_pos.stg_sama__pos_report_rows:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.stg_sama__pos_report_rows", "profile_name": "sama_pos", "target_name": "dev"} */
+
+  
+  create view "sama_pos"."main"."stg_sama__pos_report_rows__dbt_tmp" as (
+    with source as (
+
+    select * from "sama_pos"."raw"."sama_pdf_pos_all"
+
+),
+
+renamed as (
+
+    select
+        -- keys
+        dimension,
+        regexp_replace(lower(trim(name_en)), '\s+', ' ', 'g')  as name_key,
+        trim(name_en)                                           as name_en,
+        trim(name_ar)                                           as name_ar,
+        cast(week_start as date)                                as week_start,
+        cast(week_end as date)                                  as week_end,
+
+        -- measures (as reported: thousands)
+        cast(n_transactions_k as double)                        as n_transactions_k,
+        cast(value_k_sar as double)                             as value_k_sar,
+
+        -- flags & lineage
+        lower(trim(name_en)) = 'total'                          as is_total,
+        source_file,
+        cast(report_date as date)                               as report_date
+
+    from source
+
+)
+
+select
+    *,
+    dimension || '|' || name_key || '|' || cast(week_start as varchar) as pos_week_id
+from renamed
+  );
+
+07:38:24.874433 [debug]: drop(query_span_guard) (span exit/export) took 49.7µs
+07:38:24.881272 [debug]: create_debug_span(...).entered() took 19.8µs
+07:38:24.885666 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 2.2164ms
+07:38:24.885688 [debug]: reader.schema() took 200ns
+07:38:24.885702 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 4.4125ms
+07:38:24.885712 [debug]: concat_batches + normalize_result_column_names took 4.9µs
+07:38:24.885718 [debug]: record_current_span_status_from_attrs took 2.5µs
+07:38:24.885726 [debug]: Query executed on node model.sama_pos.stg_sama__pos_report_rows:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.stg_sama__pos_report_rows", "profile_name": "sama_pos", "target_name": "dev"} */
+alter view "sama_pos"."main"."stg_sama__pos_report_rows" rename to "stg_sama__pos_report_rows__dbt_backup"
+07:38:24.885755 [debug]: drop(query_span_guard) (span exit/export) took 29.1µs
+07:38:24.888156 [debug]: create_debug_span(...).entered() took 11.4µs
+07:38:24.889303 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 978.3µs
+07:38:24.889318 [debug]: reader.schema() took 300ns
+07:38:24.889343 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.1736ms
+07:38:24.889351 [debug]: concat_batches + normalize_result_column_names took 4µs
+07:38:24.889358 [debug]: record_current_span_status_from_attrs took 1.9µs
+07:38:24.889364 [debug]: Query executed on node model.sama_pos.stg_sama__pos_report_rows:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.stg_sama__pos_report_rows", "profile_name": "sama_pos", "target_name": "dev"} */
+alter view "sama_pos"."main"."stg_sama__pos_report_rows__dbt_tmp" rename to "stg_sama__pos_report_rows"
+07:38:24.889384 [debug]: drop(query_span_guard) (span exit/export) took 22.1µs
+07:38:24.895173 [debug]: create_debug_span(...).entered() took 26.4µs
+07:38:24.897888 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 921.5µs
+07:38:24.897908 [debug]: reader.schema() took 300ns
+07:38:24.897924 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 2.7214ms
+07:38:24.897934 [debug]: concat_batches + normalize_result_column_names took 4.9µs
+07:38:24.897941 [debug]: record_current_span_status_from_attrs took 2.5µs
+07:38:24.897948 [debug]: Query executed on node model.sama_pos.stg_sama__pos_report_rows:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.stg_sama__pos_report_rows", "profile_name": "sama_pos", "target_name": "dev"} */
+
+      drop view if exists "sama_pos"."main"."stg_sama__pos_report_rows__dbt_backup" cascade
+    
+07:38:24.897978 [debug]: drop(query_span_guard) (span exit/export) took 29.6µs
+07:38:24.905949 [info ]: Finished running [  0.14s] model main.stg_sama__pos_report_rows [success]
+07:38:24.906464 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [1 of 11 in 0.16s]
+07:38:24.907520 [info ]: Started model main.int_sama__pos_weekly_latest
+07:38:24.907565 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+07:38:24.908069 [info ]: Started test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_value_k_sar
+07:38:24.908094 [debug]: Started rendering test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_value_k_sar
+07:38:24.908139 [info ]: Started model main._stg__draft
+07:38:24.908166 [debug]: Started rendering model main._stg__draft
+07:38:24.908204 [info ]: Started test main_dbt_test__audit.accepted_values_stg_sama__pos_report_rows_dimension__activity__city
+07:38:24.908221 [debug]: Started rendering test main_dbt_test__audit.accepted_values_stg_sama__pos_report_rows_dimension__activity__city
+07:38:24.908253 [info ]: Started test main_dbt_test__audit.unique_tests_raw
+07:38:24.908277 [debug]: Started rendering test main_dbt_test__audit.unique_tests_raw
+07:38:24.908316 [info ]: Started test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_week_start
+07:38:24.908338 [debug]: Started rendering test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_week_start
+07:38:24.908380 [info ]: Started test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_pos_week_id
+07:38:24.908400 [debug]: Started rendering test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_pos_week_id
+07:38:24.913618 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+07:38:24.914276 [debug]: Finished rendering [  0.01s] model main.int_sama__pos_weekly_latest [success]
+07:38:24.914917 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+07:38:24.917679 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\compiled\sama_pos\models\staging\_stg__draft.sql
+07:38:24.917840 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:38:24.918431 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+07:38:24.919114 [debug]: Started analyzing model main._stg__draft
+07:38:24.923179 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+07:38:24.929136 [debug]: Compiled SQL for node test.sama_pos.not_null_stg_sama__pos_report_rows_week_start.8d7b853aa7 at target\compiled\sama_pos\target\generic_tests\not_null_stg_sama__pos_report_rows_week_start.sql
+07:38:24.929242 [debug]: Compiled SQL for node test.sama_pos.not_null_stg_sama__pos_report_rows_value_k_sar.2d217b3276 at target\compiled\sama_pos\target\generic_tests\not_null_stg_sama__pos_report_rows_value_k_sar.sql
+07:38:24.929889 [debug]: Compiled SQL for node test.sama_pos.accepted_values_stg_sama__pos_report_rows_dimension__activity__city.d5e4a9df49 at target\compiled\sama_pos\target\generic_tests\accepted_values_stg_sama__pos__6681e8eeee548b899b762c4e1b2056f7.sql
+07:38:24.929942 [debug]: Compiled SQL for node test.sama_pos.not_null_stg_sama__pos_report_rows_pos_week_id.7a28f90c59 at target\compiled\sama_pos\target\generic_tests\not_null_stg_sama__pos_report_rows_pos_week_id.sql
+07:38:24.929428 [debug]: Finished rendering [  0.02s] test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_week_start [success]
+07:38:24.932069 [debug]: Started analyzing test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_week_start
+07:38:24.932160 [debug]: Finished rendering [  0.02s] test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_value_k_sar [success]
+07:38:24.932807 [debug]: Started analyzing test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_value_k_sar
+07:38:24.932853 [debug]: Finished rendering [  0.02s] test main_dbt_test__audit.accepted_values_stg_sama__pos_report_rows_dimension__activity__city [success]
+07:38:24.933367 [debug]: Started analyzing test main_dbt_test__audit.accepted_values_stg_sama__pos_report_rows_dimension__activity__city
+07:38:24.933422 [debug]: Finished rendering [  0.03s] test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_pos_week_id [success]
+07:38:24.934164 [debug]: Started analyzing test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_pos_week_id
+07:38:24.935629 [debug]: Compiled SQL for node test.sama_pos.unique_tests_raw at target\compiled\sama_pos\tests\unique_tests_raw.sql
+07:38:24.935674 [debug]: Finished analyzing [  0.00s] test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_value_k_sar [success]
+07:38:24.936547 [info ]: Started running test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_value_k_sar
+07:38:24.936588 [debug]: Finished analyzing [  0.00s] test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_week_start [success]
+07:38:24.937109 [info ]: Started running test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_week_start
+07:38:24.937152 [debug]: Finished analyzing [  0.00s] test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_pos_week_id [success]
+07:38:24.937306 [info ]: Started running test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_pos_week_id
+07:38:24.937359 [debug]: Finished rendering [  0.03s] test main_dbt_test__audit.unique_tests_raw [success]
+07:38:24.937551 [debug]: Started analyzing test main_dbt_test__audit.unique_tests_raw
+07:38:24.937981 [debug]: Finished analyzing [  0.00s] test main_dbt_test__audit.accepted_values_stg_sama__pos_report_rows_dimension__activity__city [success]
+07:38:24.938177 [info ]: Started running test main_dbt_test__audit.accepted_values_stg_sama__pos_report_rows_dimension__activity__city
+07:38:24.941655 [debug]: Writing runtime sql for node "test.sama_pos.not_null_stg_sama__pos_report_rows_week_start.8d7b853aa7"
+07:38:24.941759 [debug]: Writing runtime sql for node "test.sama_pos.accepted_values_stg_sama__pos_report_rows_dimension__activity__city.d5e4a9df49"
+07:38:24.942665 [debug]: Writing runtime sql for node "test.sama_pos.not_null_stg_sama__pos_report_rows_value_k_sar.2d217b3276"
+07:38:24.942834 [debug]: Writing runtime sql for node "test.sama_pos.not_null_stg_sama__pos_report_rows_pos_week_id.7a28f90c59"
+07:38:24.946835 [debug]: create_debug_span(...).entered() took 39.2µs
+07:38:24.947218 [debug]: create_debug_span(...).entered() took 21.5µs
+07:38:24.948045 [debug]: create_debug_span(...).entered() took 19.6µs
+07:38:24.948520 [debug]: create_debug_span(...).entered() took 15.1µs
+07:38:24.952261 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 3.1658ms
+07:38:24.952291 [debug]: reader.schema() took 300ns
+07:38:24.952841 [debug]: batch-consume loop (for res in reader) took 538.6µs
+07:38:24.952901 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 6.0316ms
+07:38:24.953416 [debug]: concat_batches + normalize_result_column_names took 500.8µs
+07:38:24.953441 [debug]: record_current_span_status_from_attrs took 3.7µs
+07:38:24.953458 [debug]: Query executed on node test.sama_pos.not_null_stg_sama__pos_report_rows_week_start.8d7b853aa7:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.not_null_stg_sama__pos_report_rows_week_start.8d7b853aa7", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select week_start
+from "sama_pos"."main"."stg_sama__pos_report_rows"
+where week_start is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+07:38:24.953490 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 4.4056ms
+07:38:24.953493 [debug]: drop(query_span_guard) (span exit/export) took 41.5µs
+07:38:24.953502 [debug]: reader.schema() took 200ns
+07:38:24.953569 [debug]: batch-consume loop (for res in reader) took 59.5µs
+07:38:24.953638 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 6.4ms
+07:38:24.953663 [debug]: concat_batches + normalize_result_column_names took 13.8µs
+07:38:24.953671 [debug]: record_current_span_status_from_attrs took 1.7µs
+07:38:24.953680 [debug]: Query executed on node test.sama_pos.accepted_values_stg_sama__pos_report_rows_dimension__activity__city.d5e4a9df49:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.accepted_values_stg_sama__pos_report_rows_dimension__activity__city.d5e4a9df49", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        dimension as value_field,
+        count(*) as n_records
+
+    from "sama_pos"."main"."stg_sama__pos_report_rows"
+    group by dimension
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'activity','city'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+07:38:24.953706 [debug]: drop(query_span_guard) (span exit/export) took 27.9µs
+07:38:24.955056 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 4.9814ms
+07:38:24.955082 [debug]: reader.schema() took 400ns
+07:38:24.955163 [debug]: batch-consume loop (for res in reader) took 72.1µs
+07:38:24.955211 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 7.1505ms
+07:38:24.955246 [debug]: concat_batches + normalize_result_column_names took 4.5µs
+07:38:24.955258 [debug]: record_current_span_status_from_attrs took 5.5µs
+07:38:24.955269 [debug]: Query executed on node test.sama_pos.not_null_stg_sama__pos_report_rows_value_k_sar.2d217b3276:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.not_null_stg_sama__pos_report_rows_value_k_sar.2d217b3276", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select value_k_sar
+from "sama_pos"."main"."stg_sama__pos_report_rows"
+where value_k_sar is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+07:38:24.955319 [debug]: drop(query_span_guard) (span exit/export) took 53µs
+07:38:24.956309 [info ]: Finished running [  0.02s] test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_week_start [pass]
+07:38:24.956499 [info ]:     Passed test  not_null_stg_sama__pos_report_rows_week_start [7 of 11 in 0.04s]
+07:38:24.958207 [info ]: Finished running [  0.02s] test main_dbt_test__audit.accepted_values_stg_sama__pos_report_rows_dimension__activity__city [pass]
+07:38:24.958331 [info ]:     Passed test  accepted_values_stg_sama__pos_report_rows_dimension__activity__city [5 of 11 in 0.05s]
+07:38:24.959221 [info ]: Finished running [  0.02s] test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_value_k_sar [pass]
+07:38:24.959377 [info ]:     Passed test  not_null_stg_sama__pos_report_rows_value_k_sar [3 of 11 in 0.05s]
+07:38:24.961136 [debug]: Finished analyzing [  0.02s] test main_dbt_test__audit.unique_tests_raw [success]
+07:38:24.961367 [info ]: Started running test main_dbt_test__audit.unique_tests_raw
+07:38:24.964682 [debug]: Writing runtime sql for node "test.sama_pos.unique_tests_raw"
+07:38:24.967945 [debug]: create_debug_span(...).entered() took 16.4µs
+07:38:24.968482 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 17.7627ms
+07:38:24.968497 [debug]: reader.schema() took 200ns
+07:38:24.968556 [debug]: batch-consume loop (for res in reader) took 53.7µs
+07:38:24.968592 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 20.0557ms
+07:38:24.968604 [debug]: concat_batches + normalize_result_column_names took 4.1µs
+07:38:24.968609 [debug]: record_current_span_status_from_attrs took 1.9µs
+07:38:24.968618 [debug]: Query executed on node test.sama_pos.not_null_stg_sama__pos_report_rows_pos_week_id.7a28f90c59:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.not_null_stg_sama__pos_report_rows_pos_week_id.7a28f90c59", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select pos_week_id
+from "sama_pos"."main"."stg_sama__pos_report_rows"
+where pos_week_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+07:38:24.968652 [debug]: drop(query_span_guard) (span exit/export) took 36.4µs
+07:38:24.969263 [info ]: Finished running [  0.03s] test main_dbt_test__audit.not_null_stg_sama__pos_report_rows_pos_week_id [pass]
+07:38:24.969810 [info ]:     Passed test  not_null_stg_sama__pos_report_rows_pos_week_id [8 of 11 in 0.06s]
+07:38:24.997836 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 23.1365ms
+07:38:24.997861 [debug]: reader.schema() took 300ns
+07:38:24.998687 [debug]: batch-consume loop (for res in reader) took 817.6µs
+07:38:24.998874 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 30.9106ms
+07:38:24.998890 [debug]: concat_batches + normalize_result_column_names took 5.3µs
+07:38:24.998898 [debug]: record_current_span_status_from_attrs took 2.5µs
+07:38:24.998908 [debug]: Query executed on node test.sama_pos.unique_tests_raw:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.unique_tests_raw", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+with first_vs_latest as (
+    select dimension, name_key, week_start,
+           arg_min(value_k_sar, report_date) as value_first,
+           arg_max(value_k_sar, report_date) as value_latest,
+           count(*)                          as n_reports
+    from "sama_pos"."main"."stg_sama__pos_report_rows"
+    group by all
+)
+
+select * from (
+select *,
+       round(100 * (value_latest / nullif(value_first, 0) - 1), 2) as revision_pct
+from first_vs_latest
+where value_first <> value_latest)
+where abs(revision_pct) > 0
+  
+  
+      
+    ) dbt_internal_test
+07:38:24.998939 [debug]: drop(query_span_guard) (span exit/export) took 35.1µs
+07:38:24.999779 [info ]: Finished running [  0.04s] test main_dbt_test__audit.unique_tests_raw [warn]
+07:38:24.999886 [info ]:     Warned test  unique_tests_raw (tests/unique_tests_raw.sql) [6 of 11 in 0.09s]
+07:38:25.000569 [info ]: Started running model main.int_sama__pos_weekly_latest
+07:38:25.000620 [info ]: Started running model main._stg__draft
+07:38:25.004841 [debug]: Writing runtime sql for node "model.sama_pos.int_sama__pos_weekly_latest"
+07:38:25.004857 [debug]: Writing runtime sql for node "model.sama_pos._stg__draft"
+07:38:25.008659 [debug]: create_debug_span(...).entered() took 32.1µs
+07:38:25.009335 [debug]: create_debug_span(...).entered() took 32.3µs
+07:38:25.012369 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 1.5781ms
+07:38:25.012392 [debug]: reader.schema() took 400ns
+07:38:25.012420 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 3.0561ms
+07:38:25.012430 [debug]: concat_batches + normalize_result_column_names took 5.5µs
+07:38:25.012439 [debug]: record_current_span_status_from_attrs took 2.7µs
+07:38:25.012447 [debug]: Query executed on node model.sama_pos._stg__draft:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos._stg__draft", "profile_name": "sama_pos", "target_name": "dev"} */
+
+  
+  create view "sama_pos"."main"."_stg__draft__dbt_tmp" as (
+    select name_key, min(week_start) as first_week, max(week_start) as last_week, count(*) as n
+from "sama_pos"."main"."stg_sama__pos_report_rows"
+where dimension = 'activity'
+group by 1
+order by 2, 1
+  );
+
+07:38:25.012472 [debug]: drop(query_span_guard) (span exit/export) took 28.7µs
+07:38:25.014880 [debug]: create_debug_span(...).entered() took 14.9µs
+07:38:25.015066 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 2.0584ms
+07:38:25.015085 [debug]: reader.schema() took 300ns
+07:38:25.015145 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 6.4594ms
+07:38:25.015163 [debug]: concat_batches + normalize_result_column_names took 4.5µs
+07:38:25.015175 [debug]: record_current_span_status_from_attrs took 2.3µs
+07:38:25.015187 [debug]: Query executed on node model.sama_pos.int_sama__pos_weekly_latest:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.int_sama__pos_weekly_latest", "profile_name": "sama_pos", "target_name": "dev"} */
+
+  
+  create view "sama_pos"."main"."int_sama__pos_weekly_latest__dbt_tmp" as (
+    select
+    *,
+    dimension || '|' || name_key || '|' || cast(week_start as varchar) as pos_week_id
+from "sama_pos"."main"."stg_sama__pos_report_rows"
+qualify row_number() over (
+    partition by dimension, name_key, week_start
+    order by report_date desc
+) = 1
+  );
+
+07:38:25.015216 [debug]: drop(query_span_guard) (span exit/export) took 32.1µs
+07:38:25.016202 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 1.0689ms
+07:38:25.016218 [debug]: reader.schema() took 200ns
+07:38:25.016236 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.3391ms
+07:38:25.016249 [debug]: concat_batches + normalize_result_column_names took 3.8µs
+07:38:25.016257 [debug]: record_current_span_status_from_attrs took 1.3µs
+07:38:25.016265 [debug]: Query executed on node model.sama_pos._stg__draft:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos._stg__draft", "profile_name": "sama_pos", "target_name": "dev"} */
+alter view "sama_pos"."main"."_stg__draft__dbt_tmp" rename to "_stg__draft"
+07:38:25.016292 [debug]: drop(query_span_guard) (span exit/export) took 28.4µs
+07:38:25.018250 [debug]: create_debug_span(...).entered() took 18.6µs
+07:38:25.019706 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 1.1937ms
+07:38:25.019730 [debug]: reader.schema() took 300ns
+07:38:25.019766 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.4922ms
+07:38:25.019790 [debug]: concat_batches + normalize_result_column_names took 6.8µs
+07:38:25.019807 [debug]: record_current_span_status_from_attrs took 3µs
+07:38:25.019827 [debug]: Query executed on node model.sama_pos.int_sama__pos_weekly_latest:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.int_sama__pos_weekly_latest", "profile_name": "sama_pos", "target_name": "dev"} */
+alter view "sama_pos"."main"."int_sama__pos_weekly_latest" rename to "int_sama__pos_weekly_latest__dbt_backup"
+07:38:25.019877 [debug]: drop(query_span_guard) (span exit/export) took 56.2µs
+07:38:25.020052 [debug]: create_debug_span(...).entered() took 12.7µs
+07:38:25.020369 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 127.7µs
+07:38:25.020385 [debug]: reader.schema() took 200ns
+07:38:25.020417 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 349.3µs
+07:38:25.020436 [debug]: concat_batches + normalize_result_column_names took 4.2µs
+07:38:25.020452 [debug]: record_current_span_status_from_attrs took 1.6µs
+07:38:25.020472 [debug]: Query executed on node model.sama_pos._stg__draft:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos._stg__draft", "profile_name": "sama_pos", "target_name": "dev"} */
+
+      drop view if exists "sama_pos"."main"."_stg__draft__dbt_backup" cascade
+    
+07:38:25.020510 [debug]: drop(query_span_guard) (span exit/export) took 43µs
+07:38:25.021113 [info ]: Finished running [  0.02s] model main._stg__draft [success]
+07:38:25.022154 [debug]: create_debug_span(...).entered() took 11.8µs
+07:38:25.021633 [info ]:  Succeeded model main._stg__draft (view) [4 of 11 in 0.03s]
+07:38:25.023633 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 1.2579ms
+07:38:25.023657 [debug]: reader.schema() took 300ns
+07:38:25.023681 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.512ms
+07:38:25.023696 [debug]: concat_batches + normalize_result_column_names took 5.7µs
+07:38:25.023706 [debug]: record_current_span_status_from_attrs took 2.3µs
+07:38:25.023717 [debug]: Query executed on node model.sama_pos.int_sama__pos_weekly_latest:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.int_sama__pos_weekly_latest", "profile_name": "sama_pos", "target_name": "dev"} */
+alter view "sama_pos"."main"."int_sama__pos_weekly_latest__dbt_tmp" rename to "int_sama__pos_weekly_latest"
+07:38:25.023751 [debug]: drop(query_span_guard) (span exit/export) took 36.7µs
+07:38:25.029257 [debug]: create_debug_span(...).entered() took 24.7µs
+07:38:25.030602 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 1.0524ms
+07:38:25.030619 [debug]: reader.schema() took 300ns
+07:38:25.030636 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 1.3521ms
+07:38:25.030645 [debug]: concat_batches + normalize_result_column_names took 4.9µs
+07:38:25.030651 [debug]: record_current_span_status_from_attrs took 2.1µs
+07:38:25.030657 [debug]: Query executed on node model.sama_pos.int_sama__pos_weekly_latest:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.int_sama__pos_weekly_latest", "profile_name": "sama_pos", "target_name": "dev"} */
+
+      drop view if exists "sama_pos"."main"."int_sama__pos_weekly_latest__dbt_backup" cascade
+    
+07:38:25.030681 [debug]: drop(query_span_guard) (span exit/export) took 25.6µs
+07:38:25.031572 [info ]: Finished running [  0.03s] model main.int_sama__pos_weekly_latest [success]
+07:38:25.031762 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [2 of 11 in 0.04s]
+07:38:25.032536 [info ]: Started test main_dbt_test__audit.unique_int_sama__pos_weekly_latest_pos_week_id
+07:38:25.032586 [debug]: Started rendering test main_dbt_test__audit.unique_int_sama__pos_weekly_latest_pos_week_id
+07:38:25.032635 [info ]: Started test main_dbt_test__audit.unique_record
+07:38:25.032659 [debug]: Started rendering test main_dbt_test__audit.unique_record
+07:38:25.032702 [info ]: Started test main_dbt_test__audit.not_null_int_sama__pos_weekly_latest_pos_week_id
+07:38:25.032725 [debug]: Started rendering test main_dbt_test__audit.not_null_int_sama__pos_weekly_latest_pos_week_id
+07:38:25.036868 [debug]: Compiled SQL for node test.sama_pos.unique_record at target\compiled\sama_pos\tests\unique_record.sql
+07:38:25.037081 [debug]: Finished rendering [  0.00s] test main_dbt_test__audit.unique_record [success]
+07:38:25.037466 [debug]: Started analyzing test main_dbt_test__audit.unique_record
+07:38:25.038367 [debug]: Compiled SQL for node test.sama_pos.unique_int_sama__pos_weekly_latest_pos_week_id.f0c7adeda8 at target\compiled\sama_pos\target\generic_tests\unique_int_sama__pos_weekly_latest_pos_week_id.sql
+07:38:25.038381 [debug]: Compiled SQL for node test.sama_pos.not_null_int_sama__pos_weekly_latest_pos_week_id.5e699cc324 at target\compiled\sama_pos\target\generic_tests\not_null_int_sama__pos_weekly_latest_pos_week_id.sql
+07:38:25.038339 [debug]: Finished analyzing [  0.00s] test main_dbt_test__audit.unique_record [success]
+07:38:25.038509 [info ]: Started running test main_dbt_test__audit.unique_record
+07:38:25.038554 [debug]: Finished rendering [  0.01s] test main_dbt_test__audit.not_null_int_sama__pos_weekly_latest_pos_week_id [success]
+07:38:25.038667 [debug]: Started analyzing test main_dbt_test__audit.not_null_int_sama__pos_weekly_latest_pos_week_id
+07:38:25.038726 [debug]: Finished rendering [  0.01s] test main_dbt_test__audit.unique_int_sama__pos_weekly_latest_pos_week_id [success]
+07:38:25.038818 [info ]: Finished rendering [  0.30s] (11 nodes, 0 skipped, 0 errors)
+07:38:25.039555 [debug]: Started analyzing test main_dbt_test__audit.unique_int_sama__pos_weekly_latest_pos_week_id
+07:38:25.039604 [debug]: Finished analyzing [  0.00s] test main_dbt_test__audit.not_null_int_sama__pos_weekly_latest_pos_week_id [success]
+07:38:25.039764 [info ]: Started running test main_dbt_test__audit.not_null_int_sama__pos_weekly_latest_pos_week_id
+07:38:25.042376 [debug]: Finished analyzing [  0.00s] test main_dbt_test__audit.unique_int_sama__pos_weekly_latest_pos_week_id [success]
+07:38:25.042764 [debug]: Writing runtime sql for node "test.sama_pos.unique_record"
+07:38:25.042539 [info ]: Finished analyzing [  0.30s] (11 nodes, 0 skipped, 0 errors)
+07:38:25.043396 [info ]: Started running test main_dbt_test__audit.unique_int_sama__pos_weekly_latest_pos_week_id
+07:38:25.043774 [debug]: Writing runtime sql for node "test.sama_pos.not_null_int_sama__pos_weekly_latest_pos_week_id.5e699cc324"
+07:38:25.047285 [debug]: create_debug_span(...).entered() took 18.9µs
+07:38:25.047557 [debug]: Writing runtime sql for node "test.sama_pos.unique_int_sama__pos_weekly_latest_pos_week_id.f0c7adeda8"
+07:38:25.047984 [debug]: create_debug_span(...).entered() took 21.5µs
+07:38:25.051092 [debug]: create_debug_span(...).entered() took 19.4µs
+07:38:25.083181 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 32.1771ms
+07:38:25.083234 [debug]: reader.schema() took 400ns
+07:38:25.084654 [debug]: batch-consume loop (for res in reader) took 1.4019ms
+07:38:25.085595 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 38.282ms
+07:38:25.085633 [debug]: concat_batches + normalize_result_column_names took 5.1µs
+07:38:25.085641 [debug]: record_current_span_status_from_attrs took 2.3µs
+07:38:25.085650 [debug]: Query executed on node test.sama_pos.unique_record:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.unique_record", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  with first_vs_latest as (
+    select dimension, name_key, week_start,
+           arg_min(value_k_sar, report_date) as value_first,
+           arg_max(value_k_sar, report_date) as value_latest
+    from "sama_pos"."main"."int_sama__pos_weekly_latest"
+    group by all
+)
+select * from first_vs_latest where value_first <> value_latest
+  
+  
+      
+    ) dbt_internal_test
+07:38:25.085674 [debug]: drop(query_span_guard) (span exit/export) took 28.1µs
+07:38:25.086611 [info ]: Finished running [  0.05s] test main_dbt_test__audit.unique_record [pass]
+07:38:25.086984 [info ]:     Passed test  unique_record [10 of 11 in 0.05s]
+07:38:25.110242 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 56.5999ms
+07:38:25.110289 [debug]: reader.schema() took 400ns
+07:38:25.110744 [debug]: batch-consume loop (for res in reader) took 436.5µs
+07:38:25.111006 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 59.8957ms
+07:38:25.111022 [debug]: concat_batches + normalize_result_column_names took 5µs
+07:38:25.111029 [debug]: record_current_span_status_from_attrs took 2.5µs
+07:38:25.111039 [debug]: Query executed on node test.sama_pos.unique_int_sama__pos_weekly_latest_pos_week_id.f0c7adeda8:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.unique_int_sama__pos_weekly_latest_pos_week_id.f0c7adeda8", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    pos_week_id as unique_field,
+    count(*) as n_records
+
+from "sama_pos"."main"."int_sama__pos_weekly_latest"
+where pos_week_id is not null
+group by pos_week_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+07:38:25.111067 [debug]: drop(query_span_guard) (span exit/export) took 32.2µs
+07:38:25.112082 [info ]: Finished running [  0.07s] test main_dbt_test__audit.unique_int_sama__pos_weekly_latest_pos_week_id [pass]
+07:38:25.112189 [info ]:     Passed test  unique_int_sama__pos_weekly_latest_pos_week_id [9 of 11 in 0.08s]
+07:38:25.126155 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 73.5849ms
+07:38:25.126183 [debug]: reader.schema() took 400ns
+07:38:25.126401 [debug]: batch-consume loop (for res in reader) took 207µs
+07:38:25.126658 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 78.6475ms
+07:38:25.126676 [debug]: concat_batches + normalize_result_column_names took 5.9µs
+07:38:25.126684 [debug]: record_current_span_status_from_attrs took 2.4µs
+07:38:25.126693 [debug]: Query executed on node test.sama_pos.not_null_int_sama__pos_weekly_latest_pos_week_id.5e699cc324:
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.not_null_int_sama__pos_weekly_latest_pos_week_id.5e699cc324", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select pos_week_id
+from "sama_pos"."main"."int_sama__pos_weekly_latest"
+where pos_week_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+07:38:25.126722 [debug]: drop(query_span_guard) (span exit/export) took 32.7µs
+07:38:25.127546 [info ]: Finished running [  0.09s] test main_dbt_test__audit.not_null_int_sama__pos_weekly_latest_pos_week_id [pass]
+07:38:25.127858 [info ]: Finished running [  0.36s] (11 nodes, 0 skipped, 0 errors)
+07:38:25.128253 [info ]:     Passed test  not_null_int_sama__pos_weekly_latest_pos_week_id [11 of 11 in 0.09s]
+07:38:26.704278 [info ]: New version available 2.0.14 (run `dbt system update`)
+07:38:26.949010 [info ]: 
+==================== Execution Summary =====================
+Finished 'build' with 2 warnings for target 'dev' [3.2s]
+Processed: 3 models | 8 tests
+Summary: 11 total | 10 success | 1 warn

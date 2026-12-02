@@ -117,11 +117,35 @@ def detect_section(line: str, current: str | None) -> str | None:
 
 
 # --------------------------------------------------------------------------- parsing
+
+def numbers_only(line: str, n_weeks: int):
+    tokens = line.split()
+    if len(tokens) == 2 * n_weeks + 2 and all(NUM_RE.fullmatch(t) for t in tokens):
+        return [_num(t) for t in tokens]
+    return None
+
+
 def parse_text(text_pages: list[str], source: str) -> list[dict]:
     rows: list[dict] = []
     section: str | None = None
     weeks: list[tuple[date, date]] = []
     prev_line = ""
+    pending: tuple[list[float], str] | None = None      # (numbers, arabic line) awaiting the english name
+
+    def emit(name_en, name_ar, nums, page_no):
+        for k, (ws, we) in enumerate(weeks):
+            rows.append({
+                "source_file": source,
+                "page": page_no,
+                "dimension": section,
+                "name_en": name_en,
+                "name_ar": name_ar,
+                "week_start": ws.isoformat(),
+                "week_end": we.isoformat(),
+                "n_transactions_k": nums[2 * k],
+                "value_k_sar": nums[2 * k + 1],
+            })
+
     for page_no, text in enumerate(text_pages, 1):
         for raw in text.splitlines():
             line = raw.strip()
@@ -130,12 +154,29 @@ def parse_text(text_pages: list[str], source: str) -> list[dict]:
             section = detect_section(line, section)
             found = parse_weeks(line)
             if len(found) >= 2:
-                weeks = found
+                weeks, pending = found, None
                 prev_line = line
                 continue
             if not weeks or section is None:
                 prev_line = line
                 continue
+
+            # case 1: three-line row (arabic / numbers / english)
+            nums = numbers_only(line, len(weeks))
+            if nums is not None:
+                pending = (nums, prev_line)
+                prev_line = line
+                continue
+            if pending is not None:
+                name_en = clean_en(line)
+                if name_en and not re.search(r"\d", line):
+                    emit(name_en, clean_ar(pending[1]), pending[0], page_no)
+                    pending = None
+                    prev_line = line
+                    continue
+                pending = None
+
+            # case 2: one-line row (name + numbers), e.g. the city table
             hit = split_row(line, len(weeks))
             if hit is None:
                 prev_line = line
@@ -143,21 +184,8 @@ def parse_text(text_pages: list[str], source: str) -> list[dict]:
             label, nums = hit
             name_en = clean_en(label)
             name_ar = clean_ar(label) or clean_ar(prev_line)
-            if not name_en:
-                prev_line = line
-                continue
-            for k, (ws, we) in enumerate(weeks):
-                rows.append({
-                    "source_file": source,
-                    "page": page_no,
-                    "dimension": section,
-                    "name_en": name_en,
-                    "name_ar": name_ar,
-                    "week_start": ws.isoformat(),
-                    "week_end": we.isoformat(),
-                    "n_transactions_k": nums[2 * k],
-                    "value_k_sar": nums[2 * k + 1],
-                })
+            if name_en:
+                emit(name_en, name_ar, nums, page_no)
             prev_line = line
     return rows
 

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMA POS: قرارات ما بعد load</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision log for the second stage of the project
+   IDEA an engineering decision record, same handbook as the setup report
+   PICTURE coverage strip: which years of SAMA reports were actually read
+   COLOUR pale pink band, ink, teal for read data, claret for gaps
+   TYPE IBM Plex Sans Arabic + JetBrains Mono
+   LAYOUT finding + coverage strip on top; decisions as numbered rows below */
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--band:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#efe8e4);--mute:light-dark(#5b5552,#a99f9a);--teal:light-dark(#0d7680,#4fb3bc);--claret:light-dark(#990f3d,#e36b92);--rule:light-dark(#e6d6d1,#3a302c);--panel:light-dark(#fbf3f1,#1f1917);--code:light-dark(#f6f1ef,#1b1716)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1080px;margin-inline:auto}
+header.band{background:var(--band)}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.15;margin:0 0 12px;font-weight:700;text-wrap:balance}
+.lede{font-size:18px;max-width:62ch;margin:0 0 28px}
+h2{font-size:26px;line-height:1.3;margin:0 0 6px}
+h3{font-size:18px;margin:26px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:68ch}
+section{border-top:1px solid var(--rule)}
+p,li{max-width:72ch}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}
+:not(pre)>code{background:var(--code);padding:1px 5px;border-radius:4px;direction:ltr;unicode-bidi:isolate}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+.st{position:relative;background:var(--bg);border:2px solid var(--ink);padding:16px 14px 18px;margin-inline-end:28px}
+.st:last-child{margin-inline-end:0}
+.st:not(:last-child)::after{content:"";position:absolute;top:50%;inset-inline-end:-30px;width:28px;height:3px;background:var(--teal)}
+.st:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 6px);inset-inline-end:-31px;border:7px solid transparent;border-inline-end:0;border-inline-start:9px solid var(--teal)}
+.st b{display:block;font-size:19px;line-height:1.3}
+.st .tool{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--teal);direction:ltr;display:block;text-align:right}
+.st ul{margin:8px 0 0;padding-inline-start:18px;font-size:14px;line-height:1.55}
+.st.dbt{background:var(--teal);color:#fff;border-color:var(--teal)}
+.st.dbt .tool{color:#d9f3f5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-inline-end:6px;vertical-align:-1px;border:2px solid var(--ink)}
+.legend span.d::before{background:var(--teal);border-color:var(--teal)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--band);outline:none}
+@media(max-width:900px){nav.toc{position:static}}
+.code{position:relative;margin:10px 0 18px}
+pre{overflow-x:auto;margin:0;background:var(--code);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace;text-align:left}
+pre code{font-size:inherit;overflow-wrap:normal}
+.cp{position:absolute;top:8px;left:8px;font:600 13px "IBM Plex Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:6px 12px;min-height:36px;cursor:pointer}
+.cp:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:52px;margin-bottom:8px;max-width:none}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.note{border-inline-start:4px solid var(--claret);background:var(--panel);padding:12px 16px;margin:14px 0;max-width:72ch}
+.ok{border-inline-start-color:var(--teal)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td code{white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.dec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.dec:last-child{border-bottom:0}
+.dec h3{margin-top:0}
+.dec .why{font-weight:600;color:var(--teal)}
+details{border:1px solid var(--rule);border-radius:8px;padding:0 16px;background:var(--panel)}
+summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:780px){.pipe{grid-template-columns:minmax(0,1fr)}.st{margin-inline-end:0;margin-bottom:28px}.st:last-child{margin-bottom:0}.st:not(:last-child)::after{top:auto;bottom:-27px;inset-inline-end:auto;right:50%;width:3px;height:26px}.st:not(:last-child)::before{top:auto;bottom:-31px;inset-inline-end:auto;right:calc(50% - 6px);border:7px solid transparent;border-bottom:0;border-top:9px solid var(--teal);transform:none}.two,.dec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+
+.cov{margin:6px 0 4px}
+.strip{direction:ltr;display:flex;height:58px;border:2px solid var(--ink);background:var(--bg)}
+.strip>div{direction:rtl;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;padding:0 8px;text-align:center;line-height:1.25}
+.strip .gap{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--claret) 22%,var(--bg)) 0 8px,var(--bg) 8px 16px);color:var(--claret)}
+.strip .ok{background:var(--teal);color:#fff;border-color:transparent}
+.yrs{position:relative;height:20px;font:13px "JetBrains Mono",monospace;color:var(--mute);margin-top:6px;direction:ltr}
+.yrs span{position:absolute;top:0;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:22px}
+.kpi{border-top:3px solid var(--ink);padding-top:8px}
+.kpi b{display:block;font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.bad{border-top-color:var(--claret)}.kpi.bad b{color:var(--claret)}
+.kpi.good{border-top-color:var(--teal)}
+.lin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px;direction:ltr;justify-content:flex-end}
+.lin span{font:600 13px "JetBrains Mono",monospace;border:2px solid var(--ink);padding:6px 10px;background:var(--bg)}
+.lin span.d{background:var(--teal);border-color:var(--teal);color:#fff}
+.lin i{font-style:normal;color:var(--teal);font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:3px;white-space:nowrap}
+.tag.done{background:color-mix(in srgb,var(--teal) 18%,var(--bg));color:var(--teal)}
+.tag.open{background:color-mix(in srgb,var(--claret) 15%,var(--bg));color:var(--claret)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>قرارات ما بعد load: الـ PDFs المقروءة بتغطي سنتين بس من ست سنين</h1>
+<p class="lede">طبقات dbt لبيانات ساما شغالة ومتختبرة، والـ dedup بقى في dbt بدل Python. بس من أصل 320 تقرير اتنزّلوا، 222 طلع منهم 0 صفوف. وده بيحدد القرار الجاي: نطوّر الـ parser، ولا نكمّل التاريخ من KAPSARC.</p>
+<div class="cov" aria-label="تغطية تقارير ساما">
+<div class="strip"><div class="gap" style="flex:222">222 تقرير بشكل قديم: مااتقروش</div><div class="ok" style="flex:98">98 اتقروا</div></div>
+<div class="yrs"><span style="left:0">2020</span><span style="left:69.4%;transform:translateX(-50%)">Nov 2024</span><span style="right:0">Nov 2026</span></div>
+</div>
+<div class="kpis">
+<div class="kpi"><b>320</b><span>تقرير PDF اتنزّل</span></div>
+<div class="kpi bad"><b>222</b><span>تقرير طلع منه 0 صفوف</span></div>
+<div class="kpi good"><b>107</b><span>أسبوع متتالي من غير فجوات</span></div>
+<div class="kpi"><b>0</b><span>مراجعة أكبر من 0.5%</span></div>
+</div>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+<a href="#verify">التحقق</a><a href="#sources">الـ sources</a><a href="#layers">الطبقات</a><a href="#dedup">الـ dedup</a><a href="#tests">الاختبارات</a><a href="#cleanup">التنضيف</a><a href="#coverage">التغطية</a><a href="#kapsarc">KAPSARC</a><a href="#next">المفتوح</a>
+</div></nav>
+
+<main>
+<section id="verify" class="band"><div class="wrap">
+<h2>1. أول خطوة بعد load: نتأكد من DuckDB مباشرة <span class="tag done">اتعمل</span></h2>
+<p>بعد <code>load</code> سألنا DuckDB عن جداوله عن طريق <code>information_schema</code>. الخطوة دي مش محتاجة أي ملف dbt، لأن <code>information_schema</code> جدول نظام موجود في أي داتابيز. الجداول وصلت لـ schema <code>raw</code>.</p>
+<div class="note ok"><strong>القرار:</strong> ملف الـ sources مش شرط عشان الداتا تتقري. وجوده عشان <code>source()</code> في الـ models، وعشان dbt يرسم الـ lineage، ويشغّل الاختبارات على البيانات الخام.</div>
+</div></section>
+
+<section id="sources" class="band"><div class="wrap">
+<h2>2. الـ sources بتتقسم حسب الجهة، مش حسب الـ schema <span class="tag done">اتعمل</span></h2>
+<div class="two">
+<div>
+<p>مصدرين، <code>sama</code> و<code>kapsarc</code>، والاتنين في نفس الـ schema. التقسيم ده بيخلّي الـ lineage graph يوضح إن فيه جهتين مختلفتين بيتدمجوا.</p>
+<p><code>source('sama', 'sama_pdf_pos_all')</code> بتتحول وقت الـ compile لـ <code>"sama_pos"."raw"."sama_pdf_pos_all"</code>. أما <code>ref()</code> فبتشاور على model باسم الملف بتاعه، ومنها dbt بيعرف ترتيب التشغيل لوحده.</p>
+<p><strong>مافيش حاجة اسمها <code>source.sql</code>.</strong> المصادر بتتعرّف في YAML بس.</p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>sources:
+  - name: sama
+    schema: raw
+    tables:
+      - name: sama_pdf_pos_all      # كل الصفوف من كل التقارير
+  - name: kapsarc
+    schema: raw
+    tables:
+      - name: kapsarc_pos</code></pre></div></div>
+</div>
+<h3>التسميات</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>الطبقة</th><th>الاسم</th><th>الحالة</th></tr></thead>
+<tbody>
+<tr><td>sources</td><td><code>models/staging/_source.yml</code></td><td>اتعمل</td></tr>
+<tr><td>staging</td><td><code>stg_sama__pos_report_rows</code></td><td>اتعمل</td></tr>
+<tr><td>staging</td><td><code>stg_kapsarc__pos_weekly</code></td><td>مستني شكل الجدول</td></tr>
+<tr><td>intermediate</td><td><code>int_sama__pos_weekly_latest</code></td><td>اتعمل</td></tr>
+<tr><td>intermediate</td><td><code>int_reconciliation__sama_vs_kapsarc</code></td><td>مقترح</td></tr>
+<tr><td>marts</td><td><code>fct_pos_weekly</code></td><td>لسه</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="layers" class="band"><div class="wrap">
+<h2>3. الـ staging صورة طبق الأصل من المصدر <span class="tag done">اتعمل</span></h2>
+<div class="lin"><span>raw.sama_pdf_pos_all</span><i>→</i><span class="d">stg_sama__pos_report_rows</span><i>→</i><span class="d">int_sama__pos_weekly_latest</span></div>
+<div class="two">
+<div>
+<p>الـ staging بيغيّر أسماء، ويحدد أنواع، وينضّف تنضيف خفيف. ومافيهوش أي قرار بيزنس. الـ grain بتاعه: <strong>تقرير × بُعد × اسم × أسبوع</strong>.</p>
+<ul>
+<li><strong><code>name_key</code>:</strong> حروف صغيرة ومسافات موحدة. ظهر في الداتا إن المدينة نفسها مكتوبة <code>ABHA</code> في تقارير 2024 و<code>Abha</code> في الأحدث.</li>
+<li><strong>الأنواع بتتحدد هنا:</strong> كل الأعمدة اتحمّلت نصوص (<code>all_varchar</code>)، والـ <code>cast</code> بيفشل بصوت عالي لو فيه قيمة مش رقم.</li>
+<li><strong><code>is_total</code>:</strong> بيفصل صف الإجمالي، وبنستخدمه في فحص sum-of-parts.</li>
+<li><strong><code>report_row_id</code>:</strong> مفتاح واحد للـ grain، عشان test الـ <code>unique</code> يشتغل من غير package.</li>
+</ul>
+<h3>Long للأسابيع، Wide للمؤشرات</h3>
+<p>الأسابيع صفوف لأن عددها بيزيد كل أسبوع. والمؤشرين، عدد العمليات والقيمة، أعمدة لأنهم ثابتين ودايمًا بيتستخدموا مع بعض. ومتوسط قيمة العملية بيتحسب على طول: <code>value_k_sar / n_transactions_k</code>.</p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>select
+    dimension,
+    regexp_replace(lower(trim(name_en)), &#x27;\s+&#x27;, &#x27; &#x27;, &#x27;g&#x27;)  as name_key,
+    trim(name_en)                                           as name_en,
+    trim(name_ar)                                           as name_ar,
+    cast(week_start as date)                                as week_start,
+    cast(week_end as date)                                  as week_end,
+    cast(n_transactions_k as double)                        as n_transactions_k,
+    cast(value_k_sar as double)                             as value_k_sar,
+    lower(trim(name_en)) = &#x27;total&#x27;                          as is_total,
+    source_file,
+    cast(report_date as date)                               as report_date
+from {{ source(&#x27;sama&#x27;, &#x27;sama_pdf_pos_all&#x27;) }}</code></pre></div></div>
+</div>
+</div></section>
+
+<section id="dedup" class="band"><div class="wrap">
+<h2>4. "آخر تقرير هو المرجع" قرار بيزنس، فمكانه intermediate <span class="tag done">اتعمل</span></h2>
+<div class="two">
+<div>
+<p><strong>المشكلة:</strong> الـ dedup في Python كان بيقارن <code>name_en</code> زي ما هي، والمقارنة حساسة لحالة الحروف. فالأسبوع اللي جه باسم <code>ABHA</code> في تقرير وباسم <code>Abha</code> في تقرير تاني كان بيعدّي الاتنين، وبعد توحيد الاسم في staging كانوا هيطلعوا تكرار.</p>
+<p><strong>القرار الأول:</strong> ننقل الـ dedup لـ dbt.</p>
+<p><strong>القرار التاني، ومن أحمد:</strong> مش في الـ staging، لأن الـ staging لازم يفضل صورة من المصدر. فالـ dedup اتعمل في intermediate.</p>
+<p>أحمد عدّل <code>sama_pos.py</code> بإيده: شال الـ dedup، وملف الـ revisions، والـ prints اللي بتعتمد عليهم، وجدول <code>sama_pdf_pos</code> من <code>cmd_load</code>. وفضّل سطر <code>report_date</code>، لأن dbt محتاجه عشان يعرف أنهي تقرير أحدث.</p>
+<p class="sub">Commit: <code>Transferred making sure of unique record per dimension and week from Python to intermediate model</code></p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>select
+    *,
+    dimension || &#x27;|&#x27; || name_key || &#x27;|&#x27; || cast(week_start as varchar) as pos_week_id
+from {{ ref(&#x27;stg_sama__pos_report_rows&#x27;) }}
+qualify row_number() over (
+    partition by dimension, name_key, week_start
+    order by report_date desc
+) = 1</code></pre></div></div>
+</div>
+</div></section>
+
+<section id="tests" class="band"><div class="wrap">
+<h2>5. الاختبارات: كل طبقة ليها test بيمسك نوع غلط مختلف <span class="tag done">اتعمل</span></h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>الاختبار</th><th>على</th><th>لو فشل يبقى</th></tr></thead>
+<tbody>
+<tr><td><code>not_null</code></td><td>المصدر الخام</td><td>عمود أساسي فاضي جاي من الـ parsing</td></tr>
+<tr><td><code>unique</code> على <code>report_row_id</code></td><td>staging</td><td>نفس الاسم ظهر مرتين جوه تقرير واحد، ودي مشكلة parsing</td></tr>
+<tr><td><code>unique</code> على <code>pos_week_id</code></td><td>intermediate</td><td>الـ dedup نفسه فيه مشكلة</td></tr>
+<tr><td><code>unique_record.sql</code></td><td>intermediate</td><td>فضل أسبوع بصفّين بقيمتين مختلفتين بعد الـ dedup</td></tr>
+<tr><td>اختبار المراجعات</td><td>staging</td><td>ساما عدّلت قيمة أسبوع بأكتر من 0.5%</td></tr>
+</tbody></table></div>
+<div class="two" style="margin-top:20px">
+<div>
+<h3 style="margin-top:0">قرار أحمد: test الـ dedup على الـ intermediate</h3>
+<p>بيتأكد إن الـ dedup اتنفذ صح. لو فضل صفّين لنفس الأسبوع بقيمتين مختلفتين، <code>arg_min</code> و<code>arg_max</code> هيختلفوا والـ test هيفشل. وهو مكمّل لـ <code>unique</code>، اللي بيمسك كمان التكرار اللي القيم فيه متطابقة.</p>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>-- tests/unique_record.sql  (على الـ intermediate)
+with first_vs_latest as (
+    select dimension, name_key, week_start,
+           arg_min(value_k_sar, report_date) as value_first,
+           arg_max(value_k_sar, report_date) as value_latest
+    from {{ ref(&#x27;int_sama__pos_weekly_latest&#x27;) }}
+    group by all
+)
+select * from first_vs_latest where value_first &lt;&gt; value_latest</code></pre></div>
+</div>
+<div>
+<h3 style="margin-top:0">وملف جديد على الـ staging للمراجعات</h3>
+<p>بيقرا كل النسخ، فبيقدر يقارن أول نشر بآخر نشر. والنتيجة: <strong>0 صفوف</strong>، يعني مافيش مراجعة أكبر من 0.5%.</p>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>-- tests/unique_tests_raw.sql  (على الـ staging)
+with first_vs_latest as (
+    select dimension, name_key, week_start,
+           arg_min(value_k_sar, report_date) as value_first,
+           arg_max(value_k_sar, report_date) as value_latest,
+           count(*)                          as n_reports
+    from {{ ref(&#x27;stg_sama__pos_report_rows&#x27;) }}
+    group by all
+)
+select * from (
+    select *,
+           round(100 * (value_latest / nullif(value_first, 0) - 1), 2) as revision_pct
+    from first_vs_latest
+    where value_first &lt;&gt; value_latest)
+where abs(revision_pct) &gt; 0.5</code></pre></div>
+</div>
+</div>
+<div class="note"><strong>الفرق بين test وmodel:</strong> الـ test بيسأل "هل الداتا مكسورة؟"، ولو فشل الـ build بيقف. والـ model بيسأل "إيه اللي حصل؟"، والنتيجة بتتحفظ وتتحلل. والمراجعات معلومة مش غلط، فلو اتحطت في test من غير <code>severity='warn'</code>، الـ build هيقف على حاجة سليمة.</div>
+</div></section>
+
+<section id="cleanup" class="band"><div class="wrap">
+<h2>6. التنضيف: نسخة واحدة للحقيقة <span class="tag open">مطلوب</span></h2>
+<ul>
+<li><strong><code>raw.sama_pdf_pos</code>:</strong> نسخة Python اللي فيها ثغرة حالة الحروف. بتتمسح من DuckDB وبتتشال من <code>_source.yml</code>، عشان ماحدش يبني عليها بالغلط.</li>
+<li><strong>views قديمة:</strong> <code>stg_sama__pos_weekly</code> (الاسم القديم للـ staging) و<code>_stg__draft</code>. dbt مابيمسحش الـ views بتاعة الملفات اللي اتمسحت أو اتغيّر اسمها. والمسودات مكانها <code>analyses/</code>.</li>
+<li><strong><code>sama_pos.duckdb</code> كان متتبَّع في Git:</strong> ظاهر جنبه <strong>M</strong> في VS Code. بيخرج من Git ويفضل على الجهاز، و<code>*.duckdb</code> لازم تبقى في <code>.gitignore</code>.</li>
+<li><strong>اسماء الاختبارات:</strong> <code>unique_tests_raw.sql</code> بيختبر حجم المراجعات، مش التكرار. والاسم الأوضح <code>assert_no_large_revisions.sql</code>، ومعاه <code>severity='warn'</code>.</li>
+</ul>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>git ls-files | findstr duckdb
+git rm --cached sama_pos.duckdb          # يفضل على الجهاز، ويخرج من Git
+
+python -c &quot;import duckdb; con=duckdb.connect(&#x27;sama_pos.duckdb&#x27;); con.execute(&#x27;drop table if exists raw.sama_pdf_pos&#x27;); con.execute(&#x27;drop view if exists main.stg_sama__pos_weekly&#x27;); con.execute(&#x27;drop view if exists main._stg__draft&#x27;); print(&#x27;done&#x27;)&quot;</code></pre></div>
+</div></section>
+
+<section id="coverage" class="band"><div class="wrap">
+<h2>7. التغطية: التقارير القديمة بشكل مختلف <span class="tag open">قرار مفتوح</span></h2>
+<div class="two">
+<div>
+<p>الـ PDFs المقروءة بتغطي من <strong>3 نوفمبر 2024</strong> لحد <strong>15 نوفمبر 2026</strong>: 107 أسبوع متتالي. بس 320 تقرير أسبوعي المفروض يغطوا حوالي 6 سنين.</p>
+<p>سجل الـ parsing أكّد السبب: <strong>222 من 320</strong> طلع منهم 0 صفوف، وأسماؤهم من 2020 لحد 2024، زي <code>Weekly_Point_of_Sales_Transactions_Report_05Sep2020.pdf</code>. والتقارير القديمة دي بشكل مختلف: القطاعات والمدن غالبًا في جدول واحد، مش جدولين منفصلين، فالـ parser ماعرفهاش.</p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline &quot;select min(week_start), max(week_start), count(distinct week_start) from {{ source(&#x27;sama&#x27;, &#x27;sama_pdf_pos_all&#x27;) }}&quot;
+
+python -c &quot;import pandas as pd; l=pd.read_csv(&#x27;data/raw/sama_pos_parse_log.csv&#x27;); print(&#x27;total:&#x27;, len(l), &#x27; zero rows:&#x27;, (l.rows==0).sum())&quot;</code></pre></div></div>
+</div>
+<h3>الاختيارين</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>الاختيار</th><th>المكسب</th><th>التكلفة</th></tr></thead>
+<tbody>
+<tr><td>تطوير الـ parser للشكل القديم</td><td>6 سنين من مصدر واحد، وبالتقسيم اللي احنا اخترناه</td><td>شغل أكتر، وشكل تالت أو رابع للتقارير ممكن يظهر</td></tr>
+<tr><td>KAPSARC للتاريخ القديم</td><td>تاريخ جاهز من غير parsing، وفترة التداخل تبقى reconciliation</td><td>تقسيم قطاعات قديم محتاج mapping، ومعتمد على تحديثات جهة تانية</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="kapsarc" class="band"><div class="wrap">
+<h2>8. KAPSARC: staging، والتسوية مع ساما ممكن تبقى output قائم بذاته <span class="tag open">مستني describe</span></h2>
+<div class="two">
+<div>
+<p><strong>محتاج staging؟</strong> أيوه. كل مصدر ليه staging model، وماحدش يقرا من الـ source مباشرة غير الـ staging.</p>
+<p><strong>الشكل المتوقع:</strong> الـ schema المنشور بتاعه فيه <code>starting_date</code> و<code>sectors</code> و<code>city</code> و<code>value</code> بوحدات متعددة. يعني غالبًا جدول long فيه عمود بيقول القيمة دي عدد ولا قيمة ولا نسبة تغير. فالـ staging هيفضل أسماء وأنواع بس، والـ pivot للمؤشرات يتعمل في intermediate، بنفس منطق الـ dedup.</p>
+</div>
+<div>
+<p><strong>التسوية بين المصدرين بتختبر الاتجاهين:</strong></p>
+<ul>
+<li>KAPSARC بيختبر الـ parser: تطابق مع مصدر مستقل أقوى من أي test.</li>
+<li>ساما بتختبر KAPSARC: أسابيع ناقصة؟ أرقامه أول نشر ولا آخر نشر؟ قطاعات اتنقلت غلط؟</li>
+</ul>
+<p>وهتجاوب على: التغطية، ونسبة الأسابيع المتطابقة في حدود 0.5%، وتركز الفروق حسب القطاع.</p>
+</div>
+</div>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline &quot;describe raw.kapsarc_pos&quot; --limit 20</code></pre></div>
+</div></section>
+
+<section id="next" class="band"><div class="wrap">
+<h2>المفتوح بالترتيب</h2>
+<ol class="steps">
+<li>التنضيف في قسم 6، وبعده <code>dbt build</code> وcommit.</li>
+<li>نشيل شرط الـ 0.5% مؤقتًا ونشوف: هل فيه مراجعات أصلًا ولا ساما مابتعدّلش أرقامها خالص؟</li>
+<li><code>describe raw.kapsarc_pos</code>، وأول وآخر تاريخ فيه.</li>
+<li>القرار: تطوير الـ parser للتقارير القديمة، ولا KAPSARC للتاريخ.</li>
+<li><code>stg_kapsarc__pos_weekly</code>، وبعده الـ reconciliation.</li>
+</ol>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">مصادر البيانات: البنك المركزي السعودي (ساما)، تقارير نقاط البيع الأسبوعية؛ وKAPSARC Data Portal. الأرقام من مخرجات المشروع حتى 1 ديسمبر 2026.</div></footer>
+<script>
+{
+const btns=document.querySelectorAll('.cp');
+btns.forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.parentElement.querySelector('code').textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='اتنسخ';}catch(e){b.textContent='انسخ يدويًا';}
+  setTimeout(()=>{b.textContent='نسخ';},1600);
+}));
+}
+</script>
+</body>
+</html>

@@ -19593,3 +19593,1737 @@ Summary: 3 total | 3 success
 08:43:37.883152 [debug]: Ignoring unsupported LSP notification
 08:49:56.868107 [debug]: Ignoring unsupported LSP notification
 08:54:56.604727 [debug]: Ignoring unsupported LSP notification
+==================== 2026-12-01T07:11:38.178888Z | 00000000-0000-0000-0000-000000000000 ====================
+==================== 2026-12-01T07:11:38.181215Z | 7a65c867-3e2c-4438-9023-652257b23ff4 ====================
+07:11:38.181454 [info ]: Starting dbt LSP server
+07:11:38.181626 [info ]: Connecting to LSP client on port 8000
+07:11:38.255958 [info ]: Successfully connected to LSP client
+07:11:38.256022 [info ]: Creating LSP service...
+07:11:38.260842 [info ]: Creating LSP server...
+07:11:38.260872 [info ]: Starting LSP server...
+07:11:38.771807 [info ]: Loading profiles.yml
+==================== 2026-12-01T07:11:39.071793Z | 66d9463c-e8fd-44e5-9f62-247d50b22fcf ====================
+07:11:39.072291 [info ]: Started loading project
+07:11:39.074390 [info ]: Loading profiles.yml
+07:11:39.119103 [debug]:    Started loading packages
+07:11:39.135405 [debug]:     Loaded [  0.02s] packages
+07:11:39.143292 [info ]: Finished loading project [  0.07s]
+07:11:39.146426 [info ]: Started parsing (6 nodes)
+07:11:39.328812 [debug]:    Started building model nodes
+07:11:39.328868 [debug]:    Started building model nodes
+07:11:39.328900 [debug]:   Finished [  0.00s] building model nodes
+07:11:39.328912 [debug]:   Finished [  0.00s] building model nodes
+07:11:39.330717 [debug]:    Started resolving data tests
+07:11:39.330769 [debug]:    Started resolving data tests
+07:11:39.330889 [debug]:   Finished [  0.00s] resolving data tests
+07:11:39.330897 [debug]:   Finished [  0.00s] resolving data tests
+07:11:39.334985 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.01s]
+07:11:39.337488 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+07:11:39.338763 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+07:11:39.354002 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.01s]
+07:11:39.355868 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+07:11:39.357531 [debug]:    Started building model nodes
+07:11:39.362697 [debug]:   Finished [  0.01s] building model nodes
+07:11:39.364290 [debug]:    Started resolving data tests
+07:11:39.364468 [debug]:   Finished [  0.00s] resolving data tests
+07:11:39.364850 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.01s]
+07:11:39.367195 [debug]:    Started typechecking macros
+07:11:40.308753 [debug]:   Finished [  0.94s] typechecking macros
+07:11:40.310944 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+07:11:40.315945 [info ]: Finished parsing [  1.17s] (6 nodes, 0 skipped, 0 errors)
+07:11:40.324283 [info ]: Cached model count updated: 3 models (estimate)
+07:11:40.324629 [info ]: Cached model count updated: 3 models (accurate)
+07:11:40.325171 [info ]: Started scheduling
+07:11:40.327883 [info ]: Finished scheduling [  0.00s]
+07:11:40.328068 [debug]: Compilation - 2 nodes selected: {"model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+07:11:40.328708 [info ]: Started scheduling
+07:11:40.328957 [info ]: Finished scheduling [  0.00s]
+07:11:40.331168 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+07:11:40.350406 [info ]: Started building task graph
+07:11:40.352316 [info ]: Finished building task graph [  0.00s]
+07:11:41.047994 [info ]: Started rendering (2 nodes)
+07:11:41.048068 [info ]: Started model main.int_sama__pos_weekly_latest
+07:11:41.048116 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+07:11:41.048281 [info ]: Started model main.stg_sama__pos_report_rows
+07:11:41.048325 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:11:41.274544 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+07:11:41.274651 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:11:41.275212 [debug]: Finished rendering [  0.23s] model main.int_sama__pos_weekly_latest [success]
+07:11:41.275360 [info ]: Started analyzing (2 nodes)
+07:11:41.275401 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+07:11:41.275458 [debug]: Finished rendering [  0.23s] model main.stg_sama__pos_report_rows [success]
+07:11:41.275492 [info ]: Finished rendering [  0.23s] (2 nodes, 0 skipped, 0 errors)
+07:11:41.275542 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:11:41.295068 [debug]: Finished analyzing [  0.02s] model main.int_sama__pos_weekly_latest [success]
+07:11:41.295120 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 2 in 0.25s]
+07:11:41.330614 [debug]: Finished analyzing [  0.06s] model main.stg_sama__pos_report_rows [success]
+07:11:41.334096 [info ]: Finished analyzing [  0.06s] (2 nodes, 0 skipped, 0 errors)
+07:11:41.334186 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 2 in 0.28s]
+07:11:41.380277 [info ]: Started scheduling
+07:11:41.380349 [info ]: Finished scheduling [  0.00s]
+07:11:41.380708 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 1 warning for target 'dev' [2.3s]
+Processed: 2 models
+Summary: 2 total | 2 success
+07:11:41.381054 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:11:41.760149Z | 5fcf927c-3fe3-47d4-a979-3212fa66b9f2 ====================
+07:11:41.760285 [info ]: Started loading project
+07:11:41.761692 [info ]: Loading profiles.yml
+07:11:41.779725 [info ]: Finished loading project [  0.02s]
+07:11:41.865050 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [104ms]
+07:11:41.865250 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:11:42.419634Z | 8999bf01-67d3-4d78-ba2f-2909ceb72798 ====================
+07:11:42.419882 [info ]: Started loading project
+07:11:42.421560 [info ]: Loading profiles.yml
+07:11:42.439132 [info ]: Finished loading project [  0.02s]
+07:11:42.512755 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [93ms]
+07:11:42.512907 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:11:44.245630Z | 4baa4b2d-4ec3-4818-ad21-46a70e415164 ====================
+07:11:44.245700 [info ]: Started loading project
+07:11:44.246833 [info ]: Loading profiles.yml
+07:11:44.259189 [info ]: Finished loading project [  0.01s]
+07:11:44.299765 [info ]: Cached model count updated: 3 models (estimate)
+07:11:44.299791 [info ]: Cached model count updated: 3 models (accurate)
+07:11:44.299860 [info ]: Started scheduling
+07:11:44.299945 [info ]: Finished scheduling [  0.00s]
+07:11:44.299965 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+07:11:44.302257 [info ]: Started building task graph
+07:11:44.302351 [info ]: Finished building task graph [  0.00s]
+07:11:44.594690 [info ]: Started rendering (3 nodes)
+07:11:44.594719 [info ]: Started model main.int_sama__pos_weekly_latest
+07:11:44.594731 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+07:11:44.594757 [info ]: Started model main.stg_sama__pos_report_rows
+07:11:44.594768 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:11:44.594788 [info ]: Started model main._stg__draft
+07:11:44.594808 [debug]: Started rendering model main._stg__draft
+07:11:44.595709 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:11:44.595744 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+07:11:44.595820 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:11:44.595872 [info ]: Started analyzing (3 nodes)
+07:11:44.595885 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:11:44.595914 [debug]: Finished rendering [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:11:44.595939 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+07:11:44.596510 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:11:44.596538 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.00s]
+07:11:44.597663 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:11:44.597697 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.00s]
+07:11:44.600691 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+07:11:44.600839 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+07:11:44.600878 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+07:11:44.600915 [debug]: Started analyzing model main._stg__draft
+07:11:44.601358 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+07:11:44.601375 [info ]: Finished analyzing [  0.01s] (3 nodes, 0 skipped, 0 errors)
+07:11:44.601387 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.01s]
+07:11:44.608204 [info ]: Started scheduling
+07:11:44.608285 [info ]: Finished scheduling [  0.00s]
+07:11:44.608412 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [362ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+07:11:44.608564 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:45:26.130008Z | 31075cb8-6eaa-4577-9504-1d2d24d230cb ====================
+07:45:26.130102 [info ]: Started loading project
+07:45:26.131216 [info ]: Loading profiles.yml
+07:45:26.145602 [info ]: Finished loading project [  0.02s]
+07:45:26.201873 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [71ms]
+07:45:26.202784 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:45:27.820029Z | 89f121d2-7369-45a4-a9f3-a4f4efd870a4 ====================
+07:45:27.820130 [info ]: Started loading project
+07:45:27.821268 [info ]: Loading profiles.yml
+07:45:27.832512 [info ]: Finished loading project [  0.01s]
+07:45:27.864141 [info ]: Cached model count updated: 3 models (estimate)
+07:45:27.864199 [info ]: Cached model count updated: 3 models (accurate)
+07:45:27.864276 [info ]: Started scheduling
+07:45:27.864448 [info ]: Finished scheduling [  0.00s]
+07:45:27.864491 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+07:45:27.866872 [info ]: Started building task graph
+07:45:27.866957 [info ]: Finished building task graph [  0.00s]
+07:45:28.164974 [info ]: Started rendering (3 nodes)
+07:45:28.165043 [info ]: Started model main.int_sama__pos_weekly_latest
+07:45:28.165085 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+07:45:28.165161 [info ]: Started model main.stg_sama__pos_report_rows
+07:45:28.165212 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:45:28.165315 [info ]: Started model main._stg__draft
+07:45:28.165367 [debug]: Started rendering model main._stg__draft
+07:45:28.169586 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+07:45:28.169612 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:45:28.169618 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+07:45:28.169713 [debug]: Finished rendering [  0.00s] model main._stg__draft [success]
+07:45:28.169780 [info ]: Started analyzing (3 nodes)
+07:45:28.169801 [debug]: Started analyzing model main._stg__draft
+07:45:28.169857 [debug]: Finished rendering [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:45:28.169900 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+07:45:28.169947 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:45:28.169977 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+07:45:28.170008 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:45:28.170196 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+07:45:28.170228 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.00s]
+07:45:28.170448 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:45:28.170473 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.00s]
+07:45:28.171588 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:45:28.171604 [info ]: Finished analyzing [  0.00s] (3 nodes, 0 skipped, 0 errors)
+07:45:28.171614 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.01s]
+07:45:28.178366 [info ]: Started scheduling
+07:45:28.178444 [info ]: Finished scheduling [  0.00s]
+07:45:28.178563 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [358ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+07:45:28.178989 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:52:29.761731Z | 5faae644-a9c7-4271-8ffc-22fb9fe69c82 ====================
+07:52:29.761830 [info ]: Started loading project
+07:52:29.763014 [info ]: Loading profiles.yml
+07:52:29.775677 [info ]: Finished loading project [  0.01s]
+07:52:29.811266 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [49ms]
+07:52:29.811340 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:52:31.479773Z | 4e94c289-01b7-42fe-90c2-15935c145cb7 ====================
+07:52:31.479858 [info ]: Started loading project
+07:52:31.480945 [info ]: Loading profiles.yml
+07:52:31.492416 [info ]: Finished loading project [  0.01s]
+07:52:31.523149 [info ]: Cached model count updated: 3 models (estimate)
+07:52:31.523179 [info ]: Cached model count updated: 3 models (accurate)
+07:52:31.523231 [info ]: Started scheduling
+07:52:31.523314 [info ]: Finished scheduling [  0.00s]
+07:52:31.523343 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+07:52:31.525334 [info ]: Started building task graph
+07:52:31.525416 [info ]: Finished building task graph [  0.00s]
+07:52:31.808519 [info ]: Started rendering (3 nodes)
+07:52:31.808565 [info ]: Started model main.int_sama__pos_weekly_latest
+07:52:31.808589 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+07:52:31.808643 [info ]: Started model main.stg_sama__pos_report_rows
+07:52:31.808678 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:52:31.808707 [info ]: Started model main._stg__draft
+07:52:31.808721 [debug]: Started rendering model main._stg__draft
+07:52:31.813712 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:52:31.813752 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+07:52:31.813760 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+07:52:31.813835 [debug]: Finished rendering [  0.01s] model main.stg_sama__pos_report_rows [success]
+07:52:31.813871 [info ]: Started analyzing (3 nodes)
+07:52:31.813884 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:52:31.813908 [debug]: Finished rendering [  0.01s] model main.int_sama__pos_weekly_latest [success]
+07:52:31.813922 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+07:52:31.813941 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+07:52:31.813974 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+07:52:31.813995 [debug]: Started analyzing model main._stg__draft
+07:52:31.814262 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+07:52:31.814284 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.01s]
+07:52:31.814411 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:52:31.814437 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.01s]
+07:52:31.815544 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:52:31.815559 [info ]: Finished analyzing [  0.00s] (3 nodes, 0 skipped, 0 errors)
+07:52:31.815567 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.01s]
+07:52:31.822759 [info ]: Started scheduling
+07:52:31.822819 [info ]: Finished scheduling [  0.00s]
+07:52:31.822908 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [343ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+07:52:31.823069 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:52:49.896997Z | ae4bb669-80a5-437f-9eaa-5cba20b8f16b ====================
+07:52:49.897094 [info ]: Started loading project
+07:52:49.898457 [info ]: Loading profiles.yml
+07:52:49.913181 [info ]: Finished loading project [  0.02s]
+==================== 2026-12-01T07:52:49.918519Z | d5ebdfbb-872c-4628-9e37-d72bcc763734 ====================
+07:52:49.918600 [info ]: Started loading project
+07:52:49.919971 [info ]: Loading profiles.yml
+07:52:49.944281 [debug]:    Started loading packages
+07:52:49.954682 [debug]:     Loaded [  0.01s] packages
+07:52:49.955607 [info ]: Finished loading project [  0.04s]
+07:52:49.955823 [info ]: Started parsing (7 nodes)
+07:52:50.025427 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+07:52:50.026102 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+07:52:50.026749 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+07:52:50.028395 [debug]:    Started building model nodes
+07:52:50.028438 [debug]:   Finished [  0.00s] building model nodes
+07:52:50.028720 [debug]:    Started building model nodes
+07:52:50.028745 [debug]:   Finished [  0.00s] building model nodes
+07:52:50.029795 [debug]:    Started resolving data tests
+07:52:50.029848 [debug]:    Started resolving data tests
+07:52:50.029868 [debug]:   Finished [  0.00s] resolving data tests
+07:52:50.029895 [debug]:   Finished [  0.00s] resolving data tests
+07:52:50.033022 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+07:52:50.034987 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+07:52:50.035918 [debug]:    Started building model nodes
+07:52:50.037853 [debug]:   Finished [  0.00s] building model nodes
+07:52:50.038571 [debug]:    Started resolving data tests
+07:52:50.038670 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+07:52:50.040861 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+07:52:50.040882 [debug]:   Finished [  0.00s] resolving data tests
+07:52:50.041791 [debug]:    Started typechecking macros
+07:52:50.592237 [debug]:   Finished [  0.55s] typechecking macros
+07:52:50.593359 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+07:52:50.595505 [info ]: Finished parsing [  0.64s] (7 nodes, 0 skipped, 0 errors)
+07:52:50.598758 [info ]: Cached model count updated: 3 models (estimate)
+07:52:50.598789 [info ]: Cached model count updated: 3 models (accurate)
+07:52:50.598866 [info ]: Started scheduling
+07:52:50.598944 [info ]: Finished scheduling [  0.00s]
+07:52:50.598974 [debug]: Compilation - 0 nodes selected: {}
+07:52:50.601909 [warn ]: [NoNodesForSelectionCriteria (dbt1092)]: The selection criterion '' does not match any enabled nodes
+07:52:50.602485 [warn ]: [NoNodesSelected (dbt1601)]: Nothing to do. Try checking your model configs and model specification args
+07:52:50.602706 [info ]: Started scheduling
+07:52:50.602868 [info ]: Finished scheduling [  0.00s]
+07:52:50.603313 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+07:52:50.606526 [info ]: Started building task graph
+07:52:50.606568 [info ]: Finished building task graph [  0.00s]
+07:52:50.994799 [info ]: Started scheduling
+07:52:50.994899 [info ]: Finished scheduling [  0.00s]
+07:52:50.995216 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 3 warnings for target 'dev' [1.1s]
+07:52:50.995351 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [1.1s]
+07:52:51.002361 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:52:52.688475Z | daf9bb70-85cc-4d0d-ab9a-624bad5425b1 ====================
+07:52:52.688552 [info ]: Started loading project
+07:52:52.689660 [info ]: Loading profiles.yml
+07:52:52.703336 [info ]: Finished loading project [  0.01s]
+07:52:52.748653 [info ]: Cached model count updated: 3 models (estimate)
+07:52:52.748676 [info ]: Cached model count updated: 3 models (accurate)
+07:52:52.748720 [info ]: Started scheduling
+07:52:52.748804 [info ]: Finished scheduling [  0.00s]
+07:52:52.748827 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+07:52:52.750890 [info ]: Started building task graph
+07:52:52.750944 [info ]: Finished building task graph [  0.00s]
+07:52:53.037011 [info ]: Started rendering (3 nodes)
+07:52:53.037040 [info ]: Started model main.int_sama__pos_weekly_latest
+07:52:53.037052 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+07:52:53.037086 [info ]: Started model main.stg_sama__pos_report_rows
+07:52:53.037110 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:52:53.037151 [info ]: Started model main._stg__draft
+07:52:53.037187 [debug]: Started rendering model main._stg__draft
+07:52:53.042917 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+07:52:53.043144 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+07:52:53.043155 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+07:52:53.043206 [info ]: Started analyzing (3 nodes)
+07:52:53.043235 [debug]: Started analyzing model main._stg__draft
+07:52:53.043288 [debug]: Finished rendering [  0.01s] model main.int_sama__pos_weekly_latest [success]
+07:52:53.043331 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+07:52:53.043505 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+07:52:53.043538 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.01s]
+07:52:53.043931 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:52:53.043965 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.01s]
+07:52:53.044035 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:52:53.044196 [debug]: Finished rendering [  0.01s] model main.stg_sama__pos_report_rows [success]
+07:52:53.044217 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+07:52:53.044248 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:52:53.045619 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:52:53.045634 [info ]: Finished analyzing [  0.00s] (3 nodes, 0 skipped, 0 errors)
+07:52:53.045643 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.01s]
+07:52:53.054989 [info ]: Started scheduling
+07:52:53.055053 [info ]: Finished scheduling [  0.00s]
+07:52:53.055131 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [366ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+07:52:53.055317 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:52:53.571531Z | 0e340c17-96e5-4f65-af62-11c5eb61e08c ====================
+07:52:53.571634 [info ]: Started loading project
+07:52:53.572790 [info ]: Loading profiles.yml
+07:52:53.585419 [info ]: Finished loading project [  0.01s]
+==================== 2026-12-01T07:52:53.588126Z | fa4e2b87-fe0c-487c-b38a-762b7e4bbb4a ====================
+07:52:53.588179 [info ]: Started loading project
+07:52:53.589095 [info ]: Loading profiles.yml
+07:52:53.607217 [debug]:    Started loading packages
+07:52:53.616745 [debug]:     Loaded [  0.01s] packages
+07:52:53.617718 [info ]: Finished loading project [  0.03s]
+07:52:53.617960 [info ]: Started parsing (7 nodes)
+07:52:53.658122 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+07:52:53.658575 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+07:52:53.659032 [debug]:    Started building model nodes
+07:52:53.659057 [debug]:   Finished [  0.00s] building model nodes
+07:52:53.659074 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+07:52:53.659266 [debug]:    Started building model nodes
+07:52:53.659289 [debug]:   Finished [  0.00s] building model nodes
+07:52:53.659851 [debug]:    Started resolving data tests
+07:52:53.659906 [debug]:   Finished [  0.00s] resolving data tests
+07:52:53.660344 [debug]:    Started resolving data tests
+07:52:53.660393 [debug]:   Finished [  0.00s] resolving data tests
+07:52:53.661767 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+07:52:53.662886 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+07:52:53.664513 [debug]:    Started building model nodes
+07:52:53.666734 [debug]:   Finished [  0.00s] building model nodes
+07:52:53.667386 [debug]:    Started resolving data tests
+07:52:53.667482 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+07:52:53.670152 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+07:52:53.670181 [debug]:   Finished [  0.00s] resolving data tests
+07:52:53.671488 [debug]:    Started typechecking macros
+07:52:53.978102 [debug]:   Finished [  0.31s] typechecking macros
+07:52:53.978621 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+07:52:53.980376 [info ]: Finished parsing [  0.36s] (7 nodes, 0 skipped, 0 errors)
+07:52:53.983159 [info ]: Cached model count updated: 3 models (estimate)
+07:52:53.983181 [info ]: Cached model count updated: 3 models (accurate)
+07:52:53.983268 [info ]: Started scheduling
+07:52:53.983393 [info ]: Finished scheduling [  0.00s]
+07:52:53.983423 [debug]: Compilation - 1 nodes selected: {"model.sama_pos.stg_sama__pos_report_rows"}
+07:52:53.983655 [info ]: Started scheduling
+07:52:53.983756 [info ]: Finished scheduling [  0.00s]
+07:52:53.984157 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+07:52:53.986866 [info ]: Started building task graph
+07:52:53.986924 [info ]: Finished building task graph [  0.00s]
+07:52:54.268809 [info ]: Started rendering (1 nodes)
+07:52:54.268841 [info ]: Started model main.stg_sama__pos_report_rows
+07:52:54.268855 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:52:54.273965 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:52:54.274264 [debug]: Finished rendering [  0.01s] model main.stg_sama__pos_report_rows [success]
+07:52:54.274306 [info ]: Finished rendering [  0.01s] (1 nodes, 0 skipped, 0 errors)
+07:52:54.274333 [info ]: Started analyzing (1 nodes)
+07:52:54.274347 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:52:54.275800 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:52:54.275819 [info ]: Finished analyzing [  0.00s] (1 nodes, 0 skipped, 0 errors)
+07:52:54.275829 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [1 of 1 in 0.01s]
+07:52:54.282949 [info ]: Started scheduling
+07:52:54.283010 [info ]: Finished scheduling [  0.00s]
+07:52:54.283177 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 1 warning for target 'dev' [695ms]
+Processed: 1 model
+Summary: 1 total | 1 success
+07:52:54.283277 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [711ms]
+07:52:54.283348 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:52:55.939213Z | d02654e5-f15d-4d49-b08f-8d4bf27b6c5d ====================
+07:52:55.939294 [info ]: Started loading project
+07:52:55.940438 [info ]: Loading profiles.yml
+07:52:55.953838 [info ]: Finished loading project [  0.01s]
+07:52:55.999952 [info ]: Cached model count updated: 3 models (estimate)
+07:52:56.000009 [info ]: Cached model count updated: 3 models (accurate)
+07:52:56.000073 [info ]: Started scheduling
+07:52:56.000237 [info ]: Finished scheduling [  0.00s]
+07:52:56.000275 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+07:52:56.003307 [info ]: Started building task graph
+07:52:56.003400 [info ]: Finished building task graph [  0.00s]
+07:52:56.408841 [info ]: Started rendering (3 nodes)
+07:52:56.408883 [info ]: Started model main.int_sama__pos_weekly_latest
+07:52:56.408916 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+07:52:56.408966 [info ]: Started model main.stg_sama__pos_report_rows
+07:52:56.409078 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:52:56.409126 [info ]: Started model main._stg__draft
+07:52:56.409157 [debug]: Started rendering model main._stg__draft
+07:52:56.410127 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:52:56.410217 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:52:56.410265 [info ]: Started analyzing (3 nodes)
+07:52:56.410285 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:52:56.413050 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:52:56.413097 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.00s]
+07:52:56.416287 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+07:52:56.416592 [debug]: Finished rendering [  0.01s] model main.int_sama__pos_weekly_latest [success]
+07:52:56.416644 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+07:52:56.417140 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:52:56.417169 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.01s]
+07:52:56.418231 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+07:52:56.418422 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+07:52:56.418454 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+07:52:56.418481 [debug]: Started analyzing model main._stg__draft
+07:52:56.418745 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+07:52:56.418767 [info ]: Finished analyzing [  0.01s] (3 nodes, 0 skipped, 0 errors)
+07:52:56.418781 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.01s]
+07:52:56.427657 [info ]: Started scheduling
+07:52:56.427731 [info ]: Finished scheduling [  0.00s]
+07:52:56.427823 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [488ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+07:52:56.427979 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:53:54.549254Z | 54169466-5cf3-4cdc-9aad-f8a4988328a0 ====================
+07:53:54.549372 [info ]: Started loading project
+07:53:54.550697 [info ]: Loading profiles.yml
+07:53:54.564765 [info ]: Finished loading project [  0.02s]
+==================== 2026-12-01T07:53:54.567665Z | 184466ab-d88a-48d2-b306-da15a79b4616 ====================
+07:53:54.567726 [info ]: Started loading project
+07:53:54.568922 [info ]: Loading profiles.yml
+07:53:54.590214 [debug]:    Started loading packages
+07:53:54.599581 [debug]:     Loaded [  0.01s] packages
+07:53:54.600627 [info ]: Finished loading project [  0.03s]
+07:53:54.600883 [info ]: Started parsing (7 nodes)
+07:53:54.650775 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+07:53:54.651316 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+07:53:54.651659 [debug]:    Started building model nodes
+07:53:54.651680 [debug]:   Finished [  0.00s] building model nodes
+07:53:54.651702 [debug]:    Started building model nodes
+07:53:54.651718 [debug]:   Finished [  0.00s] building model nodes
+07:53:54.651826 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+07:53:54.652412 [debug]:    Started resolving data tests
+07:53:54.652466 [debug]:   Finished [  0.00s] resolving data tests
+07:53:54.652857 [debug]:    Started resolving data tests
+07:53:54.652902 [debug]:   Finished [  0.00s] resolving data tests
+07:53:54.654228 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+07:53:54.654970 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+07:53:54.655617 [debug]:    Started building model nodes
+07:53:54.657327 [debug]:   Finished [  0.00s] building model nodes
+07:53:54.658013 [debug]:    Started resolving data tests
+07:53:54.658086 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+07:53:54.660188 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+07:53:54.660206 [debug]:   Finished [  0.00s] resolving data tests
+07:53:54.661212 [debug]:    Started typechecking macros
+07:53:54.967518 [debug]:   Finished [  0.31s] typechecking macros
+07:53:54.968342 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+07:53:54.969898 [info ]: Finished parsing [  0.37s] (7 nodes, 0 skipped, 0 errors)
+07:53:54.980985 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 1 warning for target 'dev' [413ms]
+07:53:54.981178 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [431ms]
+==================== 2026-12-01T07:53:55.064000Z | 43396bb8-5ff6-402b-98b8-72d785926987 ====================
+07:53:55.064142 [info ]: Started loading project
+07:53:55.065989 [info ]: Loading profiles.yml
+07:53:55.087691 [debug]:    Started loading packages
+07:53:55.098339 [debug]:     Loaded [  0.01s] packages
+07:53:55.099905 [info ]: Finished loading project [  0.04s]
+07:53:55.100344 [info ]: Started parsing (7 nodes)
+07:53:55.170312 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+07:53:55.171158 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+07:53:55.171479 [debug]:    Started building model nodes
+07:53:55.171577 [debug]:   Finished [  0.00s] building model nodes
+07:53:55.172921 [debug]:    Started resolving data tests
+07:53:55.173014 [debug]:   Finished [  0.00s] resolving data tests
+07:53:55.173032 [debug]:    Started building model nodes
+07:53:55.173052 [debug]:   Finished [  0.00s] building model nodes
+07:53:55.174099 [debug]:    Started resolving data tests
+07:53:55.174162 [debug]:   Finished [  0.00s] resolving data tests
+07:53:55.174318 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+07:53:55.180410 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+07:53:55.182529 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+07:53:55.183584 [debug]:    Started building model nodes
+07:53:55.186217 [debug]:   Finished [  0.00s] building model nodes
+07:53:55.187463 [debug]:    Started resolving data tests
+07:53:55.187605 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.01s]
+07:53:55.190095 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+07:53:55.190122 [debug]:   Finished [  0.00s] resolving data tests
+07:53:55.191227 [debug]:    Started typechecking macros
+07:53:55.427187 [debug]:   Finished [  0.24s] typechecking macros
+07:53:55.427994 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+07:53:55.430095 [info ]: Finished parsing [  0.33s] (7 nodes, 0 skipped, 0 errors)
+07:53:55.432659 [info ]: Cached model count updated: 3 models (estimate)
+07:53:55.432691 [info ]: Cached model count updated: 3 models (accurate)
+07:53:55.432734 [info ]: Started scheduling
+07:53:55.432826 [info ]: Finished scheduling [  0.00s]
+07:53:55.432856 [debug]: Compilation - 2 nodes selected: {"model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+07:53:55.433044 [info ]: Started scheduling
+07:53:55.433104 [info ]: Finished scheduling [  0.00s]
+07:53:55.433428 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+07:53:55.435238 [info ]: Started building task graph
+07:53:55.435291 [info ]: Finished building task graph [  0.00s]
+07:53:55.699311 [info ]: Started rendering (2 nodes)
+07:53:55.699352 [info ]: Started model main.int_sama__pos_weekly_latest
+07:53:55.699366 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+07:53:55.699393 [info ]: Started model main.stg_sama__pos_report_rows
+07:53:55.699403 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:53:55.705522 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:53:55.705701 [debug]: Finished rendering [  0.01s] model main.stg_sama__pos_report_rows [success]
+07:53:55.705753 [info ]: Started analyzing (2 nodes)
+07:53:55.705774 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:53:55.705877 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+07:53:55.706035 [debug]: Finished rendering [  0.01s] model main.int_sama__pos_weekly_latest [success]
+07:53:55.706065 [info ]: Finished rendering [  0.01s] (2 nodes, 0 skipped, 0 errors)
+07:53:55.706093 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+07:53:55.706541 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:53:55.706571 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 2 in 0.01s]
+07:53:55.707257 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:53:55.707273 [info ]: Finished analyzing [  0.00s] (2 nodes, 0 skipped, 0 errors)
+07:53:55.707283 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 2 in 0.01s]
+07:53:55.715689 [info ]: Started scheduling
+07:53:55.715779 [info ]: Finished scheduling [  0.00s]
+07:53:55.716089 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 1 warning for target 'dev' [652ms]
+Processed: 2 models
+Summary: 2 total | 2 success
+07:53:55.716225 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:53:57.424853Z | 49cd7950-7016-4ff7-8ebc-830389e684bf ====================
+07:53:57.424942 [info ]: Started loading project
+07:53:57.425955 [info ]: Loading profiles.yml
+07:53:57.442454 [info ]: Finished loading project [  0.02s]
+07:53:57.489216 [info ]: Cached model count updated: 3 models (estimate)
+07:53:57.489239 [info ]: Cached model count updated: 3 models (accurate)
+07:53:57.489283 [info ]: Started scheduling
+07:53:57.489355 [info ]: Finished scheduling [  0.00s]
+07:53:57.489375 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+07:53:57.491377 [info ]: Started building task graph
+07:53:57.491437 [info ]: Finished building task graph [  0.00s]
+07:53:57.779383 [info ]: Started rendering (3 nodes)
+07:53:57.779415 [info ]: Started model main.int_sama__pos_weekly_latest
+07:53:57.779428 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+07:53:57.779462 [info ]: Started model main.stg_sama__pos_report_rows
+07:53:57.779483 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:53:57.779526 [info ]: Started model main._stg__draft
+07:53:57.779611 [debug]: Started rendering model main._stg__draft
+07:53:57.780414 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:53:57.780480 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+07:53:57.780498 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:53:57.780554 [info ]: Started analyzing (3 nodes)
+07:53:57.780571 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:53:57.780619 [debug]: Finished rendering [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:53:57.780652 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+07:53:57.781126 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:53:57.781156 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.00s]
+07:53:57.783228 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:53:57.783291 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.00s]
+07:53:57.786407 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+07:53:57.786552 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+07:53:57.786578 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+07:53:57.786617 [debug]: Started analyzing model main._stg__draft
+07:53:57.786815 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+07:53:57.786831 [info ]: Finished analyzing [  0.01s] (3 nodes, 0 skipped, 0 errors)
+07:53:57.786843 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.01s]
+07:53:57.793323 [info ]: Started scheduling
+07:53:57.793380 [info ]: Finished scheduling [  0.00s]
+07:53:57.793457 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [368ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+07:53:57.793581 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:54:26.774296Z | f37b8f58-77f5-447b-af20-6fbc67ce4971 ====================
+07:54:26.774392 [info ]: Started loading project
+07:54:26.775895 [info ]: Loading profiles.yml
+07:54:26.788401 [info ]: Finished loading project [  0.01s]
+==================== 2026-12-01T07:54:26.791461Z | 9ab4843d-8d20-4b97-a529-3177e0755fda ====================
+07:54:26.791512 [info ]: Started loading project
+07:54:26.792741 [info ]: Loading profiles.yml
+07:54:26.812522 [debug]:    Started loading packages
+07:54:26.821562 [debug]:     Loaded [  0.01s] packages
+07:54:26.822503 [info ]: Finished loading project [  0.03s]
+07:54:26.822728 [info ]: Started parsing (7 nodes)
+07:54:26.864895 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+07:54:26.865557 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+07:54:26.865716 [debug]:    Started building model nodes
+07:54:26.865728 [debug]:    Started building model nodes
+07:54:26.865744 [debug]:   Finished [  0.00s] building model nodes
+07:54:26.865755 [debug]:   Finished [  0.00s] building model nodes
+07:54:26.866118 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+07:54:26.866569 [debug]:    Started resolving data tests
+07:54:26.866576 [debug]:    Started resolving data tests
+07:54:26.866617 [debug]:   Finished [  0.00s] resolving data tests
+07:54:26.866626 [debug]:   Finished [  0.00s] resolving data tests
+07:54:26.869193 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+07:54:26.869976 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+07:54:26.870709 [debug]:    Started building model nodes
+07:54:26.872568 [debug]:   Finished [  0.00s] building model nodes
+07:54:26.873345 [debug]:    Started resolving data tests
+07:54:26.873441 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+07:54:26.875376 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+07:54:26.875415 [debug]:   Finished [  0.00s] resolving data tests
+07:54:26.876482 [debug]:    Started typechecking macros
+07:54:27.134186 [debug]:   Finished [  0.26s] typechecking macros
+07:54:27.134769 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+07:54:27.136006 [info ]: Finished parsing [  0.31s] (7 nodes, 0 skipped, 0 errors)
+07:54:27.143767 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 1 warning for target 'dev' [352ms]
+07:54:27.144024 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [369ms]
+==================== 2026-12-01T07:54:27.198930Z | 35b72b99-28dc-4acc-9cb4-cc526753d696 ====================
+07:54:27.199002 [info ]: Started loading project
+07:54:27.200282 [info ]: Loading profiles.yml
+07:54:27.223291 [debug]:    Started loading packages
+07:54:27.234358 [debug]:     Loaded [  0.01s] packages
+07:54:27.235334 [info ]: Finished loading project [  0.04s]
+07:54:27.235561 [info ]: Started parsing (7 nodes)
+07:54:27.290819 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+07:54:27.291482 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+07:54:27.292092 [debug]:    Started building model nodes
+07:54:27.292095 [debug]:    Started building model nodes
+07:54:27.292111 [debug]:   Finished [  0.00s] building model nodes
+07:54:27.292121 [debug]:   Finished [  0.00s] building model nodes
+07:54:27.292142 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+07:54:27.293059 [debug]:    Started resolving data tests
+07:54:27.293132 [debug]:   Finished [  0.00s] resolving data tests
+07:54:27.293631 [debug]:    Started resolving data tests
+07:54:27.293764 [debug]:   Finished [  0.00s] resolving data tests
+07:54:27.296433 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+07:54:27.297605 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+07:54:27.298753 [debug]:    Started building model nodes
+07:54:27.300835 [debug]:   Finished [  0.00s] building model nodes
+07:54:27.301526 [debug]:    Started resolving data tests
+07:54:27.301616 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+07:54:27.303314 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+07:54:27.303333 [debug]:   Finished [  0.00s] resolving data tests
+07:54:27.304041 [debug]:    Started typechecking macros
+07:54:27.598045 [debug]:   Finished [  0.29s] typechecking macros
+07:54:27.598649 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+07:54:27.599970 [info ]: Finished parsing [  0.36s] (7 nodes, 0 skipped, 0 errors)
+07:54:27.601850 [info ]: Cached model count updated: 3 models (estimate)
+07:54:27.601864 [info ]: Cached model count updated: 3 models (accurate)
+07:54:27.601900 [info ]: Started scheduling
+07:54:27.601997 [info ]: Finished scheduling [  0.00s]
+07:54:27.602023 [debug]: Compilation - 2 nodes selected: {"model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+07:54:27.602224 [info ]: Started scheduling
+07:54:27.602302 [info ]: Finished scheduling [  0.00s]
+07:54:27.602627 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+07:54:27.604333 [info ]: Started building task graph
+07:54:27.604381 [info ]: Finished building task graph [  0.00s]
+07:54:27.903921 [info ]: Started rendering (2 nodes)
+07:54:27.903962 [info ]: Started model main.int_sama__pos_weekly_latest
+07:54:27.903975 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+07:54:27.904003 [info ]: Started model main.stg_sama__pos_report_rows
+07:54:27.904013 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:54:27.910169 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:54:27.910357 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+07:54:27.910591 [debug]: Finished rendering [  0.01s] model main.stg_sama__pos_report_rows [success]
+07:54:27.910741 [info ]: Started analyzing (2 nodes)
+07:54:27.910787 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:54:27.910847 [debug]: Finished rendering [  0.01s] model main.int_sama__pos_weekly_latest [success]
+07:54:27.910874 [info ]: Finished rendering [  0.01s] (2 nodes, 0 skipped, 0 errors)
+07:54:27.910889 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+07:54:27.911370 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:54:27.911409 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 2 in 0.01s]
+07:54:27.912561 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:54:27.912579 [info ]: Finished analyzing [  0.00s] (2 nodes, 0 skipped, 0 errors)
+07:54:27.912589 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 2 in 0.01s]
+07:54:27.919261 [info ]: Started scheduling
+07:54:27.919462 [info ]: Finished scheduling [  0.00s]
+07:54:27.919677 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 1 warning for target 'dev' [720ms]
+Processed: 2 models
+Summary: 2 total | 2 success
+07:54:27.919799 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T07:54:29.601125Z | 4c9d72d4-9ab3-4850-b922-93abb822b89d ====================
+07:54:29.601239 [info ]: Started loading project
+07:54:29.602287 [info ]: Loading profiles.yml
+07:54:29.618511 [info ]: Finished loading project [  0.02s]
+07:54:29.704178 [info ]: Cached model count updated: 3 models (estimate)
+07:54:29.704209 [info ]: Cached model count updated: 3 models (accurate)
+07:54:29.704282 [info ]: Started scheduling
+07:54:29.704396 [info ]: Finished scheduling [  0.00s]
+07:54:29.704427 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+07:54:29.706664 [info ]: Started building task graph
+07:54:29.706733 [info ]: Finished building task graph [  0.00s]
+07:54:30.002988 [info ]: Started rendering (3 nodes)
+07:54:30.003056 [info ]: Started model main.int_sama__pos_weekly_latest
+07:54:30.003084 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+07:54:30.003160 [info ]: Started model main.stg_sama__pos_report_rows
+07:54:30.003201 [debug]: Started rendering model main.stg_sama__pos_report_rows
+07:54:30.003241 [info ]: Started model main._stg__draft
+07:54:30.003261 [debug]: Started rendering model main._stg__draft
+07:54:30.004125 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+07:54:30.004237 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+07:54:30.004247 [debug]: Finished rendering [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:54:30.004305 [info ]: Started analyzing (3 nodes)
+07:54:30.004328 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+07:54:30.004377 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:54:30.004419 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+07:54:30.004876 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+07:54:30.004909 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.00s]
+07:54:30.006271 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+07:54:30.006294 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.00s]
+07:54:30.010137 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+07:54:30.010307 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+07:54:30.010340 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+07:54:30.010394 [debug]: Started analyzing model main._stg__draft
+07:54:30.010650 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+07:54:30.010674 [info ]: Finished analyzing [  0.01s] (3 nodes, 0 skipped, 0 errors)
+07:54:30.010700 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.01s]
+07:54:30.021216 [info ]: Started scheduling
+07:54:30.021296 [info ]: Finished scheduling [  0.00s]
+07:54:30.021422 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [420ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+07:54:30.021615 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:11:41.359358Z | 64af80a8-d7c1-4a2b-8ae9-79bfb85c6c8f ====================
+08:11:41.359514 [info ]: Started loading project
+08:11:41.361029 [info ]: Loading profiles.yml
+08:11:41.379061 [info ]: Finished loading project [  0.02s]
+==================== 2026-12-01T08:11:41.383484Z | 33334d95-5bae-47d3-93b5-fab30647ed6e ====================
+08:11:41.383576 [info ]: Started loading project
+08:11:41.385103 [info ]: Loading profiles.yml
+08:11:41.413027 [debug]:    Started loading packages
+08:11:41.427731 [debug]:     Loaded [  0.01s] packages
+08:11:41.429808 [info ]: Finished loading project [  0.05s]
+08:11:41.430140 [info ]: Started parsing (8 nodes)
+08:11:41.515640 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+08:11:41.516318 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+08:11:41.516742 [debug]:    Started building model nodes
+08:11:41.516753 [debug]:    Started building model nodes
+08:11:41.516765 [debug]:   Finished [  0.00s] building model nodes
+08:11:41.516777 [debug]:   Finished [  0.00s] building model nodes
+08:11:41.517483 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+08:11:41.519175 [debug]:    Started resolving data tests
+08:11:41.519269 [debug]:    Started resolving data tests
+08:11:41.519271 [debug]:   Finished [  0.00s] resolving data tests
+08:11:41.519335 [debug]:   Finished [  0.00s] resolving data tests
+08:11:41.522936 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+08:11:41.523955 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+08:11:41.524896 [debug]:    Started building model nodes
+08:11:41.527354 [debug]:   Finished [  0.00s] building model nodes
+08:11:41.528505 [debug]:    Started resolving data tests
+08:11:41.528646 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+08:11:41.530226 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+08:11:41.533356 [debug]: Finished parsing tests/unique_tests_raw.sql [  0.00s]
+08:11:41.533385 [debug]:   Finished [  0.00s] resolving data tests
+08:11:41.536054 [debug]:    Started typechecking macros
+08:11:42.160652 [debug]:   Finished [  0.62s] typechecking macros
+08:11:42.161289 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+08:11:42.164445 [info ]: Finished parsing [  0.73s] (8 nodes, 0 skipped, 0 errors)
+08:11:42.167439 [info ]: Cached model count updated: 3 models (estimate)
+08:11:42.168734 [info ]: Cached model count updated: 3 models (accurate)
+08:11:42.168906 [info ]: Started scheduling
+08:11:42.169024 [info ]: Finished scheduling [  0.00s]
+08:11:42.169064 [debug]: Compilation - 0 nodes selected: {}
+08:11:42.169115 [warn ]: [NoNodesForSelectionCriteria (dbt1092)]: The selection criterion '' does not match any enabled nodes
+08:11:42.169142 [warn ]: [NoNodesSelected (dbt1601)]: Nothing to do. Try checking your model configs and model specification args
+08:11:42.169412 [info ]: Started scheduling
+08:11:42.169575 [info ]: Finished scheduling [  0.00s]
+08:11:42.170611 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+08:11:42.174150 [info ]: Started building task graph
+08:11:42.174207 [info ]: Finished building task graph [  0.00s]
+08:11:42.658155 [info ]: Started scheduling
+08:11:42.658245 [info ]: Finished scheduling [  0.00s]
+08:11:42.658707 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 3 warnings for target 'dev' [1.3s]
+08:11:42.658847 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [1.3s]
+08:11:42.663445 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:11:44.320686Z | 544dd204-d343-488b-94e4-225efb137285 ====================
+08:11:44.320762 [info ]: Started loading project
+08:11:44.321936 [info ]: Loading profiles.yml
+08:11:44.334571 [info ]: Finished loading project [  0.01s]
+08:11:44.366042 [info ]: Cached model count updated: 3 models (estimate)
+08:11:44.366063 [info ]: Cached model count updated: 3 models (accurate)
+08:11:44.366102 [info ]: Started scheduling
+08:11:44.366178 [info ]: Finished scheduling [  0.00s]
+08:11:44.366198 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+08:11:44.368323 [info ]: Started building task graph
+08:11:44.368381 [info ]: Finished building task graph [  0.00s]
+08:11:44.662488 [info ]: Started rendering (3 nodes)
+08:11:44.662532 [info ]: Started model main.int_sama__pos_weekly_latest
+08:11:44.662555 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+08:11:44.662613 [info ]: Started model main.stg_sama__pos_report_rows
+08:11:44.662633 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:11:44.662661 [info ]: Started model main._stg__draft
+08:11:44.662687 [debug]: Started rendering model main._stg__draft
+08:11:44.667417 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+08:11:44.667620 [debug]: Finished rendering [  0.01s] model main.int_sama__pos_weekly_latest [success]
+08:11:44.667684 [info ]: Started analyzing (3 nodes)
+08:11:44.667707 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+08:11:44.668248 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:11:44.668271 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.01s]
+08:11:44.670360 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:11:44.670592 [debug]: Finished rendering [  0.01s] model main.stg_sama__pos_report_rows [success]
+08:11:44.670651 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:11:44.671051 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+08:11:44.671205 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+08:11:44.671231 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+08:11:44.671255 [debug]: Started analyzing model main._stg__draft
+08:11:44.671505 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+08:11:44.671538 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.01s]
+08:11:44.672613 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:11:44.672636 [info ]: Finished analyzing [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:11:44.672663 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.01s]
+08:11:44.679096 [info ]: Started scheduling
+08:11:44.679191 [info ]: Finished scheduling [  0.00s]
+08:11:44.679289 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [358ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+08:11:44.679501 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:16:56.920533Z | 398578ee-5a68-4e20-acb8-1a60a8504201 ====================
+08:16:56.920654 [info ]: Started loading project
+08:16:56.921876 [info ]: Loading profiles.yml
+08:16:56.939347 [info ]: Finished loading project [  0.02s]
+==================== 2026-12-01T08:16:56.945050Z | 86df9eef-e6c0-4f8a-b5a4-693acca02a3c ====================
+08:16:56.945132 [info ]: Started loading project
+08:16:56.946562 [info ]: Loading profiles.yml
+08:16:56.967925 [debug]:    Started loading packages
+08:16:56.979208 [debug]:     Loaded [  0.01s] packages
+08:16:56.980669 [info ]: Finished loading project [  0.04s]
+08:16:56.981015 [info ]: Started parsing (8 nodes)
+08:16:57.046346 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+08:16:57.046963 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+08:16:57.047352 [debug]:    Started building model nodes
+08:16:57.047352 [debug]:    Started building model nodes
+08:16:57.047376 [debug]:   Finished [  0.00s] building model nodes
+08:16:57.047376 [debug]:   Finished [  0.00s] building model nodes
+08:16:57.047551 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+08:16:57.048555 [debug]:    Started resolving data tests
+08:16:57.048620 [debug]:   Finished [  0.00s] resolving data tests
+08:16:57.048815 [debug]:    Started resolving data tests
+08:16:57.048859 [debug]:   Finished [  0.00s] resolving data tests
+08:16:57.050672 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+08:16:57.051932 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+08:16:57.052800 [debug]:    Started building model nodes
+08:16:57.054639 [debug]:   Finished [  0.00s] building model nodes
+08:16:57.055804 [debug]:    Started resolving data tests
+08:16:57.056563 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+08:16:57.058545 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+08:16:57.062313 [debug]: Finished parsing tests/unique_tests_raw.sql [  0.00s]
+08:16:57.062351 [debug]:   Finished [  0.01s] resolving data tests
+08:16:57.063538 [debug]:    Started typechecking macros
+08:16:57.446865 [debug]:   Finished [  0.38s] typechecking macros
+08:16:57.447549 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+08:16:57.449640 [info ]: Finished parsing [  0.47s] (8 nodes, 0 skipped, 0 errors)
+08:16:57.452069 [info ]: Cached model count updated: 3 models (estimate)
+08:16:57.452096 [info ]: Cached model count updated: 3 models (accurate)
+08:16:57.452157 [info ]: Started scheduling
+08:16:57.452300 [info ]: Finished scheduling [  0.00s]
+08:16:57.452330 [debug]: Compilation - 1 nodes selected: {"model.sama_pos.stg_sama__pos_report_rows"}
+08:16:57.452556 [info ]: Started scheduling
+08:16:57.452615 [info ]: Finished scheduling [  0.00s]
+08:16:57.452948 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+08:16:57.454751 [info ]: Started building task graph
+08:16:57.454802 [info ]: Finished building task graph [  0.00s]
+08:16:57.771390 [info ]: Started rendering (1 nodes)
+08:16:57.771440 [info ]: Started model main.stg_sama__pos_report_rows
+08:16:57.771470 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:16:57.779369 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:16:57.779609 [debug]: Finished rendering [  0.01s] model main.stg_sama__pos_report_rows [success]
+08:16:57.779642 [info ]: Finished rendering [  0.01s] (1 nodes, 0 skipped, 0 errors)
+08:16:57.779676 [info ]: Started analyzing (1 nodes)
+08:16:57.779695 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:16:57.781753 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:16:57.781775 [info ]: Finished analyzing [  0.00s] (1 nodes, 0 skipped, 0 errors)
+08:16:57.781788 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [1 of 1 in 0.01s]
+08:16:57.788754 [info ]: Started scheduling
+08:16:57.788808 [info ]: Finished scheduling [  0.00s]
+08:16:57.789000 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 1 warning for target 'dev' [843ms]
+Processed: 1 model
+Summary: 1 total | 1 success
+08:16:57.789113 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [868ms]
+08:16:57.789188 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:16:59.466011Z | 3697ec4b-b6a2-42eb-b77d-9f597333e16e ====================
+08:16:59.466137 [info ]: Started loading project
+08:16:59.467548 [info ]: Loading profiles.yml
+08:16:59.482998 [info ]: Finished loading project [  0.02s]
+08:16:59.517771 [info ]: Cached model count updated: 3 models (estimate)
+08:16:59.517812 [info ]: Cached model count updated: 3 models (accurate)
+08:16:59.517891 [info ]: Started scheduling
+08:16:59.518002 [info ]: Finished scheduling [  0.00s]
+08:16:59.518053 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+08:16:59.521497 [info ]: Started building task graph
+08:16:59.521575 [info ]: Finished building task graph [  0.00s]
+08:16:59.821770 [info ]: Started rendering (3 nodes)
+08:16:59.821814 [info ]: Started model main.int_sama__pos_weekly_latest
+08:16:59.821836 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+08:16:59.821884 [info ]: Started model main.stg_sama__pos_report_rows
+08:16:59.821904 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:16:59.821936 [info ]: Started model main._stg__draft
+08:16:59.821956 [debug]: Started rendering model main._stg__draft
+08:16:59.825207 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:16:59.825438 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:16:59.825501 [info ]: Started analyzing (3 nodes)
+08:16:59.825521 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:16:59.828116 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+08:16:59.828323 [debug]: Finished rendering [  0.01s] model main.int_sama__pos_weekly_latest [success]
+08:16:59.828376 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+08:16:59.828793 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:16:59.828831 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.01s]
+08:16:59.828888 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:16:59.828921 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.01s]
+08:16:59.832282 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+08:16:59.832505 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+08:16:59.832541 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+08:16:59.832575 [debug]: Started analyzing model main._stg__draft
+08:16:59.832796 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+08:16:59.832817 [info ]: Finished analyzing [  0.01s] (3 nodes, 0 skipped, 0 errors)
+08:16:59.832843 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.01s]
+08:16:59.840914 [info ]: Started scheduling
+08:16:59.840995 [info ]: Finished scheduling [  0.00s]
+08:16:59.841118 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [375ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+08:16:59.841400 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:17:03.634202Z | 3891a531-adba-46c3-9816-585861c28336 ====================
+08:17:03.634283 [info ]: Started loading project
+08:17:03.635554 [info ]: Loading profiles.yml
+08:17:03.650483 [info ]: Finished loading project [  0.02s]
+08:17:03.689590 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [55ms]
+08:17:03.689674 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:17:05.319764Z | f2af7b5f-64f7-4781-a53a-2dece534fa46 ====================
+08:17:05.319851 [info ]: Started loading project
+08:17:05.320969 [info ]: Loading profiles.yml
+08:17:05.333990 [info ]: Finished loading project [  0.01s]
+08:17:05.369152 [info ]: Cached model count updated: 3 models (estimate)
+08:17:05.369194 [info ]: Cached model count updated: 3 models (accurate)
+08:17:05.369254 [info ]: Started scheduling
+08:17:05.369378 [info ]: Finished scheduling [  0.00s]
+08:17:05.369412 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+08:17:05.371692 [info ]: Started building task graph
+08:17:05.371754 [info ]: Finished building task graph [  0.00s]
+08:17:05.682615 [info ]: Started rendering (3 nodes)
+08:17:05.682670 [info ]: Started model main.int_sama__pos_weekly_latest
+08:17:05.682692 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+08:17:05.682785 [info ]: Started model main.stg_sama__pos_report_rows
+08:17:05.682818 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:17:05.682846 [info ]: Started model main._stg__draft
+08:17:05.682887 [debug]: Started rendering model main._stg__draft
+08:17:05.683662 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+08:17:05.683752 [debug]: Finished rendering [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:17:05.683792 [info ]: Started analyzing (3 nodes)
+08:17:05.683811 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+08:17:05.683812 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+08:17:05.683869 [debug]: Finished rendering [  0.00s] model main._stg__draft [success]
+08:17:05.683900 [debug]: Started analyzing model main._stg__draft
+08:17:05.684087 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+08:17:05.684111 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.00s]
+08:17:05.684245 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:17:05.684328 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:17:05.684354 [info ]: Finished rendering [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:17:05.684378 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:17:05.684404 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:17:05.684440 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.00s]
+08:17:05.686062 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:17:05.686079 [info ]: Finished analyzing [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:17:05.686089 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.00s]
+08:17:05.692779 [info ]: Started scheduling
+08:17:05.692867 [info ]: Finished scheduling [  0.00s]
+08:17:05.692986 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [373ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+08:17:05.693132 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:17:06.004525Z | c6826e6c-bf5e-49b4-9406-f2f0026d5b5f ====================
+08:17:06.004603 [info ]: Started loading project
+08:17:06.005541 [info ]: Loading profiles.yml
+08:17:06.020341 [info ]: Finished loading project [  0.02s]
+08:17:06.054748 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [50ms]
+08:17:06.054838 [info ]: Cached model count updated: 3 models (accurate)
+08:17:06.095093 [info ]: Started scheduling
+08:17:06.095806 [info ]: Finished scheduling [  0.00s]
+08:17:06.098668 [info ]: Started building task graph
+08:17:06.100238 [info ]: Finished building task graph [  0.00s]
+08:17:06.456280 [info ]: Started rendering (1 nodes)
+08:17:06.456325 [info ]: Started test main_dbt_test__audit.unique_tests_raw
+08:17:06.456344 [debug]: Started rendering test main_dbt_test__audit.unique_tests_raw
+08:17:06.462227 [debug]: Compiled SQL for node test.sama_pos.unique_tests_raw at target\.lsp\compiled\sama_pos\tests\unique_tests_raw.sql
+08:17:06.462550 [debug]: Finished rendering [  0.01s] test main_dbt_test__audit.unique_tests_raw [success]
+08:17:06.462663 [info ]: Finished rendering [  0.01s] (1 nodes, 0 skipped, 0 errors)
+08:17:06.462787 [info ]: Started analyzing (1 nodes)
+08:17:06.462828 [debug]: Started analyzing test main_dbt_test__audit.unique_tests_raw
+08:17:06.522597 [debug]: Finished analyzing [  0.06s] test main_dbt_test__audit.unique_tests_raw [success]
+08:17:06.522630 [info ]: Finished analyzing [  0.06s] (1 nodes, 0 skipped, 0 errors)
+08:17:06.523129 [info ]: Started running (1 nodes)
+08:17:06.523143 [info ]: Started running test main_dbt_test__audit.unique_tests_raw
+08:17:06.533175 [debug]: DuckDB driver resolved: duckdb 1.5.4
+08:17:06.614752 [debug]: Query executed on node unknown:
+
+  
+  with first_vs_latest as (
+    select dimension, name_key, week_start,
+           arg_min(value_k_sar, report_date) as value_first,
+           arg_max(value_k_sar, report_date) as value_latest,
+           count(*)                          as n_reports
+    from "sama_pos"."main"."stg_sama__pos_report_rows"
+    group by all
+)
+select *,
+       round(100 * (value_latest / nullif(value_first, 0) - 1), 2) as revision_pct
+from first_vs_latest
+where value_first <> value_latest
+  
+  limit 1000
+
+08:17:06.627248 [info ]: Query show_test_sama_pos_unique_tests_raw
+┌───────────┬──────────┬────────────┬─────────────┬──────────────┬───────────┬──────────────┐
+│ dimension ┆ name_key ┆ week_start ┆ value_first ┆ value_latest ┆ n_reports ┆ revision_pct │
+╞═══════════╪══════════╪════════════╪═════════════╪══════════════╪═══════════╪══════════════╡
+│ city      ┆ tabouk   ┆ 2025-07-06 ┆ 235645.0    ┆ 235644.0     ┆ 4         ┆ -0.0         │
+│ city      ┆ riyadh   ┆ 2025-06-29 ┆ 4865734.0   ┆ 4865733.0    ┆ 4         ┆ -0.0         │
+└───────────┴──────────┴────────────┴─────────────┴──────────────┴───────────┴──────────────┘
+2 rows.
+08:17:06.628335 [info ]: Finished running [  0.11s] test main_dbt_test__audit.unique_tests_raw [success]
+08:17:06.628378 [info ]: Finished running [  0.11s] (1 nodes, 0 skipped, 0 errors)
+08:17:06.628410 [info ]:  Succeeded test  unique_tests_raw (tests/unique_tests_raw.sql) [1 of 1 in 0.17s]
+==================== 2026-12-01T08:17:08.267792Z | 616874d9-fce6-487f-9cbc-bfe1358d48c3 ====================
+08:17:08.267877 [info ]: Started loading project
+08:17:08.268963 [info ]: Loading profiles.yml
+08:17:08.280482 [info ]: Finished loading project [  0.01s]
+08:17:08.309320 [info ]: Cached model count updated: 3 models (estimate)
+08:17:08.309350 [info ]: Cached model count updated: 3 models (accurate)
+08:17:08.309415 [info ]: Started scheduling
+08:17:08.309524 [info ]: Finished scheduling [  0.00s]
+08:17:08.309555 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+08:17:08.311757 [info ]: Started building task graph
+08:17:08.311822 [info ]: Finished building task graph [  0.00s]
+08:17:08.586464 [info ]: Started rendering (3 nodes)
+08:17:08.586506 [info ]: Started model main.int_sama__pos_weekly_latest
+08:17:08.586519 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+08:17:08.586557 [info ]: Started model main.stg_sama__pos_report_rows
+08:17:08.586567 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:17:08.586592 [info ]: Started model main._stg__draft
+08:17:08.586619 [debug]: Started rendering model main._stg__draft
+08:17:08.587508 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+08:17:08.587516 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:17:08.587602 [debug]: Finished rendering [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:17:08.587601 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+08:17:08.587650 [info ]: Started analyzing (3 nodes)
+08:17:08.587673 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+08:17:08.587712 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:17:08.587745 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:17:08.587787 [debug]: Finished rendering [  0.00s] model main._stg__draft [success]
+08:17:08.587813 [info ]: Finished rendering [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:17:08.587841 [debug]: Started analyzing model main._stg__draft
+08:17:08.588048 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+08:17:08.588072 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.00s]
+08:17:08.588119 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:17:08.588143 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.00s]
+08:17:08.589821 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:17:08.589852 [info ]: Finished analyzing [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:17:08.589862 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.00s]
+08:17:08.597839 [info ]: Started scheduling
+08:17:08.597906 [info ]: Finished scheduling [  0.00s]
+08:17:08.597981 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [330ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+08:17:08.598107 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:18:05.183193Z | 9a1b907f-8c08-40f8-9da1-4945154980ae ====================
+08:18:05.183276 [info ]: Started loading project
+08:18:05.184768 [info ]: Loading profiles.yml
+08:18:05.197292 [info ]: Finished loading project [  0.01s]
+==================== 2026-12-01T08:18:05.200457Z | a9886a5b-7613-46b5-83a7-c362a732eb29 ====================
+08:18:05.200499 [info ]: Started loading project
+08:18:05.201501 [info ]: Loading profiles.yml
+08:18:05.220856 [debug]:    Started loading packages
+08:18:05.231327 [debug]:     Loaded [  0.01s] packages
+08:18:05.232385 [info ]: Finished loading project [  0.03s]
+08:18:05.232638 [info ]: Started parsing (8 nodes)
+08:18:05.290455 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+08:18:05.291114 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+08:18:05.291716 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+08:18:05.291860 [debug]:    Started building model nodes
+08:18:05.291858 [debug]:    Started building model nodes
+08:18:05.291885 [debug]:   Finished [  0.00s] building model nodes
+08:18:05.291883 [debug]:   Finished [  0.00s] building model nodes
+08:18:05.292594 [debug]:    Started resolving data tests
+08:18:05.292594 [debug]:    Started resolving data tests
+08:18:05.292631 [debug]:   Finished [  0.00s] resolving data tests
+08:18:05.292645 [debug]:   Finished [  0.00s] resolving data tests
+08:18:05.294267 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+08:18:05.295021 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+08:18:05.295833 [debug]:    Started building model nodes
+08:18:05.297734 [debug]:   Finished [  0.00s] building model nodes
+08:18:05.298467 [debug]:    Started resolving data tests
+08:18:05.298542 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+08:18:05.299266 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+08:18:05.301631 [debug]: Finished parsing tests/unique_tests_raw.sql [  0.00s]
+08:18:05.301645 [debug]:   Finished [  0.00s] resolving data tests
+08:18:05.302421 [debug]:    Started typechecking macros
+08:18:05.597019 [debug]:   Finished [  0.29s] typechecking macros
+08:18:05.597954 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+08:18:05.599472 [info ]: Finished parsing [  0.37s] (8 nodes, 0 skipped, 0 errors)
+08:18:05.601370 [info ]: Cached model count updated: 3 models (estimate)
+08:18:05.601385 [info ]: Cached model count updated: 3 models (accurate)
+08:18:05.601422 [info ]: Started scheduling
+08:18:05.601501 [info ]: Finished scheduling [  0.00s]
+08:18:05.601519 [debug]: Compilation - 1 nodes selected: {"model.sama_pos.stg_sama__pos_report_rows"}
+08:18:05.601714 [info ]: Started scheduling
+08:18:05.601779 [info ]: Finished scheduling [  0.00s]
+08:18:05.602088 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+08:18:05.603854 [info ]: Started building task graph
+08:18:05.603899 [info ]: Finished building task graph [  0.00s]
+08:18:05.870622 [info ]: Started rendering (1 nodes)
+08:18:05.870663 [info ]: Started model main.stg_sama__pos_report_rows
+08:18:05.870677 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:18:05.876718 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:18:05.876947 [debug]: Finished rendering [  0.01s] model main.stg_sama__pos_report_rows [success]
+08:18:05.877001 [info ]: Finished rendering [  0.01s] (1 nodes, 0 skipped, 0 errors)
+08:18:05.877054 [info ]: Started analyzing (1 nodes)
+08:18:05.877077 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:18:05.879912 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:18:05.879961 [info ]: Finished analyzing [  0.00s] (1 nodes, 0 skipped, 0 errors)
+08:18:05.879982 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [1 of 1 in 0.01s]
+08:18:05.887688 [info ]: Started scheduling
+08:18:05.887750 [info ]: Finished scheduling [  0.00s]
+08:18:05.887920 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 1 warning for target 'dev' [687ms]
+Processed: 1 model
+Summary: 1 total | 1 success
+08:18:05.888005 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [704ms]
+08:18:05.888064 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:18:07.597175Z | bc80585d-ee3c-47f6-9382-4553e107624c ====================
+08:18:07.597243 [info ]: Started loading project
+08:18:07.598213 [info ]: Loading profiles.yml
+08:18:07.609756 [info ]: Finished loading project [  0.01s]
+08:18:07.637428 [info ]: Cached model count updated: 3 models (estimate)
+08:18:07.637460 [info ]: Cached model count updated: 3 models (accurate)
+08:18:07.637498 [info ]: Started scheduling
+08:18:07.637577 [info ]: Finished scheduling [  0.00s]
+08:18:07.637607 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+08:18:07.639592 [info ]: Started building task graph
+08:18:07.639645 [info ]: Finished building task graph [  0.00s]
+08:18:07.905366 [info ]: Started rendering (3 nodes)
+08:18:07.905419 [info ]: Started model main.int_sama__pos_weekly_latest
+08:18:07.905437 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+08:18:07.905482 [info ]: Started model main.stg_sama__pos_report_rows
+08:18:07.905505 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:18:07.905533 [info ]: Started model main._stg__draft
+08:18:07.905546 [debug]: Started rendering model main._stg__draft
+08:18:07.906485 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:18:07.906581 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:18:07.906636 [info ]: Started analyzing (3 nodes)
+08:18:07.906667 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:18:07.910490 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:18:07.910555 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.00s]
+08:18:07.911828 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+08:18:07.912123 [debug]: Finished rendering [  0.01s] model main.int_sama__pos_weekly_latest [success]
+08:18:07.912243 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+08:18:07.912714 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:18:07.912737 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.01s]
+08:18:07.913126 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+08:18:07.913297 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+08:18:07.913324 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+08:18:07.913357 [debug]: Started analyzing model main._stg__draft
+08:18:07.913509 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+08:18:07.913528 [info ]: Finished analyzing [  0.01s] (3 nodes, 0 skipped, 0 errors)
+08:18:07.913541 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.01s]
+08:18:07.918779 [info ]: Started scheduling
+08:18:07.918834 [info ]: Finished scheduling [  0.00s]
+08:18:07.918909 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [321ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+08:18:07.919042 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:18:11.029944Z | 1903edf6-e884-4da9-b42b-ff087f5cbb6a ====================
+08:18:11.030066 [info ]: Started loading project
+08:18:11.031200 [info ]: Loading profiles.yml
+08:18:11.045800 [info ]: Finished loading project [  0.02s]
+08:18:11.085864 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [55ms]
+08:18:11.085947 [info ]: Cached model count updated: 3 models (accurate)
+08:18:11.126052 [info ]: Started scheduling
+08:18:11.126203 [info ]: Finished scheduling [  0.00s]
+08:18:11.129076 [info ]: Started building task graph
+08:18:11.129160 [info ]: Finished building task graph [  0.00s]
+08:18:11.409193 [info ]: Started rendering (1 nodes)
+08:18:11.409260 [info ]: Started test main_dbt_test__audit.unique_tests_raw
+08:18:11.409363 [debug]: Started rendering test main_dbt_test__audit.unique_tests_raw
+08:18:11.415262 [debug]: Compiled SQL for node test.sama_pos.unique_tests_raw at target\.lsp\compiled\sama_pos\tests\unique_tests_raw.sql
+08:18:11.415455 [debug]: Finished rendering [  0.01s] test main_dbt_test__audit.unique_tests_raw [success]
+08:18:11.415501 [info ]: Finished rendering [  0.01s] (1 nodes, 0 skipped, 0 errors)
+08:18:11.415578 [info ]: Started analyzing (1 nodes)
+08:18:11.415610 [debug]: Started analyzing test main_dbt_test__audit.unique_tests_raw
+08:18:11.423473 [debug]: Finished analyzing [  0.01s] test main_dbt_test__audit.unique_tests_raw [success]
+08:18:11.423501 [info ]: Finished analyzing [  0.01s] (1 nodes, 0 skipped, 0 errors)
+08:18:11.423537 [info ]: Started running (1 nodes)
+08:18:11.423549 [info ]: Started running test main_dbt_test__audit.unique_tests_raw
+08:18:11.491161 [debug]: Query executed on node unknown:
+
+  
+  with first_vs_latest as (
+    select dimension, name_key, week_start,
+           arg_min(value_k_sar, report_date) as value_first,
+           arg_max(value_k_sar, report_date) as value_latest,
+           count(*)                          as n_reports
+    from "sama_pos"."main"."stg_sama__pos_report_rows"
+    group by all
+)
+
+select * from (
+select *,
+       round(100 * (value_latest / nullif(value_first, 0) - 1), 2) as revision_pct
+from first_vs_latest
+where value_first <> value_latest)
+where abs(revision_pct) > 0.5
+  
+  limit 1000
+
+08:18:11.492037 [info ]: Query show_test_sama_pos_unique_tests_raw
+┌───────────┬──────────┬────────────┬─────────────┬──────────────┬───────────┬──────────────┐
+│ dimension ┆ name_key ┆ week_start ┆ value_first ┆ value_latest ┆ n_reports ┆ revision_pct │
+╞═══════════╪══════════╪════════════╪═════════════╪══════════════╪═══════════╪══════════════╡
+└───────────┴──────────┴────────────┴─────────────┴──────────────┴───────────┴──────────────┘
+0 rows.
+08:18:11.492152 [info ]: Finished running [  0.07s] test main_dbt_test__audit.unique_tests_raw [success]
+08:18:11.492185 [info ]: Finished running [  0.07s] (1 nodes, 0 skipped, 0 errors)
+08:18:11.492203 [info ]:  Succeeded test  unique_tests_raw (tests/unique_tests_raw.sql) [1 of 1 in 0.08s]
+==================== 2026-12-01T08:18:13.081631Z | 172958fc-fa66-403f-97f8-1ea3768371b1 ====================
+08:18:13.081740 [info ]: Started loading project
+08:18:13.083046 [info ]: Loading profiles.yml
+08:18:13.096988 [info ]: Finished loading project [  0.02s]
+08:18:13.135951 [info ]: Cached model count updated: 3 models (estimate)
+08:18:13.135978 [info ]: Cached model count updated: 3 models (accurate)
+08:18:13.136032 [info ]: Started scheduling
+08:18:13.136122 [info ]: Finished scheduling [  0.00s]
+08:18:13.136160 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+08:18:13.139013 [info ]: Started building task graph
+08:18:13.139106 [info ]: Finished building task graph [  0.00s]
+08:18:13.417409 [info ]: Started rendering (3 nodes)
+08:18:13.417457 [info ]: Started model main.int_sama__pos_weekly_latest
+08:18:13.417469 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+08:18:13.417500 [info ]: Started model main.stg_sama__pos_report_rows
+08:18:13.417531 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:18:13.417563 [info ]: Started model main._stg__draft
+08:18:13.417578 [debug]: Started rendering model main._stg__draft
+08:18:13.418505 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:18:13.418512 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+08:18:13.418559 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+08:18:13.418600 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:18:13.418635 [info ]: Started analyzing (3 nodes)
+08:18:13.418653 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:18:13.418681 [debug]: Finished rendering [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:18:13.418698 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+08:18:13.418722 [debug]: Finished rendering [  0.00s] model main._stg__draft [success]
+08:18:13.418733 [info ]: Finished rendering [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:18:13.418747 [debug]: Started analyzing model main._stg__draft
+08:18:13.418945 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+08:18:13.418966 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.00s]
+08:18:13.419162 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:18:13.419211 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.00s]
+08:18:13.420605 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:18:13.420626 [info ]: Finished analyzing [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:18:13.420637 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.00s]
+08:18:13.427703 [info ]: Started scheduling
+08:18:13.427798 [info ]: Finished scheduling [  0.00s]
+08:18:13.427909 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [346ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+08:18:13.428745 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:22:31.084432Z | 73b79065-8696-485e-8e8f-08395da02adf ====================
+08:22:31.084536 [info ]: Started loading project
+08:22:31.085600 [info ]: Loading profiles.yml
+08:22:31.097754 [info ]: Finished loading project [  0.01s]
+==================== 2026-12-01T08:22:31.100660Z | 962206a0-a61d-4686-b7dd-b5919b66e7c6 ====================
+08:22:31.100709 [info ]: Started loading project
+08:22:31.101765 [info ]: Loading profiles.yml
+08:22:31.121916 [debug]:    Started loading packages
+08:22:31.132078 [debug]:     Loaded [  0.01s] packages
+08:22:31.132964 [info ]: Finished loading project [  0.03s]
+08:22:31.133173 [info ]: Started parsing (8 nodes)
+08:22:31.184528 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+08:22:31.185081 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+08:22:31.185361 [debug]:    Started building model nodes
+08:22:31.185385 [debug]:   Finished [  0.00s] building model nodes
+08:22:31.185638 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+08:22:31.185657 [debug]:    Started building model nodes
+08:22:31.185669 [debug]:   Finished [  0.00s] building model nodes
+08:22:31.186539 [debug]:    Started resolving data tests
+08:22:31.186594 [debug]:   Finished [  0.00s] resolving data tests
+08:22:31.186781 [debug]:    Started resolving data tests
+08:22:31.186824 [debug]:   Finished [  0.00s] resolving data tests
+08:22:31.189022 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+08:22:31.190126 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+08:22:31.191243 [debug]:    Started building model nodes
+08:22:31.193536 [debug]:   Finished [  0.00s] building model nodes
+08:22:31.194835 [debug]:    Started resolving data tests
+08:22:31.194975 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.01s]
+08:22:31.196069 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+08:22:31.209906 [debug]: Finished parsing tests/unique_tests_raw.sql [  0.01s]
+08:22:31.209930 [debug]:   Finished [  0.02s] resolving data tests
+08:22:31.211029 [debug]:    Started typechecking macros
+08:22:31.426522 [debug]: Ignoring unsupported LSP notification
+08:22:31.469056 [debug]:   Finished [  0.26s] typechecking macros
+08:22:31.469700 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+08:22:31.471458 [info ]: Finished parsing [  0.34s] (8 nodes, 0 skipped, 0 errors)
+08:22:31.480615 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 1 warning for target 'dev' [379ms]
+08:22:31.480704 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [396ms]
+==================== 2026-12-01T08:22:31.548548Z | f8712dd1-7da6-4629-9b86-cb297be2c693 ====================
+08:22:31.548599 [info ]: Started loading project
+08:22:31.549564 [info ]: Loading profiles.yml
+08:22:31.568575 [debug]:    Started loading packages
+08:22:31.579668 [debug]:     Loaded [  0.01s] packages
+08:22:31.580655 [info ]: Finished loading project [  0.03s]
+08:22:31.580880 [info ]: Started parsing (8 nodes)
+08:22:31.632430 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+08:22:31.633363 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+08:22:31.633583 [debug]:    Started building model nodes
+08:22:31.633615 [debug]:   Finished [  0.00s] building model nodes
+08:22:31.633643 [debug]:    Started building model nodes
+08:22:31.633662 [debug]:   Finished [  0.00s] building model nodes
+08:22:31.634098 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+08:22:31.634630 [debug]:    Started resolving data tests
+08:22:31.634689 [debug]:   Finished [  0.00s] resolving data tests
+08:22:31.634712 [debug]:    Started resolving data tests
+08:22:31.634756 [debug]:   Finished [  0.00s] resolving data tests
+08:22:31.638078 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+08:22:31.639711 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+08:22:31.641522 [debug]:    Started building model nodes
+08:22:31.643534 [debug]:   Finished [  0.00s] building model nodes
+08:22:31.644285 [debug]:    Started resolving data tests
+08:22:31.644382 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.01s]
+08:22:31.645227 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+08:22:31.648666 [debug]: Finished parsing tests/unique_tests_raw.sql [  0.00s]
+08:22:31.648706 [debug]:   Finished [  0.00s] resolving data tests
+08:22:31.649607 [debug]:    Started typechecking macros
+08:22:31.905562 [debug]:   Finished [  0.26s] typechecking macros
+08:22:31.906236 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+08:22:31.907733 [info ]: Finished parsing [  0.33s] (8 nodes, 0 skipped, 0 errors)
+08:22:31.909754 [info ]: Cached model count updated: 3 models (estimate)
+08:22:31.909777 [info ]: Cached model count updated: 3 models (accurate)
+08:22:31.909887 [info ]: Started scheduling
+08:22:31.909988 [info ]: Finished scheduling [  0.00s]
+08:22:31.910015 [debug]: Compilation - 1 nodes selected: {"model.sama_pos.stg_sama__pos_report_rows"}
+08:22:31.910232 [info ]: Started scheduling
+08:22:31.910281 [info ]: Finished scheduling [  0.00s]
+08:22:31.910610 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+08:22:31.913141 [info ]: Started building task graph
+08:22:31.913249 [info ]: Finished building task graph [  0.00s]
+08:22:32.209919 [info ]: Started rendering (1 nodes)
+08:22:32.210070 [info ]: Started model main.stg_sama__pos_report_rows
+08:22:32.210152 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:22:32.217299 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:22:32.217722 [debug]: Finished rendering [  0.01s] model main.stg_sama__pos_report_rows [success]
+08:22:32.217756 [info ]: Finished rendering [  0.01s] (1 nodes, 0 skipped, 0 errors)
+08:22:32.217788 [info ]: Started analyzing (1 nodes)
+08:22:32.217802 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:22:32.220518 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:22:32.220632 [info ]: Finished analyzing [  0.00s] (1 nodes, 0 skipped, 0 errors)
+08:22:32.220672 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [1 of 1 in 0.01s]
+08:22:32.229673 [info ]: Started scheduling
+08:22:32.229766 [info ]: Finished scheduling [  0.00s]
+08:22:32.230017 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 1 warning for target 'dev' [681ms]
+Processed: 1 model
+Summary: 1 total | 1 success
+08:22:32.230137 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:22:33.914125Z | bcee3f47-2852-4382-8204-beae553c2596 ====================
+08:22:33.914241 [info ]: Started loading project
+08:22:33.915717 [info ]: Loading profiles.yml
+08:22:33.931522 [info ]: Finished loading project [  0.02s]
+08:22:33.964420 [info ]: Cached model count updated: 3 models (estimate)
+08:22:33.964443 [info ]: Cached model count updated: 3 models (accurate)
+08:22:33.964485 [info ]: Started scheduling
+08:22:33.964556 [info ]: Finished scheduling [  0.00s]
+08:22:33.964575 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+08:22:33.966510 [info ]: Started building task graph
+08:22:33.966566 [info ]: Finished building task graph [  0.00s]
+08:22:34.323016 [info ]: Started rendering (3 nodes)
+08:22:34.323060 [info ]: Started model main.int_sama__pos_weekly_latest
+08:22:34.323091 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+08:22:34.323164 [info ]: Started model main.stg_sama__pos_report_rows
+08:22:34.323197 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:22:34.323245 [info ]: Started model main._stg__draft
+08:22:34.323414 [debug]: Started rendering model main._stg__draft
+08:22:34.324457 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:22:34.324744 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:22:34.324867 [info ]: Started analyzing (3 nodes)
+08:22:34.324900 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:22:34.328809 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:22:34.328873 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.00s]
+08:22:34.332704 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+08:22:34.332944 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+08:22:34.333009 [debug]: Started analyzing model main._stg__draft
+08:22:34.333168 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+08:22:34.333304 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+08:22:34.333338 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.01s]
+08:22:34.333369 [debug]: Finished rendering [  0.01s] model main.int_sama__pos_weekly_latest [success]
+08:22:34.333384 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+08:22:34.333397 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+08:22:34.333697 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:22:34.333710 [info ]: Finished analyzing [  0.01s] (3 nodes, 0 skipped, 0 errors)
+08:22:34.333719 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.01s]
+08:22:34.337414 [info ]: Started scheduling
+08:22:34.337468 [info ]: Finished scheduling [  0.00s]
+08:22:34.337589 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [423ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+08:22:34.337736 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:26:46.229980Z | da5e7e95-1faa-4657-9f7f-18d2188ca860 ====================
+08:26:46.230151 [info ]: Started loading project
+08:26:46.232984 [info ]: Loading profiles.yml
+08:26:46.248499 [info ]: Finished loading project [  0.02s]
+08:26:46.283816 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [53ms]
+08:26:46.283898 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:26:46.560348Z | 7f2381a1-0f25-423c-903c-7521e8930582 ====================
+08:26:46.560465 [info ]: Started loading project
+08:26:46.561723 [info ]: Loading profiles.yml
+08:26:46.574843 [info ]: Finished loading project [  0.01s]
+08:26:46.614585 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [54ms]
+08:26:46.614683 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:26:48.264997Z | 4d8cb12b-cc2b-45b6-8e12-1f4c84d0396e ====================
+08:26:48.265048 [info ]: Started loading project
+08:26:48.266119 [info ]: Loading profiles.yml
+08:26:48.277731 [info ]: Finished loading project [  0.01s]
+08:26:48.305443 [info ]: Cached model count updated: 3 models (estimate)
+08:26:48.305472 [info ]: Cached model count updated: 3 models (accurate)
+08:26:48.305520 [info ]: Started scheduling
+08:26:48.305598 [info ]: Finished scheduling [  0.00s]
+08:26:48.305627 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+08:26:48.307525 [info ]: Started building task graph
+08:26:48.307589 [info ]: Finished building task graph [  0.00s]
+08:26:48.570082 [info ]: Started rendering (3 nodes)
+08:26:48.570112 [info ]: Started model main.int_sama__pos_weekly_latest
+08:26:48.570124 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+08:26:48.570157 [info ]: Started model main.stg_sama__pos_report_rows
+08:26:48.570170 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:26:48.570216 [info ]: Started model main._stg__draft
+08:26:48.570247 [debug]: Started rendering model main._stg__draft
+08:26:48.571123 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+08:26:48.571224 [debug]: Finished rendering [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:26:48.571274 [info ]: Started analyzing (3 nodes)
+08:26:48.571298 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+08:26:48.571781 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:26:48.571818 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.00s]
+08:26:48.573964 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+08:26:48.574090 [debug]: Finished rendering [  0.00s] model main._stg__draft [success]
+08:26:48.574141 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:26:48.574143 [debug]: Started analyzing model main._stg__draft
+08:26:48.574222 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:26:48.574245 [info ]: Finished rendering [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:26:48.574263 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:26:48.574396 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+08:26:48.574426 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.00s]
+08:26:48.575942 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:26:48.575960 [info ]: Finished analyzing [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:26:48.575970 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.01s]
+08:26:48.580262 [info ]: Started scheduling
+08:26:48.580320 [info ]: Finished scheduling [  0.00s]
+08:26:48.580400 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [315ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+08:26:48.580493 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:26:50.986270Z | c1d8b4b7-ab89-4334-a188-1a89e2ec2124 ====================
+08:26:50.986348 [info ]: Started loading project
+08:26:50.987437 [info ]: Loading profiles.yml
+08:26:50.999485 [info ]: Finished loading project [  0.01s]
+==================== 2026-12-01T08:26:51.002754Z | 09c4f3e2-fff5-412a-a045-b6d4facf316f ====================
+08:26:51.002810 [info ]: Started loading project
+08:26:51.003823 [info ]: Loading profiles.yml
+08:26:51.025185 [debug]:    Started loading packages
+08:26:51.035241 [debug]:     Loaded [  0.01s] packages
+08:26:51.037182 [info ]: Finished loading project [  0.03s]
+08:26:51.037598 [info ]: Started parsing (8 nodes)
+08:26:51.090472 [debug]: Finished parsing models/intermediate/_int_sama.yml [  0.00s]
+08:26:51.090980 [debug]: Finished parsing models/staging/_source.yml [  0.00s]
+08:26:51.091086 [debug]:    Started building model nodes
+08:26:51.091110 [debug]:   Finished [  0.00s] building model nodes
+08:26:51.091541 [debug]: Finished parsing models/staging/_stg_sama.yml [  0.00s]
+08:26:51.091640 [debug]:    Started building model nodes
+08:26:51.091655 [debug]:   Finished [  0.00s] building model nodes
+08:26:51.091923 [debug]:    Started resolving data tests
+08:26:51.091980 [debug]:   Finished [  0.00s] resolving data tests
+08:26:51.092280 [debug]:    Started resolving data tests
+08:26:51.092309 [debug]:   Finished [  0.00s] resolving data tests
+08:26:51.094077 [debug]: Finished parsing models/intermediate/int_sama__pos_weekly_latest.sql [  0.00s]
+08:26:51.094908 [debug]: Finished parsing models/staging/_stg__draft.sql [  0.00s]
+08:26:51.095649 [debug]:    Started building model nodes
+08:26:51.097605 [debug]:   Finished [  0.00s] building model nodes
+08:26:51.098359 [debug]:    Started resolving data tests
+08:26:51.098450 [debug]: Finished parsing models/staging/stg_sama__pos_report_rows.sql [  0.00s]
+08:26:51.099243 [debug]: Finished parsing tests/unique_record.sql [  0.00s]
+08:26:51.101744 [debug]: Finished parsing tests/unique_tests_raw.sql [  0.00s]
+08:26:51.101778 [debug]:   Finished [  0.00s] resolving data tests
+08:26:51.102657 [debug]:    Started typechecking macros
+08:26:51.371446 [debug]:   Finished [  0.27s] typechecking macros
+08:26:51.372034 [warn ]: [UnusedResourceConfigPath (dbt1097)]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.sama_pos.marts
+08:26:51.373285 [info ]: Finished parsing [  0.34s] (8 nodes, 0 skipped, 0 errors)
+08:26:51.375259 [info ]: Cached model count updated: 3 models (estimate)
+08:26:51.375292 [info ]: Cached model count updated: 3 models (accurate)
+08:26:51.375346 [info ]: Started scheduling
+08:26:51.375481 [info ]: Finished scheduling [  0.00s]
+08:26:51.375508 [debug]: Compilation - 2 nodes selected: {"model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+08:26:51.375714 [info ]: Started scheduling
+08:26:51.375792 [info ]: Finished scheduling [  0.00s]
+08:26:51.376144 [debug]: Initializing schema store with entry: Frontier(CanonicalFqn { catalog: "sama_pos", schema: "raw", table: "sama_pdf_pos_all" }) and interval: None
+08:26:51.378039 [info ]: Started building task graph
+08:26:51.378100 [info ]: Finished building task graph [  0.00s]
+08:26:51.669173 [info ]: Started rendering (2 nodes)
+08:26:51.669261 [info ]: Started model main.int_sama__pos_weekly_latest
+08:26:51.669327 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+08:26:51.669377 [info ]: Started model main.stg_sama__pos_report_rows
+08:26:51.669400 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:26:51.675181 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:26:51.675237 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+08:26:51.675406 [debug]: Finished rendering [  0.01s] model main.int_sama__pos_weekly_latest [success]
+08:26:51.675476 [info ]: Started analyzing (2 nodes)
+08:26:51.675503 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+08:26:51.675552 [debug]: Finished rendering [  0.01s] model main.stg_sama__pos_report_rows [success]
+08:26:51.675588 [info ]: Finished rendering [  0.01s] (2 nodes, 0 skipped, 0 errors)
+08:26:51.675620 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:26:51.676011 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:26:51.676057 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 2 in 0.01s]
+08:26:51.677695 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:26:51.677726 [info ]: Finished analyzing [  0.00s] (2 nodes, 0 skipped, 0 errors)
+08:26:51.677746 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 2 in 0.01s]
+08:26:51.683390 [info ]: Started scheduling
+08:26:51.683478 [info ]: Finished scheduling [  0.00s]
+08:26:51.683676 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' with 1 warning for target 'dev' [680ms]
+Processed: 2 models
+Summary: 2 total | 2 success
+08:26:51.683810 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [697ms]
+08:26:51.683916 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:26:53.353402Z | eb313b25-6e87-43d8-a625-eb66a3014001 ====================
+08:26:53.353495 [info ]: Started loading project
+08:26:53.354893 [info ]: Loading profiles.yml
+08:26:53.368579 [info ]: Finished loading project [  0.02s]
+08:26:53.401522 [info ]: Cached model count updated: 3 models (estimate)
+08:26:53.401541 [info ]: Cached model count updated: 3 models (accurate)
+08:26:53.401579 [info ]: Started scheduling
+08:26:53.401648 [info ]: Finished scheduling [  0.00s]
+08:26:53.401665 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+08:26:53.403376 [info ]: Started building task graph
+08:26:53.403426 [info ]: Finished building task graph [  0.00s]
+08:26:53.659634 [info ]: Started rendering (3 nodes)
+08:26:53.659676 [info ]: Started model main.int_sama__pos_weekly_latest
+08:26:53.659689 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+08:26:53.659727 [info ]: Started model main.stg_sama__pos_report_rows
+08:26:53.659744 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:26:53.659787 [info ]: Started model main._stg__draft
+08:26:53.659820 [debug]: Started rendering model main._stg__draft
+08:26:53.660540 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+08:26:53.660631 [debug]: Finished rendering [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:26:53.660682 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:26:53.660689 [info ]: Started analyzing (3 nodes)
+08:26:53.660707 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+08:26:53.660758 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:26:53.660811 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:26:53.661170 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:26:53.661187 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.00s]
+08:26:53.663204 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:26:53.663234 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.00s]
+08:26:53.665007 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+08:26:53.665192 [debug]: Finished rendering [  0.01s] model main._stg__draft [success]
+08:26:53.665222 [info ]: Finished rendering [  0.01s] (3 nodes, 0 skipped, 0 errors)
+08:26:53.665248 [debug]: Started analyzing model main._stg__draft
+08:26:53.665465 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+08:26:53.665489 [info ]: Finished analyzing [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:26:53.665514 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.01s]
+08:26:53.672447 [info ]: Started scheduling
+08:26:53.672552 [info ]: Finished scheduling [  0.00s]
+08:26:53.672703 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [319ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+08:26:53.672883 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:33:29.455450Z | 13bac1ef-353e-48a7-afda-b88323522d34 ====================
+08:33:29.455565 [info ]: Started loading project
+08:33:29.457045 [info ]: Loading profiles.yml
+08:33:29.473113 [info ]: Finished loading project [  0.02s]
+08:33:29.516676 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [61ms]
+08:33:29.516795 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:33:30.911947Z | 7fc512a9-5b02-4b5e-aa56-f8977232e7a7 ====================
+08:33:30.912050 [info ]: Started loading project
+08:33:30.913674 [info ]: Loading profiles.yml
+08:33:30.928641 [info ]: Finished loading project [  0.02s]
+08:33:30.969095 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [57ms]
+08:33:30.969185 [info ]: Cached model count updated: 3 models (accurate)
+==================== 2026-12-01T08:33:32.617898Z | 7e66d72e-accb-4d20-a0c4-0f30ef226a85 ====================
+08:33:32.617984 [info ]: Started loading project
+08:33:32.619365 [info ]: Loading profiles.yml
+08:33:32.635693 [info ]: Finished loading project [  0.02s]
+08:33:32.671083 [info ]: Cached model count updated: 3 models (estimate)
+08:33:32.671109 [info ]: Cached model count updated: 3 models (accurate)
+08:33:32.671187 [info ]: Started scheduling
+08:33:32.671291 [info ]: Finished scheduling [  0.00s]
+08:33:32.671322 [debug]: Compilation - 3 nodes selected: {"model.sama_pos._stg__draft", "model.sama_pos.int_sama__pos_weekly_latest", "model.sama_pos.stg_sama__pos_report_rows"}
+08:33:32.673545 [info ]: Started building task graph
+08:33:32.673644 [info ]: Finished building task graph [  0.00s]
+08:33:32.964663 [info ]: Started rendering (3 nodes)
+08:33:32.964749 [info ]: Started model main.int_sama__pos_weekly_latest
+08:33:32.964809 [debug]: Started rendering model main.int_sama__pos_weekly_latest
+08:33:32.964922 [info ]: Started model main.stg_sama__pos_report_rows
+08:33:32.964958 [debug]: Started rendering model main.stg_sama__pos_report_rows
+08:33:32.965015 [info ]: Started model main._stg__draft
+08:33:32.965039 [debug]: Started rendering model main._stg__draft
+08:33:32.966149 [debug]: Ignoring unsupported LSP notification
+08:33:32.966439 [debug]: Compiled SQL for node model.sama_pos.stg_sama__pos_report_rows at target\.lsp\compiled\sama_pos\models\staging\stg_sama__pos_report_rows.sql
+08:33:32.966584 [debug]: Finished rendering [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:33:32.966636 [info ]: Started analyzing (3 nodes)
+08:33:32.966655 [debug]: Started analyzing model main.stg_sama__pos_report_rows
+08:33:32.966745 [debug]: Ignoring unsupported LSP notification
+08:33:32.967407 [debug]: Ignoring unsupported LSP notification
+08:33:32.967936 [debug]: Compiled SQL for node model.sama_pos._stg__draft at target\.lsp\compiled\sama_pos\models\staging\_stg__draft.sql
+08:33:32.968016 [debug]: Compiled SQL for node model.sama_pos.int_sama__pos_weekly_latest at target\.lsp\compiled\sama_pos\models\intermediate\int_sama__pos_weekly_latest.sql
+08:33:32.968036 [debug]: Finished rendering [  0.00s] model main._stg__draft [success]
+08:33:32.968080 [debug]: Started analyzing model main._stg__draft
+08:33:32.968310 [debug]: Finished rendering [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:33:32.968331 [info ]: Finished rendering [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:33:32.968363 [debug]: Started analyzing model main.int_sama__pos_weekly_latest
+08:33:32.968404 [debug]: Finished analyzing [  0.00s] model main._stg__draft [success]
+08:33:32.968432 [info ]:  Succeeded model main._stg__draft (view) [3 of 3 in 0.00s]
+08:33:32.968771 [debug]: Finished analyzing [  0.00s] model main.int_sama__pos_weekly_latest [success]
+08:33:32.968799 [info ]:  Succeeded model main.int_sama__pos_weekly_latest (view) [1 of 3 in 0.00s]
+08:33:32.969615 [debug]: Finished analyzing [  0.00s] model main.stg_sama__pos_report_rows [success]
+08:33:32.969642 [info ]: Finished analyzing [  0.00s] (3 nodes, 0 skipped, 0 errors)
+08:33:32.969659 [info ]:  Succeeded model main.stg_sama__pos_report_rows (view) [2 of 3 in 0.00s]
+08:33:32.976799 [info ]: Started scheduling
+08:33:32.976912 [info ]: Finished scheduling [  0.00s]
+08:33:32.977027 [info ]: 
+==================== Execution Summary =====================
+Finished 'compile' successfully for target 'dev' [359ms]
+Processed: 3 models
+Summary: 3 total | 3 success
+08:33:32.977177 [info ]: Cached model count updated: 3 models (accurate)
+08:42:44.935845 [debug]: Ignoring unsupported LSP notification
+08:42:46.745061 [debug]: Ignoring unsupported LSP notification
+09:02:18.561264 [debug]: Ignoring unsupported LSP notification
+09:02:22.698896 [debug]: Ignoring unsupported LSP notification
