@@ -104,18 +104,16 @@ def clean_ar(label: str) -> str:
 
 def detect_section(line: str, current: str | None) -> str | None:
     low = line.lower()
-    if re.search(r"table\s*1\b|by\s+activit|by\s+sector", low):
-        return "activity"
-    if re.search(r"table\s*2(\.\d)?\b|by\s+cit", low):
-        return "city"
     stripped = low.strip()
-    if stripped in {"activity", "sector"}:
+    if re.search(r"by\s+sector", low) or stripped in {"sector", "sectors"}:
+        return "sector"
+    if re.search(r"by\s+activit", low) or stripped in {"activity", "activities"}:
         return "activity"
-    if stripped == "city":
+    if re.search(r"table\s*2(\.\d)?\b|by\s+cit", low) or stripped in {"city", "cities"}:
         return "city"
+    if re.search(r"table\s*1\b", low):
+        return "activity"
     return current
-
-
 # --------------------------------------------------------------------------- parsing
 
 def numbers_only(line: str, n_weeks: int):

@@ -91,7 +91,7 @@ footer{color:var(--mute);font-size:14px}
 </div></header>
 
 <nav class="toc"><div class="wrap">
-<a href="#setup">الإعداد</a><a href="#dirs">الفولدرات</a><a href="#run">التشغيل</a><a href="#map">تصور الكود</a><a href="#walk">شرح الكود</a><a href="#change">تعديل الـ dedup</a><a href="#code">الكود الكامل</a><a href="#next">الخطوة الجاية</a>
+<a href="#setup">الإعداد</a><a href="#dirs">الفولدرات</a><a href="#run">التشغيل</a><a href="#map">تصور الكود</a><a href="#walk">شرح الكود</a><a href="#change">تعديل الـ dedup</a><a href="#threeline">تعديل الأنشطة</a><a href="#code">الكود الكامل</a><a href="#next">الخطوة الجاية</a>
 </div></nav>
 
 <main>
@@ -240,7 +240,7 @@ python extract\sama_pos.py load</code></pre></div>
 <div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>kapsarc   → تحميل KAPSARC (مستقل عن الباقي)
 download  → collect_links → links_from_listing_html (لكل صفحة)
           → تنزيل الـ PDFs
-parse     → لكل PDF: parse_pdf → parse_text → detect_section / parse_weeks / split_row
+parse     → لكل PDF: parse_pdf → parse_text → detect_section / parse_weeks / numbers_only / split_row
           → دمج + report_date + checks + log
 load      → CSVs → DuckDB (raw)
 dbt       → stg_sama__pos_report_rows → int_sama__pos_weekly_latest (dedup)</code></pre></div>
@@ -254,7 +254,7 @@ dbt       → stg_sama__pos_report_rows → int_sama__pos_weekly_latest (dedup)<
 m = re.search(r&#x27;&quot;NextHref&quot;\s*:\s*&quot;([^&quot;]+)&quot;&#x27;, html)            # لينك الصفحة التالية
 # collect_links: افتح صفحة ← 10 لينكات ← NextHref ← كرر لحد ما تخلص</code></pre></div></div></div>
 
-<div class="dec"><div><h3>2. تحليل كل سطر من الآخر</h3><p>كل صف في التقرير عبارة عن اسم النشاط بالعربي والإنجليزي، وبعده 4 أسابيع، لكل أسبوع عدد وقيمة، وفي الآخر نسبتين تغير. فالسطر الصح لازم يخلص بـ 10 أرقام بالظبط.</p><p class="why">القرار: نعد الأرقام من آخر السطر، وأي رقم زيادة جوه الاسم يفضل جزء من الاسم.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code># &quot;Transportation 7,166 1,032,893 6,401 981,020 6,820 1,167,294 7,047 1,128,721 3.3 -3.3&quot;
+<div class="dec"><div><h3>2. تحليل كل سطر من الآخر</h3><p>كل صف في التقرير عبارة عن اسم النشاط بالعربي والإنجليزي، وبعده 4 أسابيع، لكل أسبوع عدد وقيمة، وفي الآخر نسبتين تغير. فالسطر الصح لازم يخلص بـ 10 أرقام بالظبط.</p><p class="why">القرار: نعد الأرقام من آخر السطر، وأي رقم زيادة جوه الاسم يفضل جزء من الاسم.</p><p>ده للصفوف اللي على سطر واحد زي المدن. صفوف الأنشطة بتطلع على 3 سطور، وليها <code>numbers_only</code> (شوف قسم تعديل الأنشطة).</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code># &quot;Transportation 7,166 1,032,893 6,401 981,020 6,820 1,167,294 7,047 1,128,721 3.3 -3.3&quot;
 #  الاسم          ← 4 أسابيع × (عدد، قيمة) = 8 أرقام ← + 2 نسبة تغير
 expected = 2 * n_weeks + 2</code></pre></div></div></div>
 
@@ -331,10 +331,69 @@ latest.drop(columns=[&quot;page&quot;]).to_csv(RAW_DIR / &quot;sama_pos_long.csv
 <div class="note ok">جدول <code>raw.sama_pdf_pos</code> القديم ممكن يفضل في DuckDB من تشغيل قبل كده. امسحه بـ <code>dbt show --inline "drop table raw.sama_pdf_pos"</code> وشيله من <code>_source.yml</code>.</div>
 </div></section>
 
+<section id="threeline" class="band"><div class="wrap">
+<h2>تعديل: جدول الأنشطة ماكانش بيتقرا خالص</h2>
+<p class="sub">الـ query على <code>dimension = 'activity'</code> رجّع 0 صفوف. والسبب طلع في شكل النص اللي pdfplumber بيطلّعه، مش في الداتا.</p>
+<div class="two">
+<div>
+<h3 style="margin-top:0">التشخيص</h3>
+<p>صف المدينة بيطلع كله في <strong>سطر واحد</strong>:</p>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>Abha أبها 3,058 148,527 2,715 133,731 3,182 177,959 ...</code></pre></div>
+<p>لكن صف النشاط بيطلع على <strong>3 سطور</strong>:</p>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>ل قنلا                                                   ← الاسم العربي (معكوس)
+7,961 1,101,715 7,936 1,050,272 7,616 1,016,910 7,111 991,325 -6.6 -2.5
+Transportation                                           ← الاسم الإنجليزي</code></pre></div>
+<p>والـ parser كان بيدوّر على الاسم والأرقام في نفس السطر. سطر الأرقام مافيهوش اسم، وسطر الاسم مافيهوش أرقام، فالاتنين كانوا بيترفضوا، وجدول الأنشطة كله ضاع.</p>
+<h3>إزاي وصلنا للسبب</h3>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline &quot;select dimension, count(*) as n, count(distinct source_file) as files from {{ ref(&#x27;stg_sama__pos_report_rows&#x27;) }} group by 1&quot;
+
+python -c &quot;import pdfplumber; p=pdfplumber.open(r&#x27;data\pdf\Weekly_Points_of_Sale_Transactions_Report_21Nov2026.pdf&#x27;); print(p.pages[0].extract_text()[:3000])&quot;</code></pre></div>
+</div>
+<div>
+<h3 style="margin-top:0">الحل</h3>
+<p>لما الـ parser يلاقي سطر كله أرقام وعدده <code>2 × n_weeks + 2</code> بالظبط، بيحتفظ بالأرقام ومعاها السطر العربي اللي قبلها، ويستنى السطر اللي بعده ياخد منه الاسم الإنجليزي. أما الصفوف اللي على سطر واحد، زي المدن، فبتفضل ماشية على <code>split_row</code> زي ما هي.</p>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>def numbers_only(line: str, n_weeks: int):
+    tokens = line.split()
+    if len(tokens) == 2 * n_weeks + 2 and all(NUM_RE.fullmatch(t) for t in tokens):
+        return [_num(t) for t in tokens]
+    return None
+
+# جوه parse_text، قبل split_row:
+nums = numbers_only(line, len(weeks))
+if nums is not None:
+    pending = (nums, prev_line)          # الأرقام + السطر العربي
+    prev_line = line
+    continue
+if pending is not None:
+    name_en = clean_en(line)
+    if name_en and not re.search(r&quot;\d&quot;, line):
+        emit(name_en, clean_ar(pending[1]), pending[0], page_no)
+        pending = None
+        prev_line = line
+        continue
+    pending = None</code></pre></div>
+<p><code>emit</code> هي الـ loop اللي كانت بتضيف صفوف الأسابيع، اتحطت في دالة صغيرة عشان الحالتين يستخدموها.</p>
+<p>واتعدّل كمان <code>ENGLISH_RE</code> عشان يقبل الحروف اللاتينية اللي عليها علامات: <code>Restaurants &amp; Cafés</code> كانت بتطلع <code>Caf s</code>.</p>
+<p>واتجرب على نص التقرير الحقيقي: Transportation طلع بأرقامه الصح للأربع أسابيع، والمدن لسه شغالة.</p>
+</div>
+</div>
+<h3>ملاحظات من النص</h3>
+<ul>
+<li><strong>الأسماء العربية للأنشطة طالعة معكوسة ومتقطعة</strong>، زي "ل قنلا" بدل "النقل". فـ <code>name_ar</code> للأنشطة مش موثوق فيه، والأسماء العربية الأحسن تيجي من seed الـ mapping.</li>
+<li><strong><code>Apparel, Clothing &amp; Accessories</code> مالوش سطر أرقام</strong> في تقرير 21 نوفمبر 2026، فالـ parser بيتخطاه. محتاج مراجعة في الـ PDF.</li>
+<li><strong>القطاعات والأنشطة:</strong> <code>detect_section</code> بيحوّل أي جدول عنوانه Sector لـ <code>activity</code>. ولو تقارير أول 2025 كانت بالقطاعات، يبقى التصنيفين متلخبطين في عمود واحد. ده هيتشاف بعد إعادة التشغيل، والحل المقترح إن الـ parser يسجّل <code>'sector'</code> لوحده.</li>
+<li><strong>الـ 222 تقرير القديم</strong> لسه مشكلة منفصلة.</li>
+</ul>
+<h3>بعد التعديل</h3>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>python extract\sama_pos.py parse
+python extract\sama_pos.py load
+dbt build</code></pre></div>
+</div></section>
+
 <section id="code" class="band"><div class="wrap">
 <h2>الكود الكامل</h2>
 <p class="sub">النسخة الحالية من <code>extract/sama_pos.py</code>.</p>
-<details><summary>عرض <code>sama_pos.py</code> (334 سطر)</summary>
+<details><summary>عرض <code>sama_pos.py</code> (366 سطر)</summary>
 <div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>&quot;&quot;&quot;
 SAMA Weekly Points-of-Sale (POS) extractor
 ==========================================
@@ -391,7 +450,7 @@ WEEK_RE = re.compile(
 # 1,032,893 | -3.3 | 12 | (8.0)
 NUM_RE = re.compile(r&quot;\(?-?\d[\d,]*(?:\.\d+)?\)?&quot;)
 ARABIC_RE = re.compile(r&quot;[؀-ۿ][؀-ۿ\s]*&quot;)
-ENGLISH_RE = re.compile(r&quot;[A-Za-z][A-Za-z&amp;,&#x27;./\-\s]*[A-Za-z.]|[A-Za-z]&quot;)
+ENGLISH_RE = re.compile(r&quot;[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ&amp;,&#x27;./\-\s]*[A-Za-zÀ-ÿ.]|[A-Za-zÀ-ÿ]&quot;)
 
 
 # --------------------------------------------------------------------------- helpers
@@ -453,11 +512,39 @@ def detect_section(line: str, current: str | None) -&gt; str | None:
 
 
 # --------------------------------------------------------------------------- parsing
+def numbers_only(line: str, n_weeks: int):
+    &quot;&quot;&quot;Activity rows come out of pdfplumber split over three lines:
+         &lt;arabic name&gt;
+         7,961 1,101,715 ... -6.6 -2.5      &lt;- numbers only
+         Transportation                     &lt;- english name
+    Return the numbers if the line is exactly that numeric middle line, else None.&quot;&quot;&quot;
+    tokens = line.split()
+    if len(tokens) == 2 * n_weeks + 2 and all(NUM_RE.fullmatch(t) for t in tokens):
+        return [_num(t) for t in tokens]
+    return None
+
+
 def parse_text(text_pages: list[str], source: str) -&gt; list[dict]:
     rows: list[dict] = []
     section: str | None = None
     weeks: list[tuple[date, date]] = []
     prev_line = &quot;&quot;
+    pending: tuple[list[float], str] | None = None      # (numbers, arabic line) awaiting the english name
+
+    def emit(name_en, name_ar, nums, page_no):
+        for k, (ws, we) in enumerate(weeks):
+            rows.append({
+                &quot;source_file&quot;: source,
+                &quot;page&quot;: page_no,
+                &quot;dimension&quot;: section,
+                &quot;name_en&quot;: name_en,
+                &quot;name_ar&quot;: name_ar,
+                &quot;week_start&quot;: ws.isoformat(),
+                &quot;week_end&quot;: we.isoformat(),
+                &quot;n_transactions_k&quot;: nums[2 * k],
+                &quot;value_k_sar&quot;: nums[2 * k + 1],
+            })
+
     for page_no, text in enumerate(text_pages, 1):
         for raw in text.splitlines():
             line = raw.strip()
@@ -466,12 +553,29 @@ def parse_text(text_pages: list[str], source: str) -&gt; list[dict]:
             section = detect_section(line, section)
             found = parse_weeks(line)
             if len(found) &gt;= 2:
-                weeks = found
+                weeks, pending = found, None
                 prev_line = line
                 continue
             if not weeks or section is None:
                 prev_line = line
                 continue
+
+            # case 1: three-line row (arabic / numbers / english)
+            nums = numbers_only(line, len(weeks))
+            if nums is not None:
+                pending = (nums, prev_line)
+                prev_line = line
+                continue
+            if pending is not None:
+                name_en = clean_en(line)
+                if name_en and not re.search(r&quot;\d&quot;, line):
+                    emit(name_en, clean_ar(pending[1]), pending[0], page_no)
+                    pending = None
+                    prev_line = line
+                    continue
+                pending = None
+
+            # case 2: one-line row (name + numbers), e.g. the city table
             hit = split_row(line, len(weeks))
             if hit is None:
                 prev_line = line
@@ -479,21 +583,8 @@ def parse_text(text_pages: list[str], source: str) -&gt; list[dict]:
             label, nums = hit
             name_en = clean_en(label)
             name_ar = clean_ar(label) or clean_ar(prev_line)
-            if not name_en:
-                prev_line = line
-                continue
-            for k, (ws, we) in enumerate(weeks):
-                rows.append({
-                    &quot;source_file&quot;: source,
-                    &quot;page&quot;: page_no,
-                    &quot;dimension&quot;: section,
-                    &quot;name_en&quot;: name_en,
-                    &quot;name_ar&quot;: name_ar,
-                    &quot;week_start&quot;: ws.isoformat(),
-                    &quot;week_end&quot;: we.isoformat(),
-                    &quot;n_transactions_k&quot;: nums[2 * k],
-                    &quot;value_k_sar&quot;: nums[2 * k + 1],
-                })
+            if name_en:
+                emit(name_en, name_ar, nums, page_no)
             prev_line = line
     return rows
 
