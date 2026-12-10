@@ -1,0 +1,24 @@
+version: 2
+
+seeds:
+  - name: name_mapping
+    description: "توحيد أسماء الأنشطة والقطاعات لكود واحد. صف لكل name_key."
+    config:
+      column_types:
+        name_key: varchar
+        code: varchar
+        name_en_std: varchar
+        name_ar_std: varchar
+        parent_code: varchar
+        note: varchar
+    columns:
+      - name: name_key
+        data_tests: [unique, not_null]
+      - name: code
+        data_tests: [not_null]
+      - name: parent_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('name_mapping')
+                field: code

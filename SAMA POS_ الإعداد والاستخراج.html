@@ -74,6 +74,10 @@ summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
 footer{color:var(--mute);font-size:14px}
 @media(max-width:780px){.pipe{grid-template-columns:minmax(0,1fr)}.st{margin-inline-end:0;margin-bottom:28px}.st:last-child{margin-bottom:0}.st:not(:last-child)::after{top:auto;bottom:-27px;inset-inline-end:auto;right:50%;width:3px;height:26px}.st:not(:last-child)::before{top:auto;bottom:-31px;inset-inline-end:auto;right:calc(50% - 6px);border:7px solid transparent;border-bottom:0;border-top:9px solid var(--teal);transform:none}.two,.dec{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:18px}
+.kpi{border-top:3px solid var(--teal);padding-top:8px}
+.kpi b{display:block;font-size:clamp(24px,3.2vw,34px);line-height:1.15;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.kpi span{font-size:14px;color:var(--mute)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -91,7 +95,7 @@ footer{color:var(--mute);font-size:14px}
 </div></header>
 
 <nav class="toc"><div class="wrap">
-<a href="#setup">الإعداد</a><a href="#dirs">الفولدرات</a><a href="#run">التشغيل</a><a href="#map">تصور الكود</a><a href="#walk">شرح الكود</a><a href="#change">تعديل الـ dedup</a><a href="#threeline">تعديل الأنشطة</a><a href="#code">الكود الكامل</a><a href="#next">الخطوة الجاية</a>
+<a href="#setup">الإعداد</a><a href="#dirs">الفولدرات</a><a href="#run">التشغيل</a><a href="#map">تصور الكود</a><a href="#walk">شرح الكود</a><a href="#change">تعديل الـ dedup</a><a href="#threeline">تعديل الأنشطة</a><a href="#parser-log">تسلسل الـ parser</a><a href="#code">الكود الكامل</a><a href="#next">الخطوة الجاية</a>
 </div></nav>
 
 <main>
@@ -381,8 +385,8 @@ if pending is not None:
 <ul>
 <li><strong>الأسماء العربية للأنشطة طالعة معكوسة ومتقطعة</strong>، زي "ل قنلا" بدل "النقل". فـ <code>name_ar</code> للأنشطة مش موثوق فيه، والأسماء العربية الأحسن تيجي من seed الـ mapping.</li>
 <li><strong><code>Apparel, Clothing &amp; Accessories</code> مالوش سطر أرقام</strong> في تقرير 21 نوفمبر 2026، فالـ parser بيتخطاه. محتاج مراجعة في الـ PDF.</li>
-<li><strong>القطاعات والأنشطة:</strong> <code>detect_section</code> بيحوّل أي جدول عنوانه Sector لـ <code>activity</code>. ولو تقارير أول 2025 كانت بالقطاعات، يبقى التصنيفين متلخبطين في عمود واحد. ده هيتشاف بعد إعادة التشغيل، والحل المقترح إن الـ parser يسجّل <code>'sector'</code> لوحده.</li>
-<li><strong>الـ 222 تقرير القديم</strong> لسه مشكلة منفصلة.</li>
+<li><strong>القطاعات والأنشطة:</strong> <code>detect_section</code> كان بيحوّل أي جدول عنوانه Sector لـ <code>activity</code>. اتحلّت: القطاعات بقت <code>'sector'</code> لوحدها (شوف قسم تسلسل الـ parser).</li>
+<li><strong>الـ 222 تقرير القديم</strong> اتحلّ أغلبهم بتعديل <code>detect_section</code> (شوف قسم تسلسل الـ parser).</li>
 </ul>
 <h3>بعد التعديل</h3>
 <div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>python extract\sama_pos.py parse
@@ -390,10 +394,112 @@ python extract\sama_pos.py load
 dbt build</code></pre></div>
 </div></section>
 
+<section id="parser-log" class="band"><div class="wrap">
+<h2>تسلسل قرارات الـ parser: من سنتين لست سنين</h2>
+<p class="sub">كل قرار هنا جه من فحص نتيجة، مش من تخمين. والقاعدة اللي طلعت في الآخر: الـ parser يسجّل اللي التقرير قاله فعلًا، ومايوحّدش حاجة من دماغه.</p>
+<div class="kpis">
+<div class="kpi"><b>107 → 299</b><span>أسبوع اتقرا</span></div>
+<div class="kpi"><b>Dec 2020</b><span>أول أسبوع بعد التعديلات</span></div>
+<div class="kpi"><b>13</b><span>أسبوع ناقص من 312 متوقع</span></div>
+</div>
+<ol class="steps" style="margin-top:22px">
+<li><strong>التصميم الأول:</strong> <code>split_row</code> بتعد الأرقام من آخر السطر (<code>2 × n_weeks + 2</code>)، و<code>detect_section</code> بتعرف الجدول من "Table 1" أو "By Activities" أو "By Sectors"، وكانت بتسمّي الحالتين <code>activity</code>. اشتغل على تقارير نوفمبر 2024 وبعدها: 107 أسبوع.</li>
+<li><strong>الفحص الأول:</strong> الـ PDFs المقروءة غطّت سنتين بس من 320 تقرير، و222 تقرير طلع منهم 0 صفوف.</li>
+<li><strong>الفحص التاني:</strong> query على <code>dimension = 'activity'</code> رجّع 0 صفوف حتى في التقارير المقروءة. نص pdfplumber وضّح إن صف النشاط بيطلع على 3 سطور: عربي، ثم أرقام لوحدها، ثم إنجليزي.</li>
+<li><strong>القرار:</strong> <code>numbers_only</code> + <code>pending</code>. سطر الأرقام لوحده بيتحفظ لحد ما الاسم الإنجليزي يوصل. والصفوف اللي على سطر واحد فضلت على <code>split_row</code>. (التفاصيل في قسم تعديل الأنشطة.)</li>
+<li><strong>الفحص التالت:</strong> تقرير من يناير 2022 طلع منه 0 صفوف، مع إن صفوفه على سطر واحد وشكلها سليم. السبب في العنوان: مافيش "Table"، والجدول عنوانه سطر لوحده <code>Sectors</code> و<code>Cities</code> بصيغة الجمع، و<code>detect_section</code> كانت بتقارن بالمفرد بالظبط. فالـ section فضلت <code>None</code> وكل الصفوف اتخطت.</li>
+<li><strong>القرار:</strong> <code>detect_section</code> بتقبل المفرد والجمع: <code>sector/sectors</code>، و<code>activity/activities</code>، و<code>city/cities</code>.</li>
+<li><strong>القرار الأهم:</strong> القطاعات بقت <code>dimension = 'sector'</code>، مش <code>activity</code>. تقرير 2022 أكّد إنهم تصنيفين مختلفين: Clothing and Footwear وGas Stations وJewelry قصاد Transportation وAirlines وAuto &amp; Equipment Rentals. لو اتخزنوا تحت اسم واحد، السلسلة الزمنية كانت هتتكسر من غير ما حد ياخد باله.</li>
+<li><strong>النتيجة:</strong> 299 أسبوع، من 6 ديسمبر 2020 لحد 22 نوفمبر 2026.</li>
+<li><strong>الفحص الرابع:</strong> بعد توحيد الأكواد، <code>others</code> في 2026 كانت بتقفز كل أسبوع بين حوالي 1,000 وحوالي 41,000 ألف عملية. يعني التقارير الجديدة فيها صفّين اسمهم <code>Others</code>: واحد تحت النقل مباشرة بعد أنشطته الفرعية، وواحد عام في آخر الجدول. والـ dedup لكل اسم كان بياخد واحد ويرمي التاني.</li>
+<li><strong>القرار:</strong> الـ parser يحفظ <code>row_no</code>، ترتيب الصف في التقرير. ده معلومة من المستند نفسه، فمكانها الاستخراج. وفي الـ staging، <code>others</code> اللي جاية بعد نشاط فرعي من أنشطة النقل بتبقى <code>transport others</code>. والتاريخ ماكانش هيحل المشكلة، لأن الاتنين موجودين في نفس التقرير.</li>
+</ol>
+<div class="two" style="margin-top:12px">
+<div>
+<h3 style="margin-top:0"><code>row_no</code> في <code>parse_text</code></h3>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>row_no = 0                                          # position of the row in the report
+
+def emit(name_en, name_ar, nums, page_no):
+    nonlocal row_no
+    row_no += 1
+    for k, (ws, we) in enumerate(weeks):
+        rows.append({
+            &quot;source_file&quot;: source,
+            &quot;page&quot;: page_no,
+            &quot;row_no&quot;: row_no,
+            ...</code></pre></div>
+<p>أحمد ضافها بإيده.</p>
+</div>
+<div>
+<h3 style="margin-top:0">الفصل في الـ staging</h3>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>case when name_key = &#x27;others&#x27;
+      and lag(name_key) over (partition by source_file, dimension, week_start order by row_no)
+          in (&#x27;freight transport &amp; postal &amp; courier services&#x27;, &#x27;maintenance &amp; repair of vehicles&#x27;,
+              &#x27;trade of vehicles &amp; spare parts&#x27;, &#x27;auto &amp; equipment rentals&#x27;, &#x27;airlines&#x27;)
+     then &#x27;transport others&#x27;
+     else name_key end</code></pre></div>
+<p>القائمة فيها الأنشطة الفرعية للنقل بس، من غير <code>transportation</code> نفسها، لأن في تقارير 2022 "أخرى" العام جاي مباشرة بعد النقل.</p>
+</div>
+</div>
+<div class="note"><strong>وفي <code>cmd_load</code>:</strong> مكتبة <code>duckdb</code> في Python كانت أحدث من DuckDB اللي جوه dbt، فكتبت الملف بصيغة dbt مش عارف يقراها (version number 999). الحل إن Python يكتب بصيغة متوافقة، ومسح <code>sama_pos.duckdb</code> مرة واحدة عشان يتعمل من جديد.
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code># Python duckdb أحدث من DuckDB اللي جوه dbt، فبيكتب صيغة dbt مش بتقراها
+con = duckdb.connect(str(DB_PATH), config={&quot;storage_compatibility_version&quot;: &quot;v1.0.0&quot;})</code></pre></div></div>
+<div class="two" style="margin-top:12px">
+<div>
+<h3 style="margin-top:0">شكل تقرير 2022</h3>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>05 Dec,21 - 11 Dec,21 12 Dec,21 - 18 Dec,21 ... Weekly Change
+Sectors                                   ← عنوان الجدول: سطر لوحده، جمع، ومافيش &quot;Table&quot;
+Clothing and Footwear ةيذحلأاو سبلاملا 4,780 803,781 ... 64.5 61.2
+...
+Cities
+TABOUK كوبت 2,610 185,559 ... 33.3 59.8</code></pre></div>
+</div>
+<div>
+<h3 style="margin-top:0"><code>detect_section</code> بعد التعديل</h3>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>def detect_section(line: str, current: str | None) -&gt; str | None:
+    &quot;&quot;&quot;Which table are we in? Keep what the report says: old reports use &#x27;Sectors&#x27;,
+    newer ones &#x27;Activity&#x27; - two different classifications, so two different values.&quot;&quot;&quot;
+    low = line.lower()
+    stripped = low.strip()
+    if re.search(r&quot;by\s+sector&quot;, low) or stripped in {&quot;sector&quot;, &quot;sectors&quot;}:
+        return &quot;sector&quot;
+    if re.search(r&quot;by\s+activit&quot;, low) or stripped in {&quot;activity&quot;, &quot;activities&quot;}:
+        return &quot;activity&quot;
+    if re.search(r&quot;table\s*2(\.\d)?\b|by\s+cit&quot;, low) or stripped in {&quot;city&quot;, &quot;cities&quot;}:
+        return &quot;city&quot;
+    if re.search(r&quot;table\s*1\b&quot;, low):
+        return &quot;activity&quot;
+    return current</code></pre></div>
+</div>
+</div>
+<h3>اللي ترتب على القرارات دي</h3>
+<ul>
+<li><code>'sector'</code> لازم تتضاف لـ <code>accepted_values</code> في <code>_stg_sama.yml</code>.</li>
+<li><strong>الـ Total والمدن</strong> موجودين بنفس الشكل في التصنيفين، فسلسلة إجمالية من 2020 لـ 2026 ممكنة من غير أي mapping.</li>
+<li><strong>القطاعات والأنشطة</strong> مش هيتربطوا غير بـ seed للـ mapping، وده قرار بشري.</li>
+</ul>
+<h3>المفتوح</h3>
+<ul>
+<li><strong>13 أسبوع ناقص:</strong> المتوقع 312 أسبوع في الفترة، والموجود 299. الـ query ده بيوري الفجوات فين:</li>
+</ul>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>with w as (
+    select distinct week_start
+    from {{ source(&#x27;sama&#x27;, &#x27;sama_pdf_pos_all&#x27;) }}
+)
+select week_start,
+       lead(week_start) over (order by week_start) as next_week,
+       datediff(&#x27;day&#x27;, week_start, lead(week_start) over (order by week_start)) as gap_days
+from w
+qualify gap_days &gt; 7</code></pre></div>
+<ul>
+<li><strong>تقارير سبتمبر لنوفمبر 2020</strong> لسه ماتقرتش، زي <code>Report_05Sep2020</code> و<code>Report_03Oct2020</code>. غالبًا شكل تالت.</li>
+</ul>
+</div></section>
+
 <section id="code" class="band"><div class="wrap">
 <h2>الكود الكامل</h2>
 <p class="sub">النسخة الحالية من <code>extract/sama_pos.py</code>.</p>
-<details><summary>عرض <code>sama_pos.py</code> (366 سطر)</summary>
+<details><summary>عرض <code>sama_pos.py</code> (374 سطر)</summary>
 <div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>&quot;&quot;&quot;
 SAMA Weekly Points-of-Sale (POS) extractor
 ==========================================
@@ -498,16 +604,18 @@ def clean_ar(label: str) -&gt; str:
 
 
 def detect_section(line: str, current: str | None) -&gt; str | None:
+    &quot;&quot;&quot;Which table are we in? Keep what the report says: old reports use &#x27;Sectors&#x27;,
+    newer ones &#x27;Activity&#x27; - two different classifications, so two different values.&quot;&quot;&quot;
     low = line.lower()
-    if re.search(r&quot;table\s*1\b|by\s+activit|by\s+sector&quot;, low):
-        return &quot;activity&quot;
-    if re.search(r&quot;table\s*2(\.\d)?\b|by\s+cit&quot;, low):
-        return &quot;city&quot;
     stripped = low.strip()
-    if stripped in {&quot;activity&quot;, &quot;sector&quot;}:
+    if re.search(r&quot;by\s+sector&quot;, low) or stripped in {&quot;sector&quot;, &quot;sectors&quot;}:
+        return &quot;sector&quot;
+    if re.search(r&quot;by\s+activit&quot;, low) or stripped in {&quot;activity&quot;, &quot;activities&quot;}:
         return &quot;activity&quot;
-    if stripped == &quot;city&quot;:
+    if re.search(r&quot;table\s*2(\.\d)?\b|by\s+cit&quot;, low) or stripped in {&quot;city&quot;, &quot;cities&quot;}:
         return &quot;city&quot;
+    if re.search(r&quot;table\s*1\b&quot;, low):
+        return &quot;activity&quot;
     return current
 
 
@@ -531,11 +639,16 @@ def parse_text(text_pages: list[str], source: str) -&gt; list[dict]:
     prev_line = &quot;&quot;
     pending: tuple[list[float], str] | None = None      # (numbers, arabic line) awaiting the english name
 
+    row_no = 0                                          # position of the row in the report
+
     def emit(name_en, name_ar, nums, page_no):
+        nonlocal row_no
+        row_no += 1
         for k, (ws, we) in enumerate(weeks):
             rows.append({
                 &quot;source_file&quot;: source,
                 &quot;page&quot;: page_no,
+                &quot;row_no&quot;: row_no,
                 &quot;dimension&quot;: section,
                 &quot;name_en&quot;: name_en,
                 &quot;name_ar&quot;: name_ar,
@@ -729,7 +842,8 @@ def cmd_load(_args):
         &quot;kapsarc_pos&quot;: RAW_DIR / &quot;kapsarc_pos_raw.csv&quot;,
         &quot;sama_pdf_pos_all&quot;: RAW_DIR / &quot;sama_pos_long_all.csv&quot;,
     }
-    con = duckdb.connect(str(DB_PATH))
+    # write a storage format the DuckDB bundled with dbt can read
+    con = duckdb.connect(str(DB_PATH), config={&quot;storage_compatibility_version&quot;: &quot;v1.0.0&quot;})
     con.execute(&quot;create schema if not exists raw&quot;)
     for table, f in files.items():
         if not f.exists():

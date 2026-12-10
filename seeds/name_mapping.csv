@@ -1,0 +1,45 @@
+name_key,code,name_en_std,name_ar_std,parent_code,note
+total,TOTAL,Total,الإجمالي,,
+clothing and footwear,CLOTHING,Clothing & Apparel,الملابس والإكسسوارات,,
+clothing & footwear,CLOTHING,Clothing & Apparel,الملابس والإكسسوارات,,
+"apparel, clothing & accessories",CLOTHING,Clothing & Apparel,الملابس والإكسسوارات,,new name is broader
+beverage and food,FOOD_BEVERAGE,Food & Beverages,الأطعمة والمشروبات,,
+beverage & food,FOOD_BEVERAGE,Food & Beverages,الأطعمة والمشروبات,,
+food & beverages,FOOD_BEVERAGE,Food & Beverages,الأطعمة والمشروبات,,
+miscellaneous goods and services,MISC,Miscellaneous Goods & Services,سلع وخدمات متنوعة,,old only; no successor
+miscellaneous goods & services,MISC,Miscellaneous Goods & Services,سلع وخدمات متنوعة,,old only; no successor
+recreation and culture,RECREATION_CULTURE,Recreation & Culture,الثقافة والترفيه,,
+recreation & culture,RECREATION_CULTURE,Recreation & Culture,الثقافة والترفيه,,
+other,OTHER,Other,أخرى,,old general 'Other'
+restaurants & caf,RESTAURANTS_CAFES,Restaurants & Cafés,المطاعم والمقاهي,,spelling variants incl. dropped 'é'
+restaurants & caf s,RESTAURANTS_CAFES,Restaurants & Cafés,المطاعم والمقاهي,,spelling variants incl. dropped 'é'
+restaurants & café,RESTAURANTS_CAFES,Restaurants & Cafés,المطاعم والمقاهي,,spelling variants incl. dropped 'é'
+restaurants & cafés,RESTAURANTS_CAFES,Restaurants & Cafés,المطاعم والمقاهي,,spelling variants incl. dropped 'é'
+furniture,FURNITURE,Furniture & Home Supplies,الأثاث والمستلزمات المنزلية,,
+furniture & home supplies,FURNITURE,Furniture & Home Supplies,الأثاث والمستلزمات المنزلية,,
+public utilities,PUBLIC_UTILITIES,Public Utilities & Services,المنافع والخدمات العامة,,
+public utilities & services,PUBLIC_UTILITIES,Public Utilities & Services,المنافع والخدمات العامة,,
+construction & building materials,CONSTRUCTION,Construction & Building Materials,مواد التشييد والبناء,,
+health,HEALTH,Health,الصحة,,scope widened in new taxonomy
+transportation,TRANSPORTATION,Transportation,النقل,,scope widened in new taxonomy
+jewelry,JEWELRY,Jewelry,المجوهرات,,
+electronic & electric devices,ELECTRONICS,Electronic & Electric Devices,الأجهزة الإلكترونية والكهربائية,,
+telecommunication,TELECOM,Telecommunication,الاتصالات,,
+education,EDUCATION,Education,التعليم,,
+hotels,HOTELS,Hotels,الفنادق,,
+gas stations,GAS_STATIONS,Gas Stations,محطات الوقود,,
+bakeries & pastries,BAKERIES,Bakeries & Pastries,المخبوزات والحلويات,,new only
+professional & business services,PROF_BUSINESS,Professional & Business Services,الخدمات المهنية والتجارية,,new only
+laundry services,LAUNDRY,Laundry Services,خدمات المغاسل,,new only; Arabic name to verify
+airlines,AIRLINES,Airlines,الطيران,TRANSPORTATION,verified by sum
+auto & equipment rentals,AUTO_RENTALS,Auto & Equipment Rentals,تأجير السيارات والمعدات,TRANSPORTATION,verified by sum
+trade of vehicles & spare parts,VEHICLE_TRADE,Trade of Vehicles & Spare Parts,تجارة المركبات وقطع الغيار,TRANSPORTATION,verified by sum
+maintenance & repair of vehicles,VEHICLE_MAINTENANCE,Maintenance & Repair of Vehicles,صيانة وإصلاح المركبات,TRANSPORTATION,verified by sum
+freight transport & postal & courier services,FREIGHT_COURIER,Freight Transport & Postal & Courier Services,خدمات الشحن والتوصيل ونقل الطرود,TRANSPORTATION,verified by sum
+others,OTHER,Other,أخرى,,general 'Other' (old and new reports)
+medical services,MEDICAL_SERVICES,Medical Services,الخدمات الطبية,HEALTH,verified by sum
+pharmacies & medical supplies,PHARMACIES,Pharmacies & Medical Supplies,الصيدليات والمستلزمات الطبية,HEALTH,verified by sum
+personal care,PERSONAL_CARE,Personal Care,العناية الشخصية,HEALTH,verified by sum
+books & stationery,BOOKS_STATIONERY,Books & Stationery,الكتب والأدوات المكتبية,RECREATION_CULTURE,verified by sum
+recreation,RECREATION,Recreation,الترفيه,RECREATION_CULTURE,verified by sum
+transport others,TRANSPORT_OTHERS,Transportation - Others,أخرى (النقل),TRANSPORTATION,'Others' right after a transport sub-activity; set in staging by row_no

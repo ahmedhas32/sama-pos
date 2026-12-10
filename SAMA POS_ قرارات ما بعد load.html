@@ -96,27 +96,37 @@ footer{color:var(--mute);font-size:14px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:3px;white-space:nowrap}
 .tag.done{background:color-mix(in srgb,var(--teal) 18%,var(--bg));color:var(--teal)}
 .tag.open{background:color-mix(in srgb,var(--claret) 15%,var(--bg));color:var(--claret)}
+.bars{display:grid;gap:6px;margin:10px 0 6px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5em;align-items:center;gap:10px;font-size:14px}
+.bar .wk{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute);direction:ltr;text-align:right}
+.bar .track{height:18px;background:color-mix(in srgb,var(--rule) 45%,var(--bg))}
+.bar .fill{height:100%;background:var(--claret)}
+.bar.small .fill{background:var(--teal)}
+.bar .v{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:left}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.legend2 span::before{content:"";display:inline-block;width:12px;height:12px;margin-inline-end:6px;vertical-align:-1px;background:var(--claret)}
+.legend2 span.t::before{background:var(--teal)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>قرارات ما بعد load: الـ PDFs المقروءة بتغطي سنتين بس من ست سنين</h1>
-<p class="lede">طبقات dbt لبيانات ساما شغالة ومتختبرة، والـ dedup بقى في dbt بدل Python. بس من أصل 320 تقرير اتنزّلوا، 222 طلع منهم 0 صفوف. وده بيحدد القرار الجاي: نطوّر الـ parser، ولا نكمّل التاريخ من KAPSARC.</p>
-<div class="cov" aria-label="تغطية تقارير ساما">
-<div class="strip"><div class="gap" style="flex:222">222 تقرير بشكل قديم: مااتقروش</div><div class="ok" style="flex:98">98 اتقروا</div></div>
-<div class="yrs"><span style="left:0">2020</span><span style="left:69.4%;transform:translateX(-50%)">Nov 2024</span><span style="right:0">Nov 2026</span></div>
+<h1>قرارات ما بعد load: من 299 أسبوع لـ curated dataset بكود واحد لكل نشاط</h1>
+<p class="lede">بعد تعديلات الـ parser، التغطية بقت من ديسمبر 2020 لحد نوفمبر 2026. والأسماء اللي نفس النشاط اتكتب بيها بأكتر من شكل، في القطاعات القديمة والأنشطة الجديدة، اتوحدت في seed واحد، والناتج النهائي جدول بالأسبوع والكود. والطريق كشف إن التصنيف الجديد هرمي، وإن التقارير الجديدة فيها صفّين اسمهم Others، وإن تغيير التصنيف في يونيو 2025 كان إعادة توزيع بحتة: الإجمالي ماتغيرش.</p>
+<div class="cov" aria-label="تغطية تقارير ساما بالأسابيع">
+<div class="strip"><div class="gap" style="flex:30">Sep–Nov 2020</div><div class="ok" style="flex:299">299 من 312 أسبوع اتقروا (فيهم 13 فجوة)</div></div>
+<div class="yrs"><span style="left:0">Sep 2020</span><span style="right:0">Nov 2026</span></div>
 </div>
 <div class="kpis">
-<div class="kpi"><b>320</b><span>تقرير PDF اتنزّل</span></div>
-<div class="kpi bad"><b>222</b><span>تقرير طلع منه 0 صفوف</span></div>
-<div class="kpi good"><b>107</b><span>أسبوع متتالي من غير فجوات</span></div>
-<div class="kpi"><b>0</b><span>مراجعة أكبر من 0.5%</span></div>
+<div class="kpi good"><b style="direction:ltr;text-align:right">107 → 299</b><span>أسبوع اتقرا بعد تعديلات الـ parser</span></div>
+<div class="kpi bad"><b>13</b><span>أسبوع ناقص من 312 متوقع</span></div>
+<div class="kpi"><b style="direction:ltr;text-align:right">44 → 33</b><span>اسم اتوحدوا في كود</span></div>
+<div class="kpi"><b>0%</b><span>فرق في الإجمالي بين التصنيفين</span></div>
 </div>
 </div></header>
 
 <nav class="toc"><div class="wrap">
-<a href="#verify">التحقق</a><a href="#sources">الـ sources</a><a href="#layers">الطبقات</a><a href="#dedup">الـ dedup</a><a href="#tests">الاختبارات</a><a href="#cleanup">التنضيف</a><a href="#coverage">التغطية</a><a href="#kapsarc">KAPSARC</a><a href="#next">المفتوح</a>
+<a href="#verify">التحقق</a><a href="#sources">الـ sources</a><a href="#layers">الطبقات</a><a href="#dedup">الـ dedup</a><a href="#tests">الاختبارات</a><a href="#cleanup">التنضيف</a><a href="#coverage">التغطية</a><a href="#kapsarc">KAPSARC</a><a href="#coding">توحيد الأكواد</a><a href="#others">others</a><a href="#curated">الـ curated dataset</a><a href="#next">المفتوح</a>
 </div></nav>
 
 <main>
@@ -272,7 +282,8 @@ python -c &quot;import duckdb; con=duckdb.connect(&#x27;sama_pos.duckdb&#x27;); 
 </div></section>
 
 <section id="coverage" class="band"><div class="wrap">
-<h2>7. التغطية: التقارير القديمة بشكل مختلف <span class="tag open">قرار مفتوح</span></h2>
+<h2>7. التغطية: التقارير القديمة بشكل مختلف <span class="tag done">اتحل أغلبه</span></h2>
+<div class="note ok"><strong>تحديث:</strong> اتختار تطوير الـ parser. صفوف الأنشطة كانت بتطلع على 3 سطور، وتقارير 2020 لـ 2024 عناوين جداولها <code>Sectors</code> و<code>Cities</code> بصيغة الجمع. بعد التعديلين، التغطية بقت 299 أسبوع، من 6 ديسمبر 2020 لحد 22 نوفمبر 2026. والتفاصيل في تقرير الإعداد والاستخراج، قسم تسلسل الـ parser. والجزء اللي تحت ده بيوضح الوضع وقت القرار.</div>
 <div class="two">
 <div>
 <p>الـ PDFs المقروءة بتغطي من <strong>3 نوفمبر 2024</strong> لحد <strong>15 نوفمبر 2026</strong>: 107 أسبوع متتالي. بس 320 تقرير أسبوعي المفروض يغطوا حوالي 6 سنين.</p>
@@ -310,18 +321,369 @@ python -c &quot;import pandas as pd; l=pd.read_csv(&#x27;data/raw/sama_pos_parse
 <div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline &quot;describe raw.kapsarc_pos&quot; --limit 20</code></pre></div>
 </div></section>
 
+<section id="coding" class="band"><div class="wrap">
+<h2>9. توحيد الأكواد: نفس النشاط مكتوب بأكتر من شكل <span class="tag done">الـ seed اتعمل</span></h2>
+<p class="sub">بعد ما الـ parser بقى بيقرا 6 سنين، query على <code>name_key</code> في الـ intermediate طلّع 3 أنواع من الاختلاف: نفس النشاط موجود في القطاعات والأنشطة، وجوه نفس التصنيف مكتوب بأكتر من طريقة، وفيه أسماء متلوثة بـ <code>cid</code>.</p>
+
+<h3>القرار 1: <code>cid</code> بايظ، مش اختلاف تسمية، فمكانه الـ staging <span class="tag done">اتعمل</span></h3>
+<div class="two">
+<div>
+<p>لما pdfplumber يقابل حرف مش عارف يفكّه من الخط، بيكتب مكانه <code>(cid:123)</code>. فظهرت أسماء زي <code>clothing and footwear cid cid</code> في 17 أسبوع، وهي نفس القطاع بالظبط. وده تنضيف ثابت، مش قرار بشري، فاتحط في تعريف <code>name_key</code> نفسه.</p>
+<p>واتضاف <code>trim</code> في الآخر، لأن <code>education cid</code> بعد ما <code>cid</code> تتشال بتبقى <code>education </code> بمسافة في الآخر، وكانت هتفضل مختلفة عن <code>education</code>.</p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>trim(regexp_replace(
+    regexp_replace(lower(trim(name_en)), &#x27;\(cid:\d+\)|\bcid\b&#x27;, &#x27;&#x27;, &#x27;g&#x27;),
+    &#x27;\s+&#x27;, &#x27; &#x27;, &#x27;g&#x27;))                                   as name_key</code></pre></div></div>
+</div>
+
+<h3>القرار 2، ومن أحمد: القطاعات والأنشطة بُعد واحد <span class="tag done">اتعمل</span></h3>
+<p>في الـ staging، <code>sector</code> بقت <code>activity</code>. والهدف إن الفئة كلها تتجمع تحت كود واحد بغض النظر عن التصنيف اللي جت منه، ولو احتجنا التفرقة نرجع للـ staging. والقيمة الأصلية ممكن تتحفظ هناك في عمود <code>dimension_reported</code>، ومابتتنقلش للـ intermediate.</p>
+<div class="note"><strong>اتراجع في نفس الخطوة:</strong> <code>group by</code> مع <code>sum</code> في الـ staging كان هيدمج أي اسم ظاهر مرتين في تقرير واحد بصمت، ودي بالظبط الحالة اللي test <code>report_row_id</code> معمول عشان يمسكها. و<code>pos_week_id</code> مش unique في الـ staging، لأن الأسبوع موجود في 4 تقارير، فمفتاح الـ staging هو <code>report_row_id</code> اللي فيه <code>source_file</code>.</div>
+
+<h3>القرار 3: seed واحد، والـ join على <code>name_key</code> بس <span class="tag done">اتعمل</span></h3>
+<div class="two">
+<div>
+<p><code>seeds/name_mapping.csv</code>: صف لكل <code>name_key</code>، 43 اسم بيتجمعوا في 32 كود (بقوا 44 و33 بعد إضافة <code>transport others</code> في قسم 10). الأسماء اللي بتعبّر عن نفس الفئة واخدة نفس الكود، أيًا كان التصنيف. والـ seed مكانه الطبيعي هنا، لأن ربط الأسماء ببعض قرار بشري، مش تحويل.</p>
+<p>وفيه كمان <code>name_ar_std</code>: الأسماء العربية للأنشطة كانت طالعة معكوسة من pdfplumber، زي "ل قنلا" بدل "النقل"، والـ seed بيحل ده.</p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>name_key,code,name_en_std,name_ar_std,parent_code,note
+clothing and footwear,CLOTHING,Clothing &amp; Apparel,الملابس والإكسسوارات,,
+food &amp; beverages,FOOD_BEVERAGE,Food &amp; Beverages,الأطعمة والمشروبات,,
+airlines,AIRLINES,Airlines,الطيران,TRANSPORTATION,verified by sum
+others,TRANSPORT_OTHERS,Transportation - Others,أخرى (النقل),TRANSPORTATION,...</code></pre></div></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>الكود</th><th>الأسماء اللي اتجمعت فيه</th><th>نوع الاختلاف</th></tr></thead>
+<tbody>
+<tr><td><code>CLOTHING</code></td><td>clothing and footwear · clothing &amp; footwear · apparel, clothing &amp; accessories</td><td>"and" و"&amp;"، وتصنيف جديد أوسع</td></tr>
+<tr><td><code>FOOD_BEVERAGE</code></td><td>beverage and food · beverage &amp; food · food &amp; beverages</td><td>كتابة وترتيب كلمات</td></tr>
+<tr><td><code>RESTAURANTS_CAFES</code></td><td>restaurants &amp; caf · restaurants &amp; caf s · restaurants &amp; café · restaurants &amp; cafés</td><td>حرف <code>é</code> كان بيضيع في الـ parser</td></tr>
+<tr><td><code>RECREATION_CULTURE</code></td><td>recreation and culture · recreation &amp; culture</td><td>"and" و"&amp;"</td></tr>
+<tr><td><code>FURNITURE</code></td><td>furniture · furniture &amp; home supplies</td><td>تصنيف جديد أوسع</td></tr>
+<tr><td><code>PUBLIC_UTILITIES</code></td><td>public utilities · public utilities &amp; services</td><td>تصنيف جديد أوسع</td></tr>
+<tr><td><code>MISC</code></td><td>miscellaneous goods and services · miscellaneous goods &amp; services</td><td>قديم بس، مالوش مقابل واحد في الجديد</td></tr>
+<tr><td><code>HEALTH</code>، <code>TRANSPORTATION</code></td><td>نفس الاسم في التصنيفين</td><td>النطاق اتوسع في الجديد</td></tr>
+</tbody></table></div>
+
+<h3>اكتشاف: التصنيف الجديد هرمي، والجمع العادي بيكرر الأرقام</h3>
+<p>في تقارير الأنشطة، النشاط الأب والأنشطة الفرعية بتاعته موجودين مع بعض في نفس التقرير. واتراجعت بالأرقام من تقرير 21 نوفمبر 2026:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>الأب</th><th>قيمته (ألف عملية)</th><th>مجموع الفرعيين</th><th>الفرعيين</th></tr></thead>
+<tbody>
+<tr><td>النقل</td><td>7,961</td><td>7,962</td><td>الطيران، التأجير، تجارة المركبات، الصيانة، الشحن، أخرى</td></tr>
+<tr><td>الصحة</td><td>11,078</td><td>11,078</td><td>الخدمات الطبية، الصيدليات، العناية الشخصية</td></tr>
+<tr><td>الثقافة والترفيه</td><td>4,333</td><td>4,333</td><td>الكتب والأدوات المكتبية، الترفيه</td></tr>
+</tbody></table></div>
+<p>لكن في الأسابيع القديمة، نفس الأكواد مالهاش أنشطة فرعية. فالحل من غير ما نحتاج نعرف التصنيف: الـ model بيشوف كل أسبوع لوحده، ولو الكود له أنشطة فرعية في نفس الأسبوع يبقى <code>is_leaf = false</code>. وأي إجمالي بيتحسب من <code>is_leaf = true</code> بس.</p>
+
+<h3>اكتشاف: <code>others</code> بمعنيين</h3>
+<p>في القطاعات القديمة "أخرى" العام، واتكتب <code>others</code> في 34 أسبوع. وفي الأنشطة الجديدة آخر نشاط فرعي تحت النقل. وده الاسم الوحيد اللي التاريخ بس هو اللي يفرّق فيه، فالـ model بيحوّله لـ <code>other</code> قبل أول أسبوع للتصنيف الجديد. وتاريخ البداية بيتحدد بأول أسبوع فيه <code>airlines</code>.</p>
+<div class="note"><strong>اتغير:</strong> التاريخ طلع مش كفاية، لأن التقارير الجديدة فيها الاتنين. الحل النهائي في قسم 10.</div>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>with base as (
+    select *,
+           case when name_key = &#x27;others&#x27; and week_start &lt; date &#x27;YYYY-MM-DD&#x27;
+                then &#x27;other&#x27; else name_key end as name_key_mapped
+    from {{ ref(&#x27;int_sama__pos_weekly_latest&#x27;) }}
+    where dimension = &#x27;activity&#x27;
+),
+coded as (
+    select b.*, m.code, m.name_en_std, m.name_ar_std, m.parent_code
+    from base b
+    left join {{ ref(&#x27;name_mapping&#x27;) }} m on b.name_key_mapped = m.name_key
+)
+select c.*,
+       c.code &lt;&gt; &#x27;TOTAL&#x27;
+       and not exists (select 1 from coded k
+                       where k.parent_code = c.code and k.week_start = c.week_start) as is_leaf
+from coded c</code></pre></div>
+
+<h3>الـ seed ليه yml، والأهم فيه <code>unique</code></h3>
+<div class="two">
+<div>
+<p>الـ yml مش إجباري، لكن:</p>
+<ul>
+<li><strong><code>unique</code> على <code>name_key</code>:</strong> لو اسم اتكرر في الـ seed، الـ join هيكرر كل صفوف أسابيعه، والأرقام هتتضاعف من غير أي error.</li>
+<li><strong><code>relationships</code> على <code>parent_code</code>:</strong> بيمسك أي typo في كود الأب.</li>
+<li><strong><code>column_types</code>:</strong> الأنواع بتتحدد، مش بتتخمّن.</li>
+<li><strong><code>not_null</code> على <code>code</code></strong> في الـ model بعد الـ join: لو ساما نزّلت اسم جديد مش في الـ seed، الـ test يفشل قبل ما الاسم يضيع من التحليل.</li>
+</ul>
+<p>والـ seed بيتنادى بـ <code>ref('name_mapping')</code> زي أي model. ولازم <code>dbt seed</code> يتشغّل الأول عشان الجدول يتعمل. وأي ملف <code>.sql</code> للتجربة مكانه <code>analyses/</code>، مش <code>seeds/</code>، لأن dbt مابيعتبرش ملفات الـ SQL هناك models ومش بيعمل لها preview.</p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>seeds:
+  - name: name_mapping
+    config:
+      column_types: {name_key: varchar, code: varchar, parent_code: varchar}
+    columns:
+      - name: name_key
+        data_tests: [unique, not_null]
+      - name: code
+        data_tests: [not_null]
+      - name: parent_code
+        data_tests:
+          - relationships:
+              arguments: {to: &quot;ref(&#x27;name_mapping&#x27;)&quot;, field: code}</code></pre></div></div>
+</div>
+
+<h3>الفوايد</h3>
+<ul>
+<li><strong>سلسلة متصلة من 2020 لـ 2026</strong> لكل فئة، بدل ما الفئة تختفي وتظهر باسم تاني لما التصنيف أو الكتابة يتغيروا.</li>
+<li><strong>مافيش تكرار في الإجماليات</strong>، لأن <code>is_leaf</code> بيستبعد الأنشطة الأب في الأسابيع اللي فيها أنشطة فرعية.</li>
+<li><strong>كل قرار ربط مكتوب ومتفسر</strong> في عمود <code>note</code>: أنهي ربط متحقق بالأرقام، وأنهي النطاق بتاعه اتغير، وأنهي مالوش مقابل.</li>
+<li><strong>أسماء عربية سليمة</strong> بدل النص المعكوس.</li>
+<li><strong>أي اسم جديد من ساما بيتمسك</strong> بـ test، مش بيضيع بصمت.</li>
+</ul>
+<div class="note"><strong>محتاج مراجعة:</strong> 3 أسابيع موجودة في التقارير القديمة والجديدة مع بعض، والـ dedup لكل اسم لوحده بيسيب الأسماء القديمة جنب الجديدة فيهم. والحل إن الـ dedup يتعمل لكل أسبوع: <code>qualify report_date = max(report_date) over (partition by dimension, week_start)</code>. وكمان مستوى بعض الأنشطة الجديدة، زي المطاعم والخدمات المهنية، لسه مااتراجعش بالأرقام، والأسماء العربية لـ "خدمات المغاسل" و"المنافع والخدمات العامة" تقديرية.</div>
+</div></section>
+
+<section id="others" class="band"><div class="wrap">
+<h2>10. حكاية <code>others</code>: صفّين بنفس الاسم في نفس التقرير <span class="tag done">اتحل</span></h2>
+<p class="sub">ولا أحمد ولا Claude كانوا صح لوحدهم. الحقيقة ظهرت لما الاتنين بصّوا على الأرقام بدل ما حد يقنع التاني.</p>
+<div class="two">
+<div>
+<h3 style="margin-top:0">أرقام <code>others</code> في 2026 (ألف عملية)</h3>
+<div class="bars" aria-label="قيم others الأسبوعية">
+<div class="bar small"><span class="wk">2026-09-27</span><div class="track"><div class="fill" style="width:2.9%"></div></div><span class="v">1,228</span></div>
+<div class="bar"><span class="wk">2026-10-04</span><div class="track"><div class="fill" style="width:98.0%"></div></div><span class="v">41,742</span></div>
+<div class="bar"><span class="wk">2026-10-11</span><div class="track"><div class="fill" style="width:94.3%"></div></div><span class="v">40,160</span></div>
+<div class="bar small"><span class="wk">2026-10-18</span><div class="track"><div class="fill" style="width:2.3%"></div></div><span class="v">959</span></div>
+<div class="bar"><span class="wk">2026-10-25</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">42,585</span></div>
+<div class="bar"><span class="wk">2026-11-01</span><div class="track"><div class="fill" style="width:97.8%"></div></div><span class="v">41,657</span></div>
+<div class="bar small"><span class="wk">2026-11-08</span><div class="track"><div class="fill" style="width:2.5%"></div></div><span class="v">1,083</span></div>
+<div class="bar small"><span class="wk">2026-11-15</span><div class="track"><div class="fill" style="width:2.4%"></div></div><span class="v">1,026</span></div>
+<div class="bar"><span class="wk">2026-11-22</span><div class="track"><div class="fill" style="width:95.4%"></div></div><span class="v">40,606</span></div>
+</div>
+<div class="legend2"><span>"أخرى" العام: حوالي 41 ألف</span><span class="t">"أخرى" تحت النقل: حوالي 1,000</span></div>
+<p>نفس الاسم بيتنقل كل أسبوع بين رقمين ملهمش علاقة ببعض. الـ dedup كان بياخد صف واحد لكل اسم في الأسبوع، فبيختار واحد منهم ويرمي التاني.</p>
+</div>
+<div>
+<h3 style="margin-top:0">التسلسل</h3>
+<ol class="steps">
+<li><strong>رأي أحمد:</strong> <code>other</code> و<code>others</code> واحد، "أخرى" العام.</li>
+<li><strong>رأي Claude:</strong> <code>others</code> الجديدة تحت النقل. الدليل من تقرير 21 نوفمبر 2026: النقل 7,961، والفرعيين من غير Others 6,828، ومعاها 7,962. والحجم: "أخرى" القديمة 14,235 في ديسمبر 2021، و<code>Others</code> الجديدة 1,134.</li>
+<li><strong>query أحمد الأول:</strong> <code>others</code> من نوفمبر 2024 لمارس 2025 أرقامها 31 لـ 44 ألف، يعني "أخرى" العام. فاتقترح تحويلها حسب التاريخ.</li>
+<li><strong>query أحمد التاني:</strong> في 2026 نفسها الرقم بيقفز كل أسبوع بين 1,000 و41,000. يعني التقارير الجديدة فيها الاتنين: "أخرى" تحت النقل و"أخرى" عام في آخر الجدول.</li>
+<li><strong>الخلاصة:</strong> التاريخ مش هيفرّق بينهم. الفرق الوحيد هو مكان الصف في الجدول.</li>
+</ol>
+</div>
+</div>
+
+<h3>الحل: الـ parser يحفظ ترتيب الصف</h3>
+<div class="two">
+<div>
+<p><strong>1. Python:</strong> <code>row_no</code> لكل صف بيطلع من التقرير. الترتيب معلومة من المستند نفسه، فمكانها الاستخراج. (أحمد بيضيفه بإيده.)</p>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>row_no = 0
+def emit(name_en, name_ar, nums, page_no):
+    nonlocal row_no
+    row_no += 1
+    for k, (ws, we) in enumerate(weeks):
+        rows.append({ ..., &quot;row_no&quot;: row_no, ... })</code></pre></div>
+<p><strong>3. الـ seed:</strong> <code>others</code> بقت <code>OTHER</code> من غير أب، زي ما أحمد كان عايز من الأول. وصف جديد <code>transport others</code> بـ <code>TRANSPORT_OTHERS</code> وأبوه <code>TRANSPORTATION</code>. والـ <code>case</code> بتاع التاريخ اتشال.</p>
+</div>
+<div>
+<p><strong>2. الـ staging:</strong> <code>others</code> اللي جاية بعد نشاط فرعي من أنشطة النقل تبقى <code>transport others</code>. ده تنضيف مبني على شكل المستند، مش قرار بيزنس.</p>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>case when name_key = &#x27;others&#x27;
+      and lag(name_key) over (partition by source_file, dimension, week_start order by row_no)
+          in (&#x27;freight transport &amp; postal &amp; courier services&#x27;, &#x27;maintenance &amp; repair of vehicles&#x27;,
+              &#x27;trade of vehicles &amp; spare parts&#x27;, &#x27;auto &amp; equipment rentals&#x27;, &#x27;airlines&#x27;)
+     then &#x27;transport others&#x27;
+     else name_key end as name_key</code></pre></div>
+</div>
+</div>
+<div class="note"><strong>ليه الـ tests ماوقفتش ده؟</strong> test الـ <code>unique</code> على <code>report_row_id</code> في الـ staging كان المفروض يفشل، لأن نفس الاسم موجود مرتين في نفس التقرير. لازم نتأكد إنه لسه موجود وبيشتغل.</div>
+
+<h3>الخطوة الجاية: جدول موحد بالأسبوع والكود</h3>
+<div class="two">
+<div>
+<p>فكرة أحمد: تجميع بالأسبوع و<code>code</code> و<code>parent_code</code> و<code>dimension</code>، عشان كل رقم يبقى ممثل بنفس الشكل على طول المدى الزمني. والـ <code>sum</code> هنا في مكانه، عكس الـ staging، لأن تجميع أسماء مختلفة تحت كود واحد قرار بيزنس.</p>
+<p><strong>شرطين قبله:</strong></p>
+<ul>
+<li>حل <code>others</code> اللي فوق، وإلا "أخرى" النقل هتتجمع جوه "أخرى" العام.</li>
+<li>الـ dedup لكل أسبوع في الـ 3 أسابيع الانتقالية، وإلا القطاع القديم والنشاط الجديد لنفس الفئة هيتجمعوا في نفس الأسبوع.</li>
+</ul>
+<p>ومعاه <code>unique</code> على <code>dimension</code> و<code>code</code> و<code>week_start</code>. لو عدّى، يبقى الجدول جاهز للتحليل.</p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>-- int_sama__pos_weekly_unified
+with grouped as (
+    select dimension, week_start, week_end, code, parent_code,
+           max(name_en_std)       as name_en,
+           max(name_ar_std)       as name_ar,
+           sum(n_transactions_k)  as n_transactions_k,
+           sum(value_k_sar)       as value_k_sar
+    from {{ ref(&#x27;int_sama__pos_weekly_coded&#x27;) }}
+    group by all
+)
+select g.*,
+       g.dimension = &#x27;activity&#x27;
+       and g.code &lt;&gt; &#x27;TOTAL&#x27;
+       and not exists (select 1 from grouped k
+                       where k.parent_code = g.code and k.week_start = g.week_start) as is_leaf
+from grouped g</code></pre></div></div>
+</div>
+</div></section>
+
+<section id="curated" class="band"><div class="wrap">
+<h2>11. من حل <code>others</code> للـ curated dataset <span class="tag done">اتعمل</span></h2>
+<p class="sub">القرارات بالترتيب، من أول ما <code>row_no</code> اتضاف للـ parser لحد الجدول النهائي بالأسبوع والكود.</p>
+
+<h3>1. <code>row_no</code> في الـ parser، وإعادة الاستخراج</h3>
+<p>أحمد ضاف <code>row_no</code> لـ <code>parse_text</code> بإيده. ومافيش داعي لـ <code>download</code> تاني: <code>parse</code> ثم <code>load</code> ثم <code>dbt seed</code> ثم <code>dbt build</code>. و<code>load</code> بيستخدم <code>create or replace table</code>، فمش محتاج مسح الداتابيز.</p>
+<div class="note"><strong>مشكلة ظهرت:</strong> dbt فشل يقرا <code>sama_pos.duckdb</code> (<em>version number 999</em>). مكتبة <code>duckdb</code> في Python أحدث من DuckDB اللي جوه dbt، فكتبت الملف بصيغة تخزين جديدة. الحل إن <code>cmd_load</code> يكتب بصيغة متوافقة، والمرة دي بس الملف لازم يتمسح عشان يتعمل من جديد. وتحذير <code>marts</code> في <code>dbt_project.yml</code> مش مشكلة، معناه إن الفولدر لسه فاضي.
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>con = duckdb.connect(str(DB_PATH), config={&quot;storage_compatibility_version&quot;: &quot;v1.0.0&quot;})</code></pre></div></div>
+
+<h3>2. الـ staging: فصل <code>others</code> في CTE لوحده</h3>
+<div class="two">
+<div>
+<p>النسخة الأولى من أحمد كان فيها 3 حاجات:</p>
+<ul>
+<li><code>row_no</code> مش موجود في <code>renamed</code>، فالـ <code>lag</code> مش هيلاقيه. وكمان لازم يتحوّل لرقم، وإلا الترتيب يبقى أبجدي: <code>"10"</code> قبل <code>"2"</code>.</li>
+<li><code>report_row_id</code> كان هياخد <code>name_key</code> القديم، لأن DuckDB بيفضّل العمود اللي جاي من الـ CTE على الـ alias الجديد في نفس الـ select. فالصفين يفضلوا <code>others</code>، والـ <code>unique</code> يفشل.</li>
+<li><code>source_file</code> اتشال من الـ output. اترجّع للـ debugging.</li>
+</ul>
+<p>والحل: CTE اسمه <code>others_split</code> بـ <code>* replace</code>، بياخد كل الأعمدة ويبدّل <code>name_key</code> بس.</p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>others_split as (
+    select
+        * replace (
+            case when name_key = &#x27;others&#x27;
+                  and lag(name_key) over (
+                        partition by source_file, dimension, week_start
+                        order by row_no)
+                      in (&#x27;freight transport &amp; postal &amp; courier services&#x27;,
+                          &#x27;maintenance &amp; repair of vehicles&#x27;,
+                          &#x27;trade of vehicles &amp; spare parts&#x27;,
+                          &#x27;auto &amp; equipment rentals&#x27;,
+                          &#x27;airlines&#x27;)
+                 then &#x27;transport others&#x27;
+                 else name_key end as name_key
+        )
+    from renamed
+)
+select *,
+       source_file || &#x27;|&#x27; || dimension || &#x27;|&#x27; || name_key || &#x27;|&#x27; || cast(week_start as varchar) as report_row_id
+from others_split</code></pre></div></div>
+</div>
+
+<h3>3. الفحص بعد الفصل: كل الفروق في 3 أسابيع</h3>
+<p>test المراجعات طلّع 30 صف، كلهم في 29 يونيو و6 و13 يوليو 2025. ودي الأسابيع اللي ظهرت في تقرير قديم بالقطاعات وفي تقرير جديد بالأنشطة. و<code>n_reports</code> رجع 4 بدل 6 و7، و<code>others</code> بقت −18% لـ −20% بدل −97%، يعني الفصل اشتغل. والفروق دي مش مراجعات من ساما، دي الفرق بين التصنيفين:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>الفئة</th><th>التقرير الجديد قصاد القديم، لنفس الأسبوع</th><th>التفسير</th></tr></thead>
+<tbody>
+<tr><td>محطات الوقود</td><td>0.08%–0.09%</td><td>نفس النطاق</td></tr>
+<tr><td>المجوهرات، الإلكترونيات</td><td>8% تقريبًا</td><td>النطاق اتوسع شوية</td></tr>
+<tr><td>الصحة</td><td>18%–21%</td><td>ضمت العناية الشخصية</td></tr>
+<tr><td>الاتصالات، الثقافة والترفيه</td><td>29%–32%</td><td>النطاق اتوسع</td></tr>
+<tr><td>النقل</td><td>37%–38%</td><td>ضم تجارة المركبات وصيانتها</td></tr>
+<tr><td>أخرى</td><td>−18% لـ −20%</td><td>اتفصل منها أنشطة جديدة</td></tr>
+<tr><td><strong>الإجمالي</strong></td><td><strong>0%</strong></td><td>نفس العمليات، اتوزعت بشكل مختلف</td></tr>
+</tbody></table></div>
+<div class="two" style="margin-top:14px">
+<div>
+<p><strong>فحص الإجمالي:</strong> لو التغيير إعادة توزيع بحتة، الـ TOTAL لازم يفضل ثابت. والنتيجة 0 صفوف على كل الأسابيع اللي ظهرت في أكتر من تقرير. ومنها 3 نتايج:</p>
+<ul>
+<li>تغيير التصنيف كان إعادة توزيع، مش أخطاء parsing ولا داتا ناقصة.</li>
+<li>سلسلة الـ TOTAL نضيفة ومتصلة من ديسمبر 2020 لحد نوفمبر 2026.</li>
+<li>ساما مابتعدّلش الإجمالي بعد النشر: الأرقام الأسبوعية نهائية من أول نشر. ودي تستاهل سطر في الـ README.</li>
+</ul>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>select ... from first_vs_latest
+where name_key = &#x27;total&#x27; and value_first &lt;&gt; value_latest
+-- 0 صفوف</code></pre></div>
+<p>تاريخ تغيير التصنيف اتحدد: <strong>29 يونيو 2025</strong>.</p>
+<p><strong>فرصة:</strong> الأسبوع نفسه متقاس بالتصنيفين، فالنسبة بين الرقمين معامل ربط لكل فئة، زي الـ chain-linking اللي الأجهزة الإحصائية بتستخدمه لما تغيّر التصنيف.</p>
+</div>
+</div>
+<div class="note"><strong>اتصلح:</strong> ملف test المراجعات كان اتعدّل عشان يشوف <code>total</code> بس. بيرجع لشكله الأصلي على كل الفئات، وفحص الإجمالي يروح <code>analyses/</code>.</div>
+
+<h3>4. كل تعديل في مكانه</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>التعديل</th><th>المكان</th><th>ليه</th></tr></thead>
+<tbody>
+<tr><td>فصل <code>others</code> بالـ <code>lag</code></td><td>staging</td><td>مكان الصف في الجدول حقيقة في التقرير، مش قرار. ولازم يحصل قبل الـ join مع الـ seed</td></tr>
+<tr><td>الـ dedup لكل أسبوع</td><td>intermediate</td><td>"آخر تقرير هو المرجع" قرار</td></tr>
+<tr><td>معاملات الربط بين التصنيفين</td><td>intermediate، model لوحده</td><td>محتاج النسختين من نفس الأسبوع، فبيقرا من الـ staging قبل الـ dedup</td></tr>
+<tr><td>استبعاد الأسابيع الانتقالية من test المراجعات</td><td>tests</td><td>الـ test يفضل بيمسك المراجعات الحقيقية بس</td></tr>
+</tbody></table></div>
+
+<h3>5. الـ dedup لكل أسبوع</h3>
+<div class="two">
+<div>
+<p>الـ dedup لكل اسم كان بيسيب الأسماء القديمة اللي مالهاش مقابل جديد بنفس الاسم في الأسابيع الانتقالية، زي <code>clothing &amp; footwear</code> جنب <code>apparel, clothing &amp; accessories</code>. وبعد التوحيد الاتنين بياخدوا <code>CLOTHING</code>، فالرقم يتجمع مرتين، و<code>MISC</code> القديم يفضل جنب الأنشطة اللي اتفصلت منه.</p>
+<p>محاولة أحمد الأولى غيّرت الـ partition للأسبوع، بس بـ <code>row_number() = 1</code>، فطلعت <strong>600 صف</strong>: صف واحد لكل أسبوع وبُعد، وكلهم <code>row_no = 1</code>. المطلوب تقرير واحد لكل أسبوع، مش صف واحد، والدالة اللي بتعمل ده <code>max</code>.</p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>qualify row_number() over (
+    partition by dimension, week_start
+    order by report_date desc
+) = 1          -- صف واحد بس لكل أسبوع: 600 صف</code></pre></div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>qualify report_date = max(report_date) over (partition by dimension, week_start)
+-- كل صفوف التقرير الأحدث للأسبوع</code></pre></div></div>
+</div>
+
+<h3>6. الـ join مع الـ seed</h3>
+<div class="two">
+<div>
+<p><code>COALESCE(d.code, t.name_key)</code> كان معمول عشان المدن مالهاش صفوف في الـ seed. بس الـ fallback ده بيشتغل على الأنشطة كمان، فأي نشاط جديد من ساما مش في الـ seed كان هياخد اسمه ككود ويعدّي بصمت، وtest الـ <code>not_null</code> عمره ما يفشل. فالـ fallback بقى للمدن بس. وكمان <code>ref</code> كان ناقص للمرة التانية، و<code>parent_code</code> اتحفظ عشان <code>is_leaf</code>.</p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>COALESCE(d.code, t.name_key) as code      -- أي اسم جديد بيعدّي بصمت</code></pre></div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>case when t.dimension = &#x27;city&#x27; then t.name_key else d.code end as code</code></pre></div></div>
+</div>
+
+<h3>7. الـ curated dataset: تصميم أحمد</h3>
+<div class="two">
+<div>
+<p>تجميع بالبُعد والأسبوع و<code>parent_code</code> و<code>code</code>، من غير صفوف الـ TOTAL، عشان كل رقم يبقى ممثل بنفس الشكل على طول المدى الزمني. والـ <code>sum</code> هنا في مكانه، لأن تجميع أسماء مختلفة تحت كود واحد قرار بيزنس.</p>
+<p>اتصلح في الطريق: <code>group by</code> كان ناقص، والأقواس حوالين قائمة الأعمدة في <code>select(...)</code> بتحوّلها لـ struct في DuckDB.</p>
+<h3>الفحوص قبل ما يتعتبر خلص</h3>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>-- 1. مفيش كود متكرر في نفس الأسبوع
+select count(*) as n_rows,
+       count(distinct dimension || code || week_start) as n_keys
+from {{ ref(&#x27;int_sama__pos_weekly_latest&#x27;) }}
+
+-- 2. مجموع الأنشطة الأخيرة = TOTAL لكل أسبوع
+--    (الأنشطة اللي مالهاش أنشطة فرعية في نفس الأسبوع)</code></pre></div>
+<p>والـ test <code>unique_record.sql</code> كان بيستخدم <code>name_key</code> و<code>report_date</code>، ودول مابقوش في الـ output. بيتستبدل بـ <code>unique</code> على <code>dimension || code || week_start</code>.</p>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>with interm as (
+    select
+        * exclude (dimension_reported),
+        dimension || &#x27;|&#x27; || name_key || &#x27;|&#x27; || cast(week_start as varchar) as pos_week_id
+    from {{ ref(&#x27;stg_sama__pos_report_rows&#x27;) }}
+    qualify report_date = max(report_date) over (partition by dimension, week_start)
+)
+
+select dimension, week_start, parent_code, code,
+       sum(n_transactions_k) as n_transactions_k,
+       sum(value_k_sar)      as value_k_sar
+from (
+    select t.dimension, t.name_key, t.week_start, t.week_end,
+           t.n_transactions_k, t.value_k_sar, d.parent_code,
+           case when t.dimension = &#x27;city&#x27; then t.name_key else d.code end as code
+    from interm t
+    left join {{ ref(&#x27;name_mapping&#x27;) }} as d
+        on t.name_key = d.name_key
+    where t.is_total = false
+)
+group by dimension, week_start, parent_code, code</code></pre></div></div>
+</div>
+
+<h3>8. تنضيف قبل الـ commit</h3>
+<ul>
+<li><strong>فولدر <code>analysis</code> جوه <code>models/</code>:</strong> dbt بيعتبر ملفات التجربة اللي فيه models وبيحاول يبنيها، وده سبب خطأين في الـ build. مكانها <code>analyses/</code> في جذر المشروع.</li>
+<li><strong><code>data/raw/</code> و<code>logs/</code> كانوا بيترفعوا على Git:</strong> بيتضافوا لـ <code>.gitignore</code>، و<code>git rm -r --cached data logs</code>.</li>
+</ul>
+<p class="sub">Commit: <code>Unify activity coding into a curated weekly dataset</code></p>
+</div></section>
+
 <section id="next" class="band"><div class="wrap">
 <h2>المفتوح بالترتيب</h2>
 <ol class="steps">
-<li>التنضيف في قسم 6، وبعده <code>dbt build</code> وcommit.</li>
-<li>نشيل شرط الـ 0.5% مؤقتًا ونشوف: هل فيه مراجعات أصلًا ولا ساما مابتعدّلش أرقامها خالص؟</li>
-<li><code>describe raw.kapsarc_pos</code>، وأول وآخر تاريخ فيه.</li>
-<li>القرار: تطوير الـ parser للتقارير القديمة، ولا KAPSARC للتاريخ.</li>
-<li><code>stg_kapsarc__pos_weekly</code>، وبعده الـ reconciliation.</li>
+<li>فحص مجموع الأنشطة الأخيرة قصاد الـ TOTAL يتحوّل لـ test على الـ curated dataset، ومعاه <code>is_leaf</code> جاهز في الجدول.</li>
+<li><code>int_sama__taxonomy_bridge</code>: معاملات الربط بين التصنيفين من الأسابيع الانتقالية.</li>
+<li>الـ 13 أسبوع الناقصين، وتقارير سبتمبر لنوفمبر 2020.</li>
+<li>سطر في الـ README: الأرقام الأسبوعية نهائية من أول نشر.</li>
+<li><code>describe raw.kapsarc_pos</code>، وبعده <code>stg_kapsarc__pos_weekly</code> والـ reconciliation.</li>
+<li>نبدأ التحليل على الـ curated dataset.</li>
 </ol>
 </div></section>
 </main>
-<footer class="band"><div class="wrap">مصادر البيانات: البنك المركزي السعودي (ساما)، تقارير نقاط البيع الأسبوعية؛ وKAPSARC Data Portal. الأرقام من مخرجات المشروع حتى 1 ديسمبر 2026.</div></footer>
+<footer class="band"><div class="wrap">مصادر البيانات: البنك المركزي السعودي (ساما)، تقارير نقاط البيع الأسبوعية؛ وKAPSARC Data Portal. الأرقام من مخرجات المشروع حتى 10 ديسمبر 2026، بعد الـ curated dataset.</div></footer>
 <script>
 {
 const btns=document.querySelectorAll('.cp');

@@ -4,7 +4,7 @@ with first_vs_latest as (
            arg_min(value_k_sar, report_date) as value_first,
            arg_max(value_k_sar, report_date) as value_latest,
            count(*)                          as n_reports
-    from {{ ref('stg_sama__pos_report_rows') }}
+    from {{ ref('stg_sama__pos_report_rows') }} 
     group by all
 )
 
@@ -14,3 +14,5 @@ select *,
 from first_vs_latest
 where value_first <> value_latest)
 where abs(revision_pct) > 0
+
+

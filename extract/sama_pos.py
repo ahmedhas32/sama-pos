@@ -130,12 +130,16 @@ def parse_text(text_pages: list[str], source: str) -> list[dict]:
     prev_line = ""
     pending: tuple[list[float], str] | None = None      # (numbers, arabic line) awaiting the english name
 
+    row_no = 0
     def emit(name_en, name_ar, nums, page_no):
+        nonlocal row_no
+        row_no += 1
         for k, (ws, we) in enumerate(weeks):
             rows.append({
                 "source_file": source,
                 "page": page_no,
                 "dimension": section,
+                "row_no": row_no,
                 "name_en": name_en,
                 "name_ar": name_ar,
                 "week_start": ws.isoformat(),
@@ -328,7 +332,7 @@ def cmd_load(_args):
         "kapsarc_pos": RAW_DIR / "kapsarc_pos_raw.csv",
         "sama_pdf_pos_all": RAW_DIR / "sama_pos_long_all.csv",
     }
-    con = duckdb.connect(str(DB_PATH))
+    con = duckdb.connect(str(DB_PATH), config={"storage_compatibility_version": "v1.0.0"})
     con.execute("create schema if not exists raw")
     for table, f in files.items():
         if not f.exists():
