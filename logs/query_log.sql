@@ -1,6 +1,6 @@
--- created_at: 2026-12-10T06:08:16.301126100+00:00
--- finished_at: 2026-12-10T06:08:16.304655600+00:00
--- elapsed: 3ms
+-- created_at: 2026-12-10T08:34:53.226893300+00:00
+-- finished_at: 2026-12-10T08:34:53.228245700+00:00
+-- elapsed: 1ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: not available
@@ -17,9 +17,9 @@
   
   ;
 
--- created_at: 2026-12-10T06:08:16.306294200+00:00
--- finished_at: 2026-12-10T06:08:16.307952500+00:00
--- elapsed: 1ms
+-- created_at: 2026-12-10T08:34:53.228911700+00:00
+-- finished_at: 2026-12-10T08:34:53.229454700+00:00
+-- elapsed: 543us
 -- outcome: success
 -- dialect: duckdb
 -- node_id: not available
@@ -34,9 +34,9 @@
     
   ;
 
--- created_at: 2026-12-10T06:08:16.308688700+00:00
--- finished_at: 2026-12-10T06:08:16.309316300+00:00
--- elapsed: 627us
+-- created_at: 2026-12-10T08:34:53.229710500+00:00
+-- finished_at: 2026-12-10T08:34:53.229979400+00:00
+-- elapsed: 268us
 -- outcome: success
 -- dialect: duckdb
 -- node_id: not available
@@ -49,9 +49,9 @@
         create schema if not exists "sama_pos"."main"
     ;
 
--- created_at: 2026-12-10T06:08:16.315851400+00:00
--- finished_at: 2026-12-10T06:08:16.325788900+00:00
--- elapsed: 9ms
+-- created_at: 2026-12-10T08:34:53.237781400+00:00
+-- finished_at: 2026-12-10T08:34:53.242277100+00:00
+-- elapsed: 4ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: seed.sama_pos.name_mapping
@@ -59,9 +59,9 @@
 -- desc: get_relation > list_relations call
 SELECT table_catalog, table_schema, table_name, table_type FROM information_schema.tables WHERE table_schema = 'main' AND lower(table_catalog) = lower('sama_pos');
 
--- created_at: 2026-12-10T06:08:16.332000600+00:00
--- finished_at: 2026-12-10T06:08:16.338683200+00:00
--- elapsed: 6ms
+-- created_at: 2026-12-10T08:34:53.246504100+00:00
+-- finished_at: 2026-12-10T08:34:53.249747600+00:00
+-- elapsed: 3ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: seed.sama_pos.name_mapping
@@ -70,9 +70,9 @@ SELECT table_catalog, table_schema, table_name, table_type FROM information_sche
 /* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "seed.sama_pos.name_mapping", "profile_name": "sama_pos", "target_name": "dev"} */
 truncate table "sama_pos"."main"."name_mapping";
 
--- created_at: 2026-12-10T06:08:16.344464600+00:00
--- finished_at: 2026-12-10T06:08:16.356074+00:00
--- elapsed: 11ms
+-- created_at: 2026-12-10T08:34:53.254217500+00:00
+-- finished_at: 2026-12-10T08:34:53.261996600+00:00
+-- elapsed: 7ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: seed.sama_pos.name_mapping
@@ -82,44 +82,9 @@ truncate table "sama_pos"."main"."name_mapping";
           COPY "sama_pos"."main"."name_mapping" FROM 'C:\Users\user\Downloads\sama_pos\seeds/name_mapping.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
         ;
 
--- created_at: 2026-12-10T06:08:16.382552700+00:00
--- finished_at: 2026-12-10T06:08:16.383571900+00:00
--- elapsed: 1ms
--- outcome: success
--- dialect: duckdb
--- node_id: test.sama_pos.not_null_name_mapping_code.ed851052e0
--- query_id: not available
--- desc: execute adapter call
-/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.not_null_name_mapping_code.ed851052e0", "profile_name": "sama_pos", "target_name": "dev"} */
-
-    
-    select
-      count(*) as failures,
-      count(*) != 0 as should_warn,
-      count(*) != 0 as should_error
-    from (
-      
-    
-  
-    
-    
-
-
-
-select code
-from "sama_pos"."main"."name_mapping"
-where code is null
-
-
-
-  
-  
-      
-    ) dbt_internal_test;
-
--- created_at: 2026-12-10T06:08:16.382264600+00:00
--- finished_at: 2026-12-10T06:08:16.383579200+00:00
--- elapsed: 1ms
+-- created_at: 2026-12-10T08:34:53.310607300+00:00
+-- finished_at: 2026-12-10T08:34:53.314562100+00:00
+-- elapsed: 3ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: test.sama_pos.not_null_name_mapping_name_key.3db5fdf3a1
@@ -152,9 +117,44 @@ where name_key is null
       
     ) dbt_internal_test;
 
--- created_at: 2026-12-10T06:08:16.384360500+00:00
--- finished_at: 2026-12-10T06:08:16.389769800+00:00
--- elapsed: 5ms
+-- created_at: 2026-12-10T08:34:53.310669700+00:00
+-- finished_at: 2026-12-10T08:34:53.314577+00:00
+-- elapsed: 3ms
+-- outcome: success
+-- dialect: duckdb
+-- node_id: test.sama_pos.not_null_name_mapping_code.ed851052e0
+-- query_id: not available
+-- desc: execute adapter call
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.not_null_name_mapping_code.ed851052e0", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select code
+from "sama_pos"."main"."name_mapping"
+where code is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test;
+
+-- created_at: 2026-12-10T08:34:53.311672400+00:00
+-- finished_at: 2026-12-10T08:34:53.315043200+00:00
+-- elapsed: 3ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: test.sama_pos.unique_name_mapping_name_key.828af7c0ef
@@ -190,58 +190,9 @@ having count(*) > 1
       
     ) dbt_internal_test;
 
--- created_at: 2026-12-10T06:08:16.394650300+00:00
--- finished_at: 2026-12-10T06:08:16.396823+00:00
--- elapsed: 2ms
--- outcome: success
--- dialect: duckdb
--- node_id: test.sama_pos.relationships_name_mapping_parent_code__code__ref_name_mapping_.d0b4f4bcf9
--- query_id: not available
--- desc: execute adapter call
-/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.relationships_name_mapping_parent_code__code__ref_name_mapping_.d0b4f4bcf9", "profile_name": "sama_pos", "target_name": "dev"} */
-
-    
-    select
-      count(*) as failures,
-      count(*) != 0 as should_warn,
-      count(*) != 0 as should_error
-    from (
-      
-    
-  
-    
-    
-
-with child as (
-    select parent_code as from_field
-    from "sama_pos"."main"."name_mapping"
-    where parent_code is not null
-),
-
-parent as (
-    select code as to_field
-    from "sama_pos"."main"."name_mapping"
-)
-
-select
-    from_field
-
-from child
-left join parent
-    on child.from_field = parent.to_field
-
-where parent.to_field is null
-
-
-
-  
-  
-      
-    ) dbt_internal_test;
-
--- created_at: 2026-12-10T06:08:16.416597100+00:00
--- finished_at: 2026-12-10T06:08:16.423611300+00:00
--- elapsed: 7ms
+-- created_at: 2026-12-10T08:34:53.315929700+00:00
+-- finished_at: 2026-12-10T08:34:53.321681500+00:00
+-- elapsed: 5ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: model.sama_pos.stg_sama__pos_report_rows
@@ -313,50 +264,15 @@ from others_split
   );
 ;
 
--- created_at: 2026-12-10T06:08:16.426919500+00:00
--- finished_at: 2026-12-10T06:08:16.428100400+00:00
--- elapsed: 1ms
+-- created_at: 2026-12-10T08:34:53.326540+00:00
+-- finished_at: 2026-12-10T08:34:53.332013200+00:00
+-- elapsed: 5ms
 -- outcome: success
 -- dialect: duckdb
--- node_id: model.sama_pos.stg_sama__pos_report_rows
+-- node_id: test.sama_pos.relationships_name_mapping_parent_code__code__ref_name_mapping_.d0b4f4bcf9
 -- query_id: not available
 -- desc: execute adapter call
-/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.stg_sama__pos_report_rows", "profile_name": "sama_pos", "target_name": "dev"} */
-alter view "sama_pos"."main"."stg_sama__pos_report_rows" rename to "stg_sama__pos_report_rows__dbt_backup";
-
--- created_at: 2026-12-10T06:08:16.430080700+00:00
--- finished_at: 2026-12-10T06:08:16.431219700+00:00
--- elapsed: 1ms
--- outcome: success
--- dialect: duckdb
--- node_id: model.sama_pos.stg_sama__pos_report_rows
--- query_id: not available
--- desc: execute adapter call
-/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.stg_sama__pos_report_rows", "profile_name": "sama_pos", "target_name": "dev"} */
-alter view "sama_pos"."main"."stg_sama__pos_report_rows__dbt_tmp" rename to "stg_sama__pos_report_rows";
-
--- created_at: 2026-12-10T06:08:16.435532700+00:00
--- finished_at: 2026-12-10T06:08:16.436916900+00:00
--- elapsed: 1ms
--- outcome: success
--- dialect: duckdb
--- node_id: model.sama_pos.stg_sama__pos_report_rows
--- query_id: not available
--- desc: execute adapter call
-/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.stg_sama__pos_report_rows", "profile_name": "sama_pos", "target_name": "dev"} */
-
-      drop view if exists "sama_pos"."main"."stg_sama__pos_report_rows__dbt_backup" cascade
-    ;
-
--- created_at: 2026-12-10T06:08:16.459494800+00:00
--- finished_at: 2026-12-10T06:08:16.471212800+00:00
--- elapsed: 11ms
--- outcome: success
--- dialect: duckdb
--- node_id: test.sama_pos.not_null_stg_sama__pos_report_rows_week_start.8d7b853aa7
--- query_id: not available
--- desc: execute adapter call
-/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.not_null_stg_sama__pos_report_rows_week_start.8d7b853aa7", "profile_name": "sama_pos", "target_name": "dev"} */
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.relationships_name_mapping_parent_code__code__ref_name_mapping_.d0b4f4bcf9", "profile_name": "sama_pos", "target_name": "dev"} */
 
     
     select
@@ -370,11 +286,25 @@ alter view "sama_pos"."main"."stg_sama__pos_report_rows__dbt_tmp" rename to "stg
     
     
 
+with child as (
+    select parent_code as from_field
+    from "sama_pos"."main"."name_mapping"
+    where parent_code is not null
+),
 
+parent as (
+    select code as to_field
+    from "sama_pos"."main"."name_mapping"
+)
 
-select week_start
-from "sama_pos"."main"."stg_sama__pos_report_rows"
-where week_start is null
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
 
 
 
@@ -383,9 +313,44 @@ where week_start is null
       
     ) dbt_internal_test;
 
--- created_at: 2026-12-10T06:08:16.474942500+00:00
--- finished_at: 2026-12-10T06:08:16.489803900+00:00
--- elapsed: 14ms
+-- created_at: 2026-12-10T08:34:53.330510900+00:00
+-- finished_at: 2026-12-10T08:34:53.334526900+00:00
+-- elapsed: 4ms
+-- outcome: success
+-- dialect: duckdb
+-- node_id: model.sama_pos.stg_sama__pos_report_rows
+-- query_id: not available
+-- desc: execute adapter call
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.stg_sama__pos_report_rows", "profile_name": "sama_pos", "target_name": "dev"} */
+alter view "sama_pos"."main"."stg_sama__pos_report_rows" rename to "stg_sama__pos_report_rows__dbt_backup";
+
+-- created_at: 2026-12-10T08:34:53.336886+00:00
+-- finished_at: 2026-12-10T08:34:53.338012800+00:00
+-- elapsed: 1ms
+-- outcome: success
+-- dialect: duckdb
+-- node_id: model.sama_pos.stg_sama__pos_report_rows
+-- query_id: not available
+-- desc: execute adapter call
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.stg_sama__pos_report_rows", "profile_name": "sama_pos", "target_name": "dev"} */
+alter view "sama_pos"."main"."stg_sama__pos_report_rows__dbt_tmp" rename to "stg_sama__pos_report_rows";
+
+-- created_at: 2026-12-10T08:34:53.341149+00:00
+-- finished_at: 2026-12-10T08:34:53.343143600+00:00
+-- elapsed: 1ms
+-- outcome: success
+-- dialect: duckdb
+-- node_id: model.sama_pos.stg_sama__pos_report_rows
+-- query_id: not available
+-- desc: execute adapter call
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.stg_sama__pos_report_rows", "profile_name": "sama_pos", "target_name": "dev"} */
+
+      drop view if exists "sama_pos"."main"."stg_sama__pos_report_rows__dbt_backup" cascade
+    ;
+
+-- created_at: 2026-12-10T08:34:53.365953700+00:00
+-- finished_at: 2026-12-10T08:34:53.374251400+00:00
+-- elapsed: 8ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: test.sama_pos.accepted_values_stg_sama__pos_report_rows_dimension__activity__city.d5e4a9df49
@@ -429,9 +394,44 @@ where value_field not in (
       
     ) dbt_internal_test;
 
--- created_at: 2026-12-10T06:08:16.456861500+00:00
--- finished_at: 2026-12-10T06:08:16.586526100+00:00
--- elapsed: 129ms
+-- created_at: 2026-12-10T08:34:53.365911+00:00
+-- finished_at: 2026-12-10T08:34:53.376981100+00:00
+-- elapsed: 11ms
+-- outcome: success
+-- dialect: duckdb
+-- node_id: test.sama_pos.not_null_stg_sama__pos_report_rows_week_start.8d7b853aa7
+-- query_id: not available
+-- desc: execute adapter call
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.not_null_stg_sama__pos_report_rows_week_start.8d7b853aa7", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select week_start
+from "sama_pos"."main"."stg_sama__pos_report_rows"
+where week_start is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test;
+
+-- created_at: 2026-12-10T08:34:53.361203+00:00
+-- finished_at: 2026-12-10T08:34:53.449301900+00:00
+-- elapsed: 88ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: test.sama_pos.not_null_stg_sama__pos_report_rows_report_row_id.f921879999
@@ -464,9 +464,9 @@ where report_row_id is null
       
     ) dbt_internal_test;
 
--- created_at: 2026-12-10T06:08:16.472964+00:00
--- finished_at: 2026-12-10T06:08:16.643412500+00:00
--- elapsed: 170ms
+-- created_at: 2026-12-10T08:34:53.367612400+00:00
+-- finished_at: 2026-12-10T08:34:53.449302100+00:00
+-- elapsed: 81ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: test.sama_pos.not_null_stg_sama__pos_report_rows_value_k_sar.2d217b3276
@@ -499,9 +499,9 @@ where value_k_sar is null
       
     ) dbt_internal_test;
 
--- created_at: 2026-12-10T06:08:16.544310800+00:00
--- finished_at: 2026-12-10T06:08:16.675934200+00:00
--- elapsed: 131ms
+-- created_at: 2026-12-10T08:34:53.386721900+00:00
+-- finished_at: 2026-12-10T08:34:53.507452200+00:00
+-- elapsed: 120ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: test.sama_pos.assert_no_large_revisions
@@ -540,9 +540,9 @@ where abs(revision_pct) > 0
       
     ) dbt_internal_test;
 
--- created_at: 2026-12-10T06:08:16.656618900+00:00
--- finished_at: 2026-12-10T06:08:16.756865100+00:00
--- elapsed: 100ms
+-- created_at: 2026-12-10T08:34:53.386626+00:00
+-- finished_at: 2026-12-10T08:34:53.513621700+00:00
+-- elapsed: 126ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: test.sama_pos.assert_new_design
@@ -579,9 +579,9 @@ where abs(revision_pct) > 0
       
     ) dbt_internal_test;
 
--- created_at: 2026-12-10T06:08:16.767933500+00:00
--- finished_at: 2026-12-10T06:08:16.776229400+00:00
--- elapsed: 8ms
+-- created_at: 2026-12-10T08:34:53.522262700+00:00
+-- finished_at: 2026-12-10T08:34:53.526179200+00:00
+-- elapsed: 3ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: model.sama_pos.int_sama__pos_weekly_latest
@@ -601,13 +601,12 @@ select dimension ,week_start ,  parent_code , code , sum(n_transactions_k) as n_
 from (
 select t.dimension , t.name_key , t.week_start , t.week_end , t.n_transactions_k , t.value_k_sar , d.parent_code,  case when t.dimension = 'city' then t.name_key else d.code end as code
 from interm t left join "sama_pos"."main"."name_mapping" as d 
-on t.name_key = d.name_key
-where t.is_total = false) group by dimension ,week_start , parent_code , code
+on t.name_key = d.name_key) group by dimension ,week_start , parent_code , code
   );
 ;
 
--- created_at: 2026-12-10T06:08:16.780193500+00:00
--- finished_at: 2026-12-10T06:08:16.781743300+00:00
+-- created_at: 2026-12-10T08:34:53.530948800+00:00
+-- finished_at: 2026-12-10T08:34:53.532458200+00:00
 -- elapsed: 1ms
 -- outcome: success
 -- dialect: duckdb
@@ -617,9 +616,9 @@ where t.is_total = false) group by dimension ,week_start , parent_code , code
 /* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.int_sama__pos_weekly_latest", "profile_name": "sama_pos", "target_name": "dev"} */
 alter view "sama_pos"."main"."int_sama__pos_weekly_latest" rename to "int_sama__pos_weekly_latest__dbt_backup";
 
--- created_at: 2026-12-10T06:08:16.785776+00:00
--- finished_at: 2026-12-10T06:08:16.788981600+00:00
--- elapsed: 3ms
+-- created_at: 2026-12-10T08:34:53.534638100+00:00
+-- finished_at: 2026-12-10T08:34:53.535719800+00:00
+-- elapsed: 1ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: model.sama_pos.int_sama__pos_weekly_latest
@@ -628,8 +627,8 @@ alter view "sama_pos"."main"."int_sama__pos_weekly_latest" rename to "int_sama__
 /* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.sama_pos.int_sama__pos_weekly_latest", "profile_name": "sama_pos", "target_name": "dev"} */
 alter view "sama_pos"."main"."int_sama__pos_weekly_latest__dbt_tmp" rename to "int_sama__pos_weekly_latest";
 
--- created_at: 2026-12-10T06:08:16.795840+00:00
--- finished_at: 2026-12-10T06:08:16.797363500+00:00
+-- created_at: 2026-12-10T08:34:53.538494100+00:00
+-- finished_at: 2026-12-10T08:34:53.539645900+00:00
 -- elapsed: 1ms
 -- outcome: success
 -- dialect: duckdb
@@ -641,9 +640,9 @@ alter view "sama_pos"."main"."int_sama__pos_weekly_latest__dbt_tmp" rename to "i
       drop view if exists "sama_pos"."main"."int_sama__pos_weekly_latest__dbt_backup" cascade
     ;
 
--- created_at: 2026-12-10T06:08:16.820243600+00:00
--- finished_at: 2026-12-10T06:08:16.922998300+00:00
--- elapsed: 102ms
+-- created_at: 2026-12-10T08:34:53.556997500+00:00
+-- finished_at: 2026-12-10T08:34:53.666925700+00:00
+-- elapsed: 109ms
 -- outcome: success
 -- dialect: duckdb
 -- node_id: test.sama_pos.unique_int_sama__pos_weekly_latest_dimension_code_week_start.b9a23736e9
@@ -674,6 +673,74 @@ having count(*) > 1
 
 
 
+  
+  
+      
+    ) dbt_internal_test;
+
+-- created_at: 2026-12-10T08:34:53.567852400+00:00
+-- finished_at: 2026-12-10T08:34:53.689202800+00:00
+-- elapsed: 121ms
+-- outcome: success
+-- dialect: duckdb
+-- node_id: test.sama_pos.assert_parts_equal_total
+-- query_id: not available
+-- desc: execute adapter call
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "test.sama_pos.assert_parts_equal_total", "profile_name": "sama_pos", "target_name": "dev"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+
+with c as (
+    select * from "sama_pos"."main"."int_sama__pos_weekly_latest"
+),
+
+activity_leaves as (
+    select week_start, sum(value_k_sar) as v
+    from c
+    where dimension = 'activity'
+      and code <> 'TOTAL'
+      and not exists (
+          select 1 from c k
+          where k.dimension   = 'activity'
+            and k.parent_code = c.code
+            and k.week_start  = c.week_start
+      )
+    group by 1
+),
+
+cities as (
+    select week_start, sum(value_k_sar) as v
+    from c
+    where dimension = 'city' and code <> 'total'
+    group by 1
+),
+
+
+totals as (
+    select week_start, value_k_sar as total
+    from c
+    where dimension = 'activity' and code = 'TOTAL'
+)
+
+select t.week_start, t.total,
+       a.v  as activity_sum,
+       ci.v as city_sum,
+       round(100 * (a.v  / t.total - 1), 2) as activity_gap_pct,
+       round(100 * (ci.v / t.total - 1), 2) as city_gap_pct
+from totals t
+left join activity_leaves a  using (week_start)
+left join cities          ci using (week_start)
+where a.v is null or ci.v is null
+   or abs(a.v  / t.total - 1) > 0.005
+   or abs(ci.v / t.total - 1) > 0.005
   
   
       

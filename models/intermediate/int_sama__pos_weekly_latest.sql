@@ -8,5 +8,4 @@ select dimension ,week_start ,  parent_code , code , sum(n_transactions_k) as n_
 from (
 select t.dimension , t.name_key , t.week_start , t.week_end , t.n_transactions_k , t.value_k_sar , d.parent_code,  case when t.dimension = 'city' then t.name_key else d.code end as code
 from interm t left join {{ ref('name_mapping') }} as d 
-on t.name_key = d.name_key
-where t.is_total = false) group by dimension ,week_start , parent_code , code
+on t.name_key = d.name_key) group by dimension ,week_start , parent_code , code
