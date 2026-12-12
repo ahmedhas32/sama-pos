@@ -1,0 +1,66 @@
+city_key,city_code,city_en,city_ar,region_code,region_en,region_ar
+riyadh,RIYADH,Riyadh,الرياض,RIYADH,Riyadh Region,منطقة الرياض
+al-kharj,AL_KHARJ,Al-Kharj,الخرج,RIYADH,Riyadh Region,منطقة الرياض
+afeef,AFIF,Afif,عفيف,RIYADH,Riyadh Region,منطقة الرياض
+al-dawadmi,AL_DAWADMI,Al-Dawadmi,الدوادمي,RIYADH,Riyadh Region,منطقة الرياض
+al-majma'a,AL_MAJMAAH,Al-Majmaah,المجمعة,RIYADH,Riyadh Region,منطقة الرياض
+al-muzahmiya,AL_MUZAHMIYAH,Al-Muzahmiyah,المزاحمية,RIYADH,Riyadh Region,منطقة الرياض
+al-queyah,AL_QUWAIYAH,Al-Quwaiyah,القويعية,RIYADH,Riyadh Region,منطقة الرياض
+shagraa,SHAQRA,Shaqra,شقراء,RIYADH,Riyadh Region,منطقة الرياض
+wadil-dawaser,WADI_ALDAWASIR,Wadi Al-Dawasir,وادي الدواسر,RIYADH,Riyadh Region,منطقة الرياض
+al-zulfi,AL_ZULFI,Al-Zulfi,الزلفي,RIYADH,Riyadh Region,منطقة الرياض
+makkah,MAKKAH,Makkah,مكة المكرمة,MAKKAH,Makkah Region,منطقة مكة المكرمة
+jeddah,JEDDAH,Jeddah,جدة,MAKKAH,Makkah Region,منطقة مكة المكرمة
+al-tayef,TAIF,Taif,الطائف,MAKKAH,Makkah Region,منطقة مكة المكرمة
+rabehg,RABIGH,Rabigh,رابغ,MAKKAH,Makkah Region,منطقة مكة المكرمة
+al-laith,AL_LAITH,Al-Laith,الليث,MAKKAH,Makkah Region,منطقة مكة المكرمة
+al-gunfudah,AL_QUNFUDHAH,Al-Qunfudhah,القنفذة,MAKKAH,Makkah Region,منطقة مكة المكرمة
+madina,MADINAH,Madinah,المدينة المنورة,MADINAH,Madinah Region,منطقة المدينة المنورة
+al-madinah,MADINAH,Madinah,المدينة المنورة,MADINAH,Madinah Region,منطقة المدينة المنورة
+yanbu,YANBU,Yanbu,ينبع,MADINAH,Madinah Region,منطقة المدينة المنورة
+al-ola,ALULA,AlUla,العلا,MADINAH,Madinah Region,منطقة المدينة المنورة
+buraidah,BURAIDAH,Buraidah,بريدة,QASSIM,Qassim Region,منطقة القصيم
+onaizah,UNAIZAH,Unaizah,عنيزة,QASSIM,Qassim Region,منطقة القصيم
+al-rass,AL_RASS,Al-Rass,الرس,QASSIM,Qassim Region,منطقة القصيم
+al-badaea,AL_BADAI,Al-Badai,البدائع,QASSIM,Qassim Region,منطقة القصيم
+al-bekairiyah,AL_BUKAYRIYAH,Al-Bukayriyah,البكيرية,QASSIM,Qassim Region,منطقة القصيم
+dammam,DAMMAM,Dammam,الدمام,EASTERN,Eastern Province,المنطقة الشرقية
+khobar,KHOBAR,Al-Khobar,الخبر,EASTERN,Eastern Province,المنطقة الشرقية
+al-khubar,KHOBAR,Al-Khobar,الخبر,EASTERN,Eastern Province,المنطقة الشرقية
+al-dahran,DHAHRAN,Dhahran,الظهران,EASTERN,Eastern Province,المنطقة الشرقية
+al-hofuf,AL_HOFUF,Al-Hofuf,الهفوف,EASTERN,Eastern Province,المنطقة الشرقية
+al-mubarraz,AL_MUBARRAZ,Al-Mubarraz,المبرز,EASTERN,Eastern Province,المنطقة الشرقية
+al-jubail,JUBAIL,Jubail,الجبيل,EASTERN,Eastern Province,المنطقة الشرقية
+al-qateef,QATIF,Qatif,القطيف,EASTERN,Eastern Province,المنطقة الشرقية
+saihat,SAIHAT,Saihat,سيهات,EASTERN,Eastern Province,المنطقة الشرقية
+safwa,SAFWA,Safwa,صفوى,EASTERN,Eastern Province,المنطقة الشرقية
+al-khafji,AL_KHAFJI,Al-Khafji,الخفجي,EASTERN,Eastern Province,المنطقة الشرقية
+hafrel-batin,HAFAR_ALBATIN,Hafar Al-Batin,حفر الباطن,EASTERN,Eastern Province,المنطقة الشرقية
+al-neairiyah,AL_NUAYRIYAH,Al-Nuayriyah,النعيرية,EASTERN,Eastern Province,المنطقة الشرقية
+abha,ABHA,Abha,أبها,ASIR,Asir Region,منطقة عسير
+khamis-mushait,KHAMIS_MUSHAIT,Khamis Mushait,خميس مشيط,ASIR,Asir Region,منطقة عسير
+ahad-rufaidah,AHAD_RUFAIDAH,Ahad Rufaidah,أحد رفيدة,ASIR,Asir Region,منطقة عسير
+besha,BISHA,Bisha,بيشة,ASIR,Asir Region,منطقة عسير
+mahayel,MUHAYIL,Muhayil,محايل,ASIR,Asir Region,منطقة عسير
+tabouk,TABUK,Tabuk,تبوك,TABUK,Tabuk Region,منطقة تبوك
+amluj,UMLUJ,Umluj,أملج,TABUK,Tabuk Region,منطقة تبوك
+hail,HAIL,Hail,حائل,HAIL,Hail Region,منطقة حائل
+hayel,HAIL,Hail,حائل,HAIL,Hail Region,منطقة حائل
+ar'ar,ARAR,Arar,عرعر,NORTHERN_BORDERS,Northern Borders Region,منطقة الحدود الشمالية
+rafha,RAFHA,Rafha,رفحاء,NORTHERN_BORDERS,Northern Borders Region,منطقة الحدود الشمالية
+tareef,TURAIF,Turaif,طريف,NORTHERN_BORDERS,Northern Borders Region,منطقة الحدود الشمالية
+jazan,JAZAN,Jazan,جازان,JAZAN,Jazan Region,منطقة جازان
+sabya,SABYA,Sabya,صبيا,JAZAN,Jazan Region,منطقة جازان
+abu-areesh,ABU_ARISH,Abu Arish,أبو عريش,JAZAN,Jazan Region,منطقة جازان
+samta,SAMTAH,Samtah,صامطة,JAZAN,Jazan Region,منطقة جازان
+al-darb,AL_DARB,Al-Darb,الدرب,JAZAN,Jazan Region,منطقة جازان
+baish,BAISH,Baish,بيش,JAZAN,Jazan Region,منطقة جازان
+ahad-almasarha,AHAD_ALMASARIHAH,Ahad Al-Masarihah,أحد المسارحة,JAZAN,Jazan Region,منطقة جازان
+najran,NAJRAN,Najran,نجران,NAJRAN,Najran Region,منطقة نجران
+sharora,SHARURAH,Sharurah,شرورة,NAJRAN,Najran Region,منطقة نجران
+al-baha,AL_BAHA,Al-Baha,الباحة,AL_BAHA,Al-Baha Region,منطقة الباحة
+sakaka,SAKAKA,Sakaka,سكاكا,AL_JOUF,Al-Jouf Region,منطقة الجوف
+al-qurayyat,AL_QURAYYAT,Al-Qurayyat,القريات,AL_JOUF,Al-Jouf Region,منطقة الجوف
+tabarjal,TABARJAL,Tabarjal,طبرجل,AL_JOUF,Al-Jouf Region,منطقة الجوف
+other,OTHER_CITIES,Other cities,المدن الأخرى,UNASSIGNED,Other cities (unassigned),غير موزعة
+others,OTHER_CITIES,Other cities,المدن الأخرى,UNASSIGNED,Other cities (unassigned),غير موزعة
