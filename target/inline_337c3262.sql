@@ -1,1 +1,0 @@
-select * from {{ source('sama_pos', 'sama_pos') }}
