@@ -3,6 +3,11 @@ version: 2
 models:
   - name: int_sama__pos_weekly_latest
     description: "صف لكل (نشاط أو مدينة) × أسبوع. آخر تقرير منشور هو المرجع."
+    columns:
+      - name: week_start
+        data_tests:
+          - relationships:
+              arguments: {to: "ref('dim_weeks')", field: week_start}
     data_tests:
     - unique:
         arguments:

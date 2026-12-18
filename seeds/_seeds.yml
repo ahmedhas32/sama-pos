@@ -22,3 +22,6 @@ seeds:
               arguments:
                 to: ref('name_mapping')
                 field: code
+  - name: saudi_seasons
+    config:
+      column_types: {start_date: date, end_date: date, priority: integer}

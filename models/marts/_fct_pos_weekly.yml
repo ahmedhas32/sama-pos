@@ -26,3 +26,7 @@ models:
           - not_null
           - relationships:
               arguments: {to: "ref('dim_activity')", field: activity_code}
+  - name: week_start
+    data_tests:
+      - relationships:
+          arguments: {to: "ref('dim_weeks')", field: week_start}

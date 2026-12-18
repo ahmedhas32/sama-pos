@@ -1,3 +1,9 @@
+{{ config(
+    materialized = 'table',
+    post_hook = "copy (select * from {{ this }}) to 'exports/{{ this.name }}.parquet' (format parquet)"
+) }}
+
+
 with m as (
     select distinct code, name_en_std, name_ar_std, parent_code
     from {{ ref('name_mapping') }}

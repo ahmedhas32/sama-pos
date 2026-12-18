@@ -7,3 +7,5 @@ data/
 .venv/
 __pycache__/
 dbt_internal_packages/
+# local HTML reports
+SAMA POS_*.html
