@@ -7,12 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a technical runbook a colleague could follow cold
-   IDEA a pipeline schematic printed on the first page of an engineering handbook
-   PICTURE the 4-station pipeline (Python → CSV → DuckDB raw → dbt layers) drawn large
-   COLOUR pale pink ground band, ink, teal for the path, claret for warnings
+/* VOICE work: Ahmed's own walkthrough of the extractor, backed by the code
+   IDEA an engineering handbook chapter: explanation on one side, the code that proves it on the other
+   PICTURE the 4-station pipeline, then three call chains
+   COLOUR pale pink band, ink, teal for the path, claret for warnings
    TYPE IBM Plex Sans Arabic + JetBrains Mono
-   LAYOUT title + conclusion, full-width pipeline under it; on phone the stations stack */
+   LAYOUT text beside its code; stacks on phone */
+
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--band:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#efe8e4);--mute:light-dark(#5b5552,#a99f9a);--teal:light-dark(#0d7680,#4fb3bc);--claret:light-dark(#990f3d,#e36b92);--rule:light-dark(#e6d6d1,#3a302c);--panel:light-dark(#fbf3f1,#1f1917);--code:light-dark(#f6f1ef,#1b1716)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -74,58 +75,67 @@ summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
 footer{color:var(--mute);font-size:14px}
 @media(max-width:780px){.pipe{grid-template-columns:minmax(0,1fr)}.st{margin-inline-end:0;margin-bottom:28px}.st:last-child{margin-bottom:0}.st:not(:last-child)::after{top:auto;bottom:-27px;inset-inline-end:auto;right:50%;width:3px;height:26px}.st:not(:last-child)::before{top:auto;bottom:-31px;inset-inline-end:auto;right:calc(50% - 6px);border:7px solid transparent;border-bottom:0;border-top:9px solid var(--teal);transform:none}.two,.dec{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:18px}
-.kpi{border-top:3px solid var(--teal);padding-top:8px}
-.kpi b{display:block;font-size:clamp(24px,3.2vw,34px);line-height:1.15;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:22px}
+.kpi{border-top:3px solid var(--ink);padding-top:8px}
+.kpi b{display:block;font-size:clamp(24px,3.2vw,34px);line-height:1.15;font-variant-numeric:tabular-nums}
 .kpi span{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin:14px 0 -4px}
+.voice{border-inline-start:4px solid var(--teal);padding:4px 16px;margin:6px 0 18px;max-width:72ch}
+.voice p{margin:6px 0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr;justify-content:flex-end;margin:6px 0 14px}
+.chain span{font:600 13px "JetBrains Mono",monospace;border:2px solid var(--ink);padding:6px 10px}
+.chain i{font-style:normal;color:var(--teal);font-weight:700}
+.qs{counter-reset:q;list-style:none;padding:0;margin:0}
+.qs li{counter-increment:q;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);max-width:none}
+.qs li::before{content:counter(q);font-weight:700;color:var(--teal);font-size:18px}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>مشروع SAMA POS: الإعداد والاستخراج</h1>
-<p class="lede">المشروع كله بيشتغل على جهازك، من غير Snowflake ولا حساب dbt. Python بينزّل بيانات نقاط البيع من ساما وKAPSARC ويحمّلها في DuckDB، وبعدها dbt بيعمل كل التحويلات.</p>
+<h1>SAMA POS: من صفحة ساما لجدول في DuckDB</h1>
+<p class="lede">سكريبت واحد، <code>extract/sama_pos.py</code>، فيه 3 سلاسل: التنزيل، ثم تحويل الـ PDFs لصفوف، ثم التحميل في DuckDB. وبعدها dbt بيعمل كل التحويلات. والشرح هنا بأسلوب أحمد، من جوه لبرة، وجنب كل خطوة الكود اللي بيثبتها.</p>
 <div class="pipe" aria-label="مراحل المشروع">
- <div class="st"><b>الاستخراج</b><span class="tool">extract/sama_pos.py</span><ul><li>KAPSARC: التاريخ القديم</li><li>321 تقرير PDF من ساما</li></ul></div>
- <div class="st"><b>ملفات CSV</b><span class="tool">data/raw/</span><ul><li>صف لكل نشاط × أسبوع</li><li>سجل التقارير والفحوص</li></ul></div>
- <div class="st"><b>DuckDB raw</b><span class="tool">sama_pos.duckdb</span><ul><li>كل الأعمدة نصوص</li><li>جاهزة كـ sources</li></ul></div>
- <div class="st dbt"><b>طبقات dbt</b><span class="tool">staging → marts</span><ul><li>توحيد الأنواع والتواريخ</li><li>dedup والـ mapping والاختبارات</li></ul></div>
+ <div class="st"><b>التنزيل</b><span class="tool">cmd_download</span><ul><li>لينكات من صفحات ساما</li><li>320 تقرير PDF</li></ul></div>
+ <div class="st"><b>الـ parsing</b><span class="tool">cmd_parse</span><ul><li>صف لكل اسم × أسبوع</li><li>سجل التقارير والفحوص</li></ul></div>
+ <div class="st"><b>التحميل</b><span class="tool">cmd_load</span><ul><li>DuckDB schema raw</li><li>كل الأعمدة نصوص</li></ul></div>
+ <div class="st dbt"><b>طبقات dbt</b><span class="tool">staging → marts</span><ul><li>الأنواع والتوحيد</li><li>الـ dedup والاختبارات</li></ul></div>
 </div>
-<div class="legend"><span>Python (برّه dbt)</span><span class="d">dbt (التحويل)</span></div>
+<div class="kpis">
+<div class="kpi"><b>320</b><span>تقرير PDF</span></div>
+<div class="kpi"><b>299</b><span>أسبوع، من ديسمبر 2020 لنوفمبر 2026</span></div>
+<div class="kpi"><b>3</b><span>أشكال تقارير بيقراها الـ parser</span></div>
+</div>
 </div></header>
 
 <nav class="toc"><div class="wrap">
-<a href="#setup">الإعداد</a><a href="#dirs">الفولدرات</a><a href="#run">التشغيل</a><a href="#map">تصور الكود</a><a href="#walk">شرح الكود</a><a href="#change">تعديل الـ dedup</a><a href="#threeline">تعديل الأنشطة</a><a href="#parser-log">تسلسل الـ parser</a><a href="#code">الكود الكامل</a><a href="#next">الخطوة الجاية</a>
+<a href="#setup">الإعداد</a><a href="#run">التشغيل</a><a href="#download">التنزيل</a><a href="#parse">الـ parsing</a><a href="#load">التحميل</a><a href="#why">ليه بالشكل ده</a><a href="#open">المفتوح</a><a href="#code">الكود الكامل</a>
 </div></nav>
 
 <main>
 <section id="setup" class="band"><div class="wrap">
-<h2>الإعداد من غير حساب dbt ولا Snowflake</h2>
-<p class="sub">dbt v2 جاي معاه DuckDB adapter جاهز، فمش محتاج warehouse ولا حساب ولا تثبيت adapter منفصل. الحساب المجاني على dbt platform بيفتح مميزات زيادة في إضافة VS Code، بس مش ضروري.</p>
-<div class="note"><strong>ماتستخدمش <code>dbt init</code>.</strong> الأمر بيختار أول profile موجود عندك، وهو jaffle_shop على Snowflake، فبيحاول يتصل بيه ويفشل. اعمل الملفين بإيدك بدله.</div>
-<ol class="steps">
-<li><strong>اعمل فولدر المشروع برّه أي repo تاني</strong>، مش جوه travelpac. التفاصيل في قسم الفولدرات.</li>
-<li><strong>اعمل <code>dbt_project.yml</code> و<code>profiles.yml</code> من الـ terminal جوه الفولدر.</strong> كده الملفات بتتحفظ في المكان الصح وبالاسم الصح.
+<h2>الإعداد: dbt v2 وDuckDB على الجهاز، من غير أي حساب</h2>
+<div class="two">
+<div>
+<p>dbt v2 جاي معاه DuckDB adapter، فمافيش warehouse ولا Snowflake ولا حساب dbt. الحساب المجاني بيفتح مميزات زيادة في إضافة VS Code، بس مش ضروري.</p>
+<div class="note"><strong>ماتستخدمش <code>dbt init</code>:</strong> بيختار أول profile موجود عندك، وكان jaffle_shop على Snowflake. الملفين بيتعملوا من الـ terminal جوه فولدر المشروع، و<code>profiles.yml</code> جوه المشروع بيتقدّم على اللي في <code>~/.dbt</code>.</div>
 <div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>@&quot;
 name: sama_pos
 version: &quot;1.0.0&quot;
 profile: sama_pos
-
 model-paths: [&quot;models&quot;]
 seed-paths: [&quot;seeds&quot;]
 macro-paths: [&quot;macros&quot;]
 test-paths: [&quot;tests&quot;]
 analysis-paths: [&quot;analyses&quot;]
 clean-targets: [&quot;target&quot;]
-
 models:
   sama_pos:
-    staging:
-      +materialized: view
-    intermediate:
-      +materialized: view
-    marts:
-      +materialized: table
+    staging:      {+materialized: view}
+    intermediate: {+materialized: view}
+    marts:        {+materialized: table}
 &quot;@ | Set-Content -Encoding ascii dbt_project.yml
 
 @&quot;
@@ -136,327 +146,177 @@ sama_pos:
       type: duckdb
       path: sama_pos.duckdb
       threads: 4
-&quot;@ | Set-Content -Encoding ascii profiles.yml</code></pre></div></li>
-<li><strong>افتح الفولدر في VS Code</strong> من <em>File</em> ثم <em>Open Folder</em>، عشان أي ملف جديد يتحفظ جواه. واحفظ أي ملف مفتوح (<code>Ctrl+S</code>) قبل ما تشغّل dbt.</li>
-<li><strong>اتأكد من الإعداد:</strong>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt debug</code></pre></div>
-لازم يطلع <em>All checks passed</em>.</li>
-</ol>
-<h3>أخطاء قابلتنا وحلها</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>الرسالة</th><th>السبب</th><th>الحل</th></tr></thead>
-<tbody>
-<tr><td><code>The current dir is not a dbt project dir</code></td><td>مفيش <code>dbt_project.yml</code> في الفولدر الحالي: الـ copy فشل، أو الملف اتحفظ في مكان تاني، أو باسم <code>.yml.txt</code>.</td><td>شغّل <code>Get-ChildItem -Force</code> واعمل الملف بـ <code>Set-Content</code>.</td></tr>
-<tr><td><code>Your free trial has ended</code> (Snowflake)</td><td><code>dbt init</code> اختار profile jaffle_shop القديم.</td><td>استخدم <code>profiles.yml</code> اللي جوه المشروع ونوعه <code>duckdb</code>.</td></tr>
-<tr><td><code>the following arguments are required: cmd</code></td><td>السكريبت اتشغّل من زرار ▶ أو من notebook من غير أمر.</td><td>شغّله من الـ terminal ومعاه الأمر: <code>python extract\sama_pos.py parse</code>.</td></tr>
-<tr><td><code>DirectoryExist</code> من mkdir</td><td>الفولدر موجود أصلًا.</td><td>تجاهلها.</td></tr>
-</tbody></table></div>
-</div></section>
+&quot;@ | Set-Content -Encoding ascii profiles.yml
 
-<section id="dirs" class="band"><div class="wrap">
-<h2>هيكل الفولدرات: مشروع مستقل بـ repo لوحده</h2>
-<p class="sub">الاستخراج في <code>extract/</code>، والبيانات الخام في <code>data/</code>، وdbt في الفولدرات العادية بتاعته. والبيانات وقاعدة البيانات مابيترفعوش على GitHub.</p>
-<div class="two">
-<div><h3 style="margin-top:0">الشكل النهائي</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>sama_pos/
+dbt debug</code></pre></div>
+</div>
+<div>
+<p class="cap">هيكل المشروع: repo لوحده، مش جوه repo تاني</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>sama_pos/
 ├── dbt_project.yml          إعدادات المشروع
 ├── profiles.yml             الاتصال بـ DuckDB (محلي)
 ├── sama_pos.duckdb          قاعدة البيانات (لا تُرفع)
-├── extract/
-│   └── sama_pos.py          الاستخراج والتحميل
-├── data/                    (لا تُرفع)
-│   ├── pdf/                 تقارير ساما الأسبوعية
-│   └── raw/                 CSVs الناتجة
-├── seeds/
-│   └── activity_mapping.csv ربط الأنشطة الجديدة بالقطاعات القديمة
-├── models/
-│   ├── staging/
-│   ├── intermediate/
-│   └── marts/
-├── analyses/  macros/  tests/</code></pre></div></div>
-<div><h3 style="margin-top:0">إنشاء الفولدرات</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>cd C:\Users\user\Downloads
-mkdir sama_pos
-cd sama_pos
-mkdir models\staging, models\intermediate, models\marts, seeds, extract, data, analyses, macros, tests</code></pre></div>
-<h3>ملف <code>.gitignore</code></h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>target/
+├── extract/sama_pos.py      الاستخراج والتحميل
+├── data/pdf, data/raw       التقارير والـ CSVs (لا تُرفع)
+├── seeds/                   name_mapping.csv, city_region.csv
+├── models/staging, intermediate, marts
+├── analyses/                ملفات التجربة (مش models)
+├── tests/                   الاختبارات المخصصة
+└── exports/                 fct_pos_weekly.parquet لـ Power BI</code></pre></div>
+<p class="cap">.gitignore</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>target/
 logs/
 dbt_packages/
 data/
 *.duckdb
 *.duckdb.wal
 .venv/
-__pycache__/</code></pre></div></div>
+__pycache__/
+.user.yml</code></pre></div>
+<p>لو فولدر اترفع قبل ما يتضاف لـ <code>.gitignore</code>، لازم <code>git rm -r --cached &lt;folder&gt;</code>. و<code>exports/</code> بيترفع عن قصد، عشان الداشبورد يشتغل لأي حد يفتح المشروع.</p>
 </div>
-<h3>Git</h3>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>git init
-git add .
-git commit -m &quot;init sama_pos project&quot;
-# بعد إنشاء repo فاضي على GitHub:
-git remote add origin https://github.com/ahmedhas32/sama-pos.git
-git branch -M main
-git push -u origin main</code></pre></div>
-<p class="sub">اسم الـ repo في المثال افتراضي، فغيّره للاسم اللي هتعمله.</p>
+</div>
 </div></section>
 
 <section id="run" class="band"><div class="wrap">
-<h2>تشغيل الاستخراج: أربع أوامر بالترتيب</h2>
-<p class="sub">من جذر المشروع. التحميل بياخد كام دقيقة، لأن فيه ثانية انتظار بين كل ملف والتاني عشان مانضغطش على موقع ساما.</p>
+<h2>التشغيل: الكلمة بعد اسم الملف بتختار السلسلة</h2>
+<div class="two">
+<div>
+<p><code>main()</code> بيقرا الكلمة اللي بعد اسم الملف في الـ terminal، ويشغّل الدالة المربوطة بيها. ومن غير كلمة، أو من زرار ▶ في VS Code، بيطلع خطأ <code>arguments are required: cmd</code>. وفي notebook بتنادي الدالة مباشرة: <code>cmd_parse(None)</code>.</p>
+<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>sub = ap.add_subparsers(dest=&quot;cmd&quot;, required=True)
+sub.add_parser(&quot;kapsarc&quot;).set_defaults(func=cmd_kapsarc)
+d = sub.add_parser(&quot;download&quot;)
+d.add_argument(&quot;--listing-url&quot;, help=&quot;SAMA page that lists the POS PDFs&quot;)
+d.add_argument(&quot;--urls-file&quot;, help=&quot;text file with one PDF URL per line&quot;)
+d.set_defaults(func=cmd_download)
+sub.add_parser(&quot;parse&quot;).set_defaults(func=cmd_parse)
+sub.add_parser(&quot;load&quot;).set_defaults(func=cmd_load)</code></pre></div>
+</div>
+<div>
 <div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>python -m pip install requests pdfplumber pandas duckdb
 python extract\sama_pos.py kapsarc
 python extract\sama_pos.py download
 python extract\sama_pos.py parse
-python extract\sama_pos.py load</code></pre></div>
+python extract\sama_pos.py load
+dbt seed
+dbt build</code></pre></div>
+<p class="cap">أول فحص بعد load، ومش محتاج ملف sources</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline &quot;select table_schema, table_name from information_schema.tables&quot; --limit 20</code></pre></div>
+</div>
+</div>
 <div class="scroll"><table class="stack">
-<thead><tr><th>الأمر</th><th>بيعمل إيه</th><th>الناتج</th></tr></thead>
+<thead><tr><th>الأمر</th><th>الناتج</th></tr></thead>
 <tbody>
-<tr><td><code>kapsarc</code></td><td>بينزّل نسخة KAPSARC المنظمة (التاريخ القديم بالقطاعات القديمة).</td><td><code>data/raw/kapsarc_pos_raw.csv</code></td></tr>
-<tr><td><code>download</code></td><td>بيلف على صفحات ساما ويجمع لينكات الـ PDFs وينزّلها، وبيتخطى اللي نزل قبل كده.</td><td><code>data/pdf/*.pdf</code></td></tr>
-<tr><td><code>parse</code></td><td>بيحوّل كل PDF لصفوف: نشاط أو مدينة × أسبوع × عدد × قيمة.</td><td><code>sama_pos_long_all.csv</code> (كل الصفوف من كل التقارير)<br><code>sama_pos_checks.csv</code><br><code>sama_pos_parse_log.csv</code></td></tr>
-<tr><td><code>load</code></td><td>بيحمّل الـ CSVs في DuckDB جوه schema اسمها <code>raw</code>.</td><td><code>raw.kapsarc_pos</code><br><code>raw.sama_pdf_pos_all</code></td></tr>
+<tr><td><code>kapsarc</code></td><td><code>data/raw/kapsarc_pos_raw.csv</code></td></tr>
+<tr><td><code>download</code></td><td><code>data/pdf/*.pdf</code></td></tr>
+<tr><td><code>parse</code></td><td><code>sama_pos_long_all.csv</code> (كل الصفوف من كل التقارير)، <code>sama_pos_checks.csv</code>، <code>sama_pos_parse_log.csv</code></td></tr>
+<tr><td><code>load</code></td><td><code>raw.kapsarc_pos</code>، <code>raw.sama_pdf_pos_all</code></td></tr>
 </tbody></table></div>
-<div class="note ok"><strong>راجع بعد <code>parse</code>:</strong> أي تقرير طلع منه 0 صفوف في <code>sama_pos_parse_log.csv</code> معناه إن شكله مختلف، والـ max gap في الفحوص المفروض يبقى قريب من صفر.</div>
-<h3>التحقق بعد <code>load</code>: قبل أي ملف dbt</h3>
-<p>الأمرين دول بيكلموا DuckDB مباشرة عن طريق <code>information_schema</code>، فمش محتاجين ملف sources. الأول بيتأكد إن الجداول وصلت، والتاني إنها مش فاضية.</p>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline "select table_schema, table_name from information_schema.tables" --limit 20</code></pre></div>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline "select 'kapsarc_pos' as t, count(*) as n from raw.kapsarc_pos union all select 'sama_pdf_pos_all', count(*) from raw.sama_pdf_pos_all"</code></pre></div>
-<div class="note ok"><strong>ملف <code>_source.yml</code> مش شرط عشان الداتا تتقري.</strong> تقدر تقرا <code>raw.sama_pdf_pos</code> بالاسم مباشرة. الملف موجود عشان تستدعي الجداول بـ <code>source()</code> في الـ staging وباقي الـ models، وعشان dbt يرسم الـ lineage، ويشغّل الاختبارات على البيانات الخام.</div>
-<h3>الترتيب الكامل</h3>
-<ol class="steps">
-<li><code>load</code>: الداتا في <code>raw</code></li>
-<li><code>information_schema</code>: الجداول موجودة وفيها صفوف</li>
-<li><code>models/staging/_source.yml</code>: تعريف المصادر</li>
-<li><code>source()</code> في <code>dbt show</code> والـ staging models، وبعدين <code>ref()</code> بين الـ models</li>
-</ol>
 </div></section>
 
-<section id="map" class="band"><div class="wrap">
-<h2>تصور الكود: من صفحة ساما لحد DuckDB</h2>
-<p class="sub">الترتيب اللي الكود بيمشي بيه، خطوة بخطوة.</p>
-<ol class="steps">
-<li><strong><code>cmd_kapsarc</code>:</strong> أول وأسهل خطوة، تحميل نسخة KAPSARC المنظمة. ومستقلة عن باقي الخطوات.</li>
-<li><strong><code>links_from_listing_html</code>:</strong> بندوّر على لينكات التقارير في صفحة مؤسسة النقد، كل صفحة لوحدها. كل صفحة بترجّع حاجتين: لينكات الـ PDFs اللي فيها (10 في الصفحة)، ولينك الصفحة اللي بعدها (<code>NextHref</code>).</li>
-<li><strong><code>collect_links</code>:</strong> بتعمم الخطوة 2، فتفتح الصفحة، وتاخد لينكاتها، وتروح على <code>NextHref</code>. واللفّة بتقف في 3 حالات: لو مافيش <code>NextHref</code>، أو لو الصفحة اتفتحت قبل كده، أو لو وصلت لـ 100 صفحة، ودي حد أمان بس.</li>
-<li><strong><code>parse_pdf</code>:</strong> لما يبقى عندنا التقارير كاملة، بنمسكهم تقرير تقرير ونستخرج منهم الصفوف: نشاط أو مدينة × أسبوع، وفي كل صف عدد العمليات والقيمة.</li>
-<li><strong><code>cmd_parse</code>:</strong> بتدمج صفوف كل التقارير في ملف واحد، وبتحسب <code>report_date</code> لكل تقرير، وبتطلّع فحص sum-of-parts وسجل التقارير. أما إزالة التكرار فبقت في dbt.</li>
-<li><strong>dbt:</strong> <code>stg_sama__pos_report_rows</code> بيوحّد الأنواع والأسماء، وبعده <code>int_sama__pos_weekly_latest</code> بيشيل التكرار (آخر تقرير هو المرجع).</li>
-<li><strong><code>cmd_load</code>:</strong> بتحمّل الـ CSVs في DuckDB جوه schema اسمها <code>raw</code>، وكده تبقى جاهزة كـ sources لـ dbt.</li>
-</ol>
-<h3>خريطة الأوامر والدوال</h3>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>kapsarc   → تحميل KAPSARC (مستقل عن الباقي)
-download  → collect_links → links_from_listing_html (لكل صفحة)
-          → تنزيل الـ PDFs
-parse     → لكل PDF: parse_pdf → parse_text → detect_section / parse_weeks / numbers_only / split_row
-          → دمج + report_date + checks + log
-load      → CSVs → DuckDB (raw)
-dbt       → stg_sama__pos_report_rows → int_sama__pos_weekly_latest (dedup)</code></pre></div>
-</div></section>
-
-<section id="walk" class="band"><div class="wrap">
-<h2>شرح الكود: ست قرارات لازم تعرف تدافع عنها</h2>
-<p class="sub">تفاصيل الـ regex والـ argparse والـ error handling تقدر تعدّي عليها. اللي تحت ده هو اللي هتتسأل عنه.</p>
-
-<div class="dec"><div><h3>1. اللينكات مش في الـ HTML</h3><p>موقع ساما SharePoint. لينكات الـ PDFs محطوطة جوه object جافاسكريبت اسمه <code>WPQ1ListData</code>، مش كـ <code>href</code> عادي، و10 بس في كل صفحة من أصل 321. علشان كده أول نسخة من السكريبت مالقتش حاجة.</p><p class="why">القرار: نقرا <code>FileRef</code> من الـ object، ونمشي ورا <code>NextHref</code> لحد ما الصفحات تخلص.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>refs = re.findall(r&#x27;&quot;FileRef&quot;\s*:\s*&quot;([^&quot;]+?\.pdf)&quot;&#x27;, html)   # اللينكات من WPQ1ListData
-m = re.search(r&#x27;&quot;NextHref&quot;\s*:\s*&quot;([^&quot;]+)&quot;&#x27;, html)            # لينك الصفحة التالية
-# collect_links: افتح صفحة ← 10 لينكات ← NextHref ← كرر لحد ما تخلص</code></pre></div></div></div>
-
-<div class="dec"><div><h3>2. تحليل كل سطر من الآخر</h3><p>كل صف في التقرير عبارة عن اسم النشاط بالعربي والإنجليزي، وبعده 4 أسابيع، لكل أسبوع عدد وقيمة، وفي الآخر نسبتين تغير. فالسطر الصح لازم يخلص بـ 10 أرقام بالظبط.</p><p class="why">القرار: نعد الأرقام من آخر السطر، وأي رقم زيادة جوه الاسم يفضل جزء من الاسم.</p><p>ده للصفوف اللي على سطر واحد زي المدن. صفوف الأنشطة بتطلع على 3 سطور، وليها <code>numbers_only</code> (شوف قسم تعديل الأنشطة).</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code># &quot;Transportation 7,166 1,032,893 6,401 981,020 6,820 1,167,294 7,047 1,128,721 3.3 -3.3&quot;
-#  الاسم          ← 4 أسابيع × (عدد، قيمة) = 8 أرقام ← + 2 نسبة تغير
-expected = 2 * n_weeks + 2</code></pre></div></div></div>
-
-<div class="dec"><div><h3>3. نفس الأسبوع في 4 تقارير</h3><p>كل تقرير بيعرض آخر 4 أسابيع، فكل أسبوع بيتكرر في 4 تقارير متتالية. Python بيحسب بس <code>report_date</code> لكل تقرير (آخر أسبوع فيه)، ويسيب كل الصفوف زي ما هي.</p><p class="why">القرار: آخر تقرير اتنشر هو المرجع، والـ dedup بيتعمل في intermediate model في dbt على <code>name_key</code> بعد التوحيد.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>-- models/intermediate/int_sama__pos_weekly_latest.sql
-select
-    *,
-    dimension || &#x27;|&#x27; || name_key || &#x27;|&#x27; || cast(week_start as varchar) as pos_week_id
-from {{ ref(&#x27;stg_sama__pos_report_rows&#x27;) }}
-qualify row_number() over (
-    partition by dimension, name_key, week_start
-    order by report_date desc
-) = 1</code></pre></div></div></div>
-
-<div class="dec"><div><h3>4. ساما بتعدّل أرقامها</h3><p>لو قيمة أسبوع اتغيرت بين أول نشر وآخر نشر، يبقى ده تعديل. ودي معلومة بيزنس: الأرقام الأسبوعية الأولية مش نهائية، وأي حد بيبني عليها قرار لازم يعرف ده.</p><p class="why">القرار: نحفظ التعديلات بدل ما نمسحها بصمت. وهتتبني كـ model في dbt على <code>name_key</code>، بدل ملف CSV من Python.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>-- models/intermediate (مخطط): أول نشر مقابل آخر نشر
-first_vs_latest as (
-    select dimension, name_key, week_start,
-           arg_min(value_k_sar, report_date) as value_first,
-           arg_max(value_k_sar, report_date) as value_latest
-    from {{ ref(&#x27;stg_sama__pos_report_rows&#x27;) }}
-    group by all
-)
-select * from first_vs_latest where value_first &lt;&gt; value_latest</code></pre></div></div></div>
-
-<div class="dec"><div><h3>5. هل الـ parsing وقّع حاجة؟</h3><p>كل تقرير فيه صف Total. لو مجموع الأنشطة اللي قريناها مختلف عن الـ Total، يبقى فيه نشاط ماتقراش أو اتقرا غلط.</p><p class="why">القرار: فحص sum-of-parts لكل تقرير وكل أسبوع، وهيتحوّل بعد كده لـ dbt test.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>is_total = df.name_en.str.lower().eq(&quot;total&quot;)
-parts = df[~is_total].groupby([...])[[&quot;n_transactions_k&quot;,&quot;value_k_sar&quot;]].sum()
-tot   = df[is_total].groupby([...])[[&quot;n_transactions_k&quot;,&quot;value_k_sar&quot;]].first()
-chk[&quot;value_gap_pct&quot;] = 100 * (chk.value_k_sar_parts / chk.value_k_sar_total - 1)</code></pre></div></div></div>
-
-<div class="dec"><div><h3>6. التحميل كنصوص</h3><p>الأعمدة بتتحمّل في DuckDB كلها نصوص (<code>all_varchar</code>)، من غير ما DuckDB يخمّن نوعها.</p><p class="why">القرار: الأنواع بتتحدد في staging جوه dbt، فيبقى التحويل مكتوب ومتراجع ومتختبر، مش متخبي في خطوة التحميل.</p></div><div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>con.execute(f&quot;create or replace table raw.{table} as &quot;
-            f&quot;select * from read_csv_auto(?, header=true, all_varchar=true)&quot;, [str(f)])</code></pre></div></div></div>
-</div></section>
-
-<section id="change" class="band"><div class="wrap">
-<h2>تعديل: التأكد من صف واحد لكل بُعد وأسبوع اتنقل من Python لـ dbt</h2>
-<p class="sub">Commit: <code>Transferred making sure of unique record per dimension and week from Python to intermediate model</code></p>
+<section id="download" class="band"><div class="wrap">
+<h2>السلسلة 1: التنزيل، من جوه لبرة</h2>
+<div class="chain"><span>cmd_download</span><i>→</i><span>collect_links</span><i>→</i><span>links_from_listing_html</span></div>
+<div class="voice">
+<p><code>links_from_listing_html</code> بتقرا محتوى كل صفحة، وتدوّر على كل لينكات ملفات الـ PDF فيها، اللي شكلها <code>"FileRef"\s*:\s*"([^"]+?\.pdf)"</code>. وبعدين تدوّر على لينك الصفحة اللي بعدها، <code>NextHref</code>.</p>
+<p>وبتتنادى جوه <code>collect_links</code>، اللي واخدة الـ start url، وهي اللي بتفتح محتوى الصفحة وتديه لـ <code>links_from_listing_html</code>، وهي اللي بتجمع اللينكات.</p>
+<p>والاتنين بيتنادوا جوه <code>cmd_download</code>، اللي بتجمع اللينكات، وبتتأكد من مكان التنزيل على الجهاز، وإن الملف مش نازل قبل كده. وبتنزّل كل ملف، ولو الموقع مارّدش 120 ثانية مش بينزل، فبننتقل للينك اللي بعده، والملف ده هينزل في التشغيل الجاي.</p>
+<p>وبنستنى ثانية بين كل صفحة والتانية، ودي جوه <code>collect_links</code>، وبين كل ملفين، ودي جوه <code>cmd_download</code>، عشان الموقع مايقفلش علينا.</p>
+</div>
 <div class="two">
 <div>
-<h3 style="margin-top:0">المشكلة</h3>
-<p>الـ dedup في Python كان بيقارن <code>name_en</code> زي ما هي، والمقارنة حساسة لحالة الحروف. فلو الأسبوع نفسه جه في تقرير قديم باسم <code>ABHA</code> وفي تقرير أحدث باسم <code>Abha</code>، الاتنين كانوا بيعدّوا كأنهم مدينتين. وبعد ما الـ staging يوحّد الاسم في <code>name_key</code>، كانوا هيطلعوا تكرار.</p>
-<h3>القرار</h3>
-<p>"آخر تقرير هو المرجع" قرار بيزنس، ومكانه intermediate، مش staging ولا Python. الـ staging بيفضل صورة طبق الأصل من المصدر: أسماء وأنواع وتنضيف خفيف بس. وكده القرار يبقى مكتوب في SQL، ومتختبر، وظاهر في الـ lineage.</p>
+<p class="cap">links_from_listing_html: تقرا الصفحة. موقع ساما SharePoint، واللينكات في object جافاسكريبت، 10 في كل صفحة، مكتوبة \u002f بدل /</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>def links_from_listing_html(html: str, page_url: str) -&gt; tuple[list[str], str | None]:
+    &quot;&quot;&quot;SAMA&#x27;s page is SharePoint: the PDF list sits in a JS object (WPQ1ListData),
+    10 files per page, with a NextHref pointing to the following page.&quot;&quot;&quot;
+    import json
+    refs = [json.loads(f&#x27;&quot;{r}&quot;&#x27;) for r in re.findall(r&#x27;&quot;FileRef&quot;\s*:\s*&quot;([^&quot;]+?\.pdf)&quot;&#x27;, html, re.I)]
+    links = [urljoin(page_url, r.replace(&quot; &quot;, &quot;%20&quot;)) for r in refs]
+    m = re.search(r&#x27;&quot;NextHref&quot;\s*:\s*&quot;([^&quot;]+)&quot;&#x27;, html)
+    nxt = urljoin(page_url.split(&quot;?&quot;)[0], json.loads(f&#x27;&quot;{m.group(1)}&quot;&#x27;)) if m else None
+    return links, nxt</code></pre></div>
 </div>
 <div>
-<h3 style="margin-top:0">اللي اتشال من <code>sama_pos.py</code></h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>key = [&quot;dimension&quot;, &quot;name_en&quot;, &quot;week_start&quot;]
-df = df.sort_values(&quot;report_date&quot;)
-latest = df.drop_duplicates(key, keep=&quot;last&quot;)
-first = df.drop_duplicates(key, keep=&quot;first&quot;)
-rev = first.merge(latest, on=key, suffixes=(&quot;_first&quot;, &quot;_latest&quot;))
-rev = rev[...]
-rev.to_csv(RAW_DIR / &quot;sama_pos_revisions.csv&quot;, ...)
-latest = latest.sort_values([...])
-latest.drop(columns=[&quot;page&quot;]).to_csv(RAW_DIR / &quot;sama_pos_long.csv&quot;, ...)
-# + الـ prints اللي بتستخدم latest و rev
-# + &quot;sama_pdf_pos&quot;: RAW_DIR / &quot;sama_pos_long.csv&quot;   في cmd_load</code></pre></div>
-<h3>اللي فضل، ومهم</h3><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>df[&quot;report_date&quot;] = df.groupby(&quot;source_file&quot;)[&quot;week_end&quot;].transform(&quot;max&quot;)</code></pre></div>
-<p>dbt محتاج <code>report_date</code> عشان يعرف أنهي تقرير أحدث.</p>
+<p class="cap">collect_links: تجيب الصفحة، وتقف لو مافيش NextHref، أو الصفحة اتفتحت قبل كده، أو 100 صفحة</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>def collect_links(start_url: str, max_pages: int = 100) -&gt; list[str]:
+    import requests
+    links, url, seen = [], start_url, set()
+    for _ in range(max_pages):
+        if not url or url in seen:
+            break
+        seen.add(url)
+        html = requests.get(url, headers=HEADERS, timeout=60).text
+        page_links, url = links_from_listing_html(html, start_url)
+        links += page_links
+        print(f&quot;  page {len(seen)}: {len(page_links)} files (total {len(links)})&quot;)
+        time.sleep(1)
+    return links</code></pre></div>
 </div>
 </div>
-<h3>قبل وبعد</h3>
-<div class="scroll"><table class="stack">
-<thead><tr><th>البند</th><th>قبل</th><th>بعد</th></tr></thead>
-<tbody>
-<tr><td>إزالة التكرار</td><td>في Python، على <code>name_en</code> زي ما هي</td><td>في dbt intermediate، على <code>name_key</code> بعد التوحيد</td></tr>
-<tr><td>ملفات <code>parse</code></td><td><code>sama_pos_long.csv</code> و<code>sama_pos_long_all.csv</code> و<code>sama_pos_revisions.csv</code> والفحوص والسجل</td><td><code>sama_pos_long_all.csv</code> والفحوص والسجل</td></tr>
-<tr><td>جداول <code>raw</code></td><td><code>kapsarc_pos</code> و<code>sama_pdf_pos</code> و<code>sama_pdf_pos_all</code></td><td><code>kapsarc_pos</code> و<code>sama_pdf_pos_all</code></td></tr>
-<tr><td>مصدر الـ staging</td><td><code>sama_pdf_pos</code></td><td><code>sama_pdf_pos_all</code></td></tr>
-<tr><td>المراجعات</td><td>CSV من Python</td><td>model في dbt (لسه هيتبني)</td></tr>
-</tbody></table></div>
-<h3>اختبار <code>unique</code> في كل طبقة</h3>
-<ol class="steps">
-<li><strong><code>report_row_id</code> في <code>stg_sama__pos_report_rows</code>:</strong> تقرير × بُعد × اسم × أسبوع. لو فشل، يبقى نفس الاسم ظهر مرتين جوه تقرير واحد، ودي مشكلة parsing.</li>
-<li><strong><code>pos_week_id</code> في <code>int_sama__pos_weekly_latest</code>:</strong> بُعد × اسم × أسبوع. لو فشل، يبقى الـ dedup نفسه فيه مشكلة.</li>
-</ol>
-<div class="note ok">جدول <code>raw.sama_pdf_pos</code> القديم ممكن يفضل في DuckDB من تشغيل قبل كده. امسحه بـ <code>dbt show --inline "drop table raw.sama_pdf_pos"</code> وشيله من <code>_source.yml</code>.</div>
+<div class="two">
+<div><p class="cap">cmd_download: فولدر التنزيل</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>PDF_DIR.mkdir(parents=True, exist_ok=True)</code></pre></div></div>
+<div><p class="cap">cmd_download: الملف الموجود بيتعدّى من غير تنزيل ومن غير انتظار، والفشل مايوقفش الباقي</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>for url in sorted(links):
+    name = url.rsplit(&quot;/&quot;, 1)[-1].replace(&quot;%20&quot;, &quot;_&quot;)
+    dest = PDF_DIR / name
+    if dest.exists():
+        continue
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=120)
+        r.raise_for_status()
+        dest.write_bytes(r.content)
+        print(f&quot;  + {name}&quot;)
+    except Exception as e:                                  # noqa: BLE001
+        print(f&quot;  ! {name}: {e}&quot;)
+    time.sleep(1)</code></pre></div></div>
+</div>
 </div></section>
 
-<section id="threeline" class="band"><div class="wrap">
-<h2>تعديل: جدول الأنشطة ماكانش بيتقرا خالص</h2>
-<p class="sub">الـ query على <code>dimension = 'activity'</code> رجّع 0 صفوف. والسبب طلع في شكل النص اللي pdfplumber بيطلّعه، مش في الداتا.</p>
-<div class="two">
-<div>
-<h3 style="margin-top:0">التشخيص</h3>
-<p>صف المدينة بيطلع كله في <strong>سطر واحد</strong>:</p>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>Abha أبها 3,058 148,527 2,715 133,731 3,182 177,959 ...</code></pre></div>
-<p>لكن صف النشاط بيطلع على <strong>3 سطور</strong>:</p>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>ل قنلا                                                   ← الاسم العربي (معكوس)
-7,961 1,101,715 7,936 1,050,272 7,616 1,016,910 7,111 991,325 -6.6 -2.5
-Transportation                                           ← الاسم الإنجليزي</code></pre></div>
-<p>والـ parser كان بيدوّر على الاسم والأرقام في نفس السطر. سطر الأرقام مافيهوش اسم، وسطر الاسم مافيهوش أرقام، فالاتنين كانوا بيترفضوا، وجدول الأنشطة كله ضاع.</p>
-<h3>إزاي وصلنا للسبب</h3>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>dbt show --inline &quot;select dimension, count(*) as n, count(distinct source_file) as files from {{ ref(&#x27;stg_sama__pos_report_rows&#x27;) }} group by 1&quot;
-
-python -c &quot;import pdfplumber; p=pdfplumber.open(r&#x27;data\pdf\Weekly_Points_of_Sale_Transactions_Report_21Nov2026.pdf&#x27;); print(p.pages[0].extract_text()[:3000])&quot;</code></pre></div>
+<section id="parse" class="band"><div class="wrap">
+<h2>السلسلة 2: الـ parsing، سطر سطر</h2>
+<div class="chain"><span>cmd_parse</span><i>→</i><span>parse_pdf</span><i>→</i><span>parse_text</span><i>→</i><span>emit</span></div>
+<div class="voice">
+<p><code>parse_text</code> بتمشي سطر سطر. تدوّر الأول على القسم، نشاط أو قطاع أو مدينة، وتخزنه. وبعدين على سطر الأسابيع وتخزنه.</p>
+<p>وفي جدول الأنشطة في تقارير ما بعد 2025، الاسم العربي في سطر، والأرقام في سطر، والإنجليزي في سطر. فلما تلاقي سطر أرقام، تخزنه في <code>pending</code>، ومعاه السطر اللي قبله كامل عشان نطلّع منه الاسم العربي. وبعدين تدوّر على الاسم الإنجليزي وتعمل <code>emit</code>. ولو ملقتش اسم إنجليزي، بتفضّي <code>pending</code> من غير <code>emit</code>، والأرقام دي بتضيع عن قصد، والسطر نفسه بيكمّل لـ <code>split_row</code>.</p>
+<p>أما المدن في كل التقارير، والقطاعات في تقارير ما قبل 2025، فالسطر فيه الاسمين والأرقام مرة واحدة، و<code>split_row</code> بتطلّع منه الأرقام والأسماء وتعمل <code>emit</code>. والكود مش هيوصل هنا غير لو القسم والأسابيع اتخزنوا، ولو السطر اتخزن في <code>numbers_only</code> مش هيوصل لـ <code>split_row</code> أصلًا.</p>
+<p>وبتخزن رقم الـ <code>emit</code> (<code>row_no</code>)، عشان لو نفس العنوان ظهر مرتين في نفس الجدول، زي "أخرى" تحت النقل و"أخرى" العامة، نفرّق بينهم بالمكان. والدالة كلها بتتنادى في <code>parse_pdf</code> مع اسم الملف.</p>
 </div>
-<div>
-<h3 style="margin-top:0">الحل</h3>
-<p>لما الـ parser يلاقي سطر كله أرقام وعدده <code>2 × n_weeks + 2</code> بالظبط، بيحتفظ بالأرقام ومعاها السطر العربي اللي قبلها، ويستنى السطر اللي بعده ياخد منه الاسم الإنجليزي. أما الصفوف اللي على سطر واحد، زي المدن، فبتفضل ماشية على <code>split_row</code> زي ما هي.</p>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>def numbers_only(line: str, n_weeks: int):
-    tokens = line.split()
-    if len(tokens) == 2 * n_weeks + 2 and all(NUM_RE.fullmatch(t) for t in tokens):
-        return [_num(t) for t in tokens]
-    return None
 
-# جوه parse_text، قبل split_row:
-nums = numbers_only(line, len(weeks))
-if nums is not None:
-    pending = (nums, prev_line)          # الأرقام + السطر العربي
+<h3>الأسئلة اللي كل سطر بيعدّي عليها بالترتيب</h3>
+<ol class="qs">
+<li>فاضي؟ يتخطى.</li>
+<li>بيغيّر القسم؟ <code>section</code> يتحدث، ونفس السطر يكمّل.</li>
+<li>سطر الأسابيع (فترتين أو أكتر)؟ <code>weeks</code> تتخزن، و<code>pending</code> يتفضّى لأن ده جدول جديد. وليه 2 مش 1: عنوان التقرير ممكن يبقى فيه تاريخ واحد.</li>
+<li>لسه مافيش أسابيع <strong>أو</strong> قسم متخزنين، من السطر ده أو أي سطر قبله؟ يتخطى. والـ <code>or</code> عشان الترتيب مختلف: في تقارير 2026 القسم قبل الأسابيع، وفي 2022 الأسابيع قبل <code>Sectors</code>.</li>
+<li>أرقام بس، وعددهم <code>2 × n_weeks + 2</code>؟ تتخزن في <code>pending</code>.</li>
+<li>اسم إنجليزي بعد أرقام؟ <code>emit</code>.</li>
+<li>اسم وأرقام في سطر واحد؟ <code>emit</code>.</li>
+</ol>
+
+<h3>4 سطور من تقرير 21 نوفمبر 2026</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>السطر من التقرير</th><th>السؤال اللي جاوب بأيوه</th><th>اللي بيحصل</th></tr></thead>
+<tbody>
+<tr><td dir="ltr"><code>ل قنلا</code></td><td>ولا سؤال</td><td>بيتحفظ في <code>prev_line</code> بس</td></tr>
+<tr><td dir="ltr"><code>7,961 1,101,715 ... -6.6 -2.5</code></td><td><code>numbers_only</code>: أرقام بس، وعددهم 10؟</td><td><code>pending = (الأرقام، "ل قنلا")</code></td></tr>
+<tr><td dir="ltr"><code>Transportation</code></td><td><code>pending</code> فيه حاجة، والسطر إنجليزي من غير أرقام؟</td><td><code>emit</code>، وبعدين <code>pending = None</code></td></tr>
+<tr><td dir="ltr"><code>Abha أبها 3,058 148,527 ...</code></td><td><code>split_row</code>: اسم و10 أرقام في سطر واحد؟</td><td><code>emit</code> على طول</td></tr>
+</tbody></table></div>
+
+<div class="two" style="margin-top:12px">
+<div>
+<p class="cap">parse_pdf: المسار كامل عشان تفتح الملف، واسم الملف بس لـ source_file</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>def parse_pdf(path: Path) -&gt; list[dict]:
+    import pdfplumber
+    with pdfplumber.open(path) as pdf:
+        pages = [(p.extract_text() or &quot;&quot;) for p in pdf.pages]
+    return parse_text(pages, path.name)</code></pre></div>
+<p class="cap">الأسئلة 1 لـ 4. continue بتشتغل بس لو الشرط اللي هي جواه صح</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>line = raw.strip()
+if not line:
+    continue
+section = detect_section(line, section)
+found = parse_weeks(line)
+if len(found) &gt;= 2:
+    weeks, pending = found, None
     prev_line = line
     continue
-if pending is not None:
-    name_en = clean_en(line)
-    if name_en and not re.search(r&quot;\d&quot;, line):
-        emit(name_en, clean_ar(pending[1]), pending[0], page_no)
-        pending = None
-        prev_line = line
-        continue
-    pending = None</code></pre></div>
-<p><code>emit</code> هي الـ loop اللي كانت بتضيف صفوف الأسابيع، اتحطت في دالة صغيرة عشان الحالتين يستخدموها.</p>
-<p>واتعدّل كمان <code>ENGLISH_RE</code> عشان يقبل الحروف اللاتينية اللي عليها علامات: <code>Restaurants &amp; Cafés</code> كانت بتطلع <code>Caf s</code>.</p>
-<p>واتجرب على نص التقرير الحقيقي: Transportation طلع بأرقامه الصح للأربع أسابيع، والمدن لسه شغالة.</p>
-</div>
-</div>
-<h3>ملاحظات من النص</h3>
-<ul>
-<li><strong>الأسماء العربية للأنشطة طالعة معكوسة ومتقطعة</strong>، زي "ل قنلا" بدل "النقل". فـ <code>name_ar</code> للأنشطة مش موثوق فيه، والأسماء العربية الأحسن تيجي من seed الـ mapping.</li>
-<li><strong><code>Apparel, Clothing &amp; Accessories</code> مالوش سطر أرقام</strong> في تقرير 21 نوفمبر 2026، فالـ parser بيتخطاه. محتاج مراجعة في الـ PDF.</li>
-<li><strong>القطاعات والأنشطة:</strong> <code>detect_section</code> كان بيحوّل أي جدول عنوانه Sector لـ <code>activity</code>. اتحلّت: القطاعات بقت <code>'sector'</code> لوحدها (شوف قسم تسلسل الـ parser).</li>
-<li><strong>الـ 222 تقرير القديم</strong> اتحلّ أغلبهم بتعديل <code>detect_section</code> (شوف قسم تسلسل الـ parser).</li>
-</ul>
-<h3>بعد التعديل</h3>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>python extract\sama_pos.py parse
-python extract\sama_pos.py load
-dbt build</code></pre></div>
-</div></section>
-
-<section id="parser-log" class="band"><div class="wrap">
-<h2>تسلسل قرارات الـ parser: من سنتين لست سنين</h2>
-<p class="sub">كل قرار هنا جه من فحص نتيجة، مش من تخمين. والقاعدة اللي طلعت في الآخر: الـ parser يسجّل اللي التقرير قاله فعلًا، ومايوحّدش حاجة من دماغه.</p>
-<div class="kpis">
-<div class="kpi"><b>107 → 299</b><span>أسبوع اتقرا</span></div>
-<div class="kpi"><b>Dec 2020</b><span>أول أسبوع بعد التعديلات</span></div>
-<div class="kpi"><b>13</b><span>أسبوع ناقص من 312 متوقع</span></div>
-</div>
-<ol class="steps" style="margin-top:22px">
-<li><strong>التصميم الأول:</strong> <code>split_row</code> بتعد الأرقام من آخر السطر (<code>2 × n_weeks + 2</code>)، و<code>detect_section</code> بتعرف الجدول من "Table 1" أو "By Activities" أو "By Sectors"، وكانت بتسمّي الحالتين <code>activity</code>. اشتغل على تقارير نوفمبر 2024 وبعدها: 107 أسبوع.</li>
-<li><strong>الفحص الأول:</strong> الـ PDFs المقروءة غطّت سنتين بس من 320 تقرير، و222 تقرير طلع منهم 0 صفوف.</li>
-<li><strong>الفحص التاني:</strong> query على <code>dimension = 'activity'</code> رجّع 0 صفوف حتى في التقارير المقروءة. نص pdfplumber وضّح إن صف النشاط بيطلع على 3 سطور: عربي، ثم أرقام لوحدها، ثم إنجليزي.</li>
-<li><strong>القرار:</strong> <code>numbers_only</code> + <code>pending</code>. سطر الأرقام لوحده بيتحفظ لحد ما الاسم الإنجليزي يوصل. والصفوف اللي على سطر واحد فضلت على <code>split_row</code>. (التفاصيل في قسم تعديل الأنشطة.)</li>
-<li><strong>الفحص التالت:</strong> تقرير من يناير 2022 طلع منه 0 صفوف، مع إن صفوفه على سطر واحد وشكلها سليم. السبب في العنوان: مافيش "Table"، والجدول عنوانه سطر لوحده <code>Sectors</code> و<code>Cities</code> بصيغة الجمع، و<code>detect_section</code> كانت بتقارن بالمفرد بالظبط. فالـ section فضلت <code>None</code> وكل الصفوف اتخطت.</li>
-<li><strong>القرار:</strong> <code>detect_section</code> بتقبل المفرد والجمع: <code>sector/sectors</code>، و<code>activity/activities</code>، و<code>city/cities</code>.</li>
-<li><strong>القرار الأهم:</strong> القطاعات بقت <code>dimension = 'sector'</code>، مش <code>activity</code>. تقرير 2022 أكّد إنهم تصنيفين مختلفين: Clothing and Footwear وGas Stations وJewelry قصاد Transportation وAirlines وAuto &amp; Equipment Rentals. لو اتخزنوا تحت اسم واحد، السلسلة الزمنية كانت هتتكسر من غير ما حد ياخد باله.</li>
-<li><strong>النتيجة:</strong> 299 أسبوع، من 6 ديسمبر 2020 لحد 22 نوفمبر 2026.</li>
-<li><strong>الفحص الرابع:</strong> بعد توحيد الأكواد، <code>others</code> في 2026 كانت بتقفز كل أسبوع بين حوالي 1,000 وحوالي 41,000 ألف عملية. يعني التقارير الجديدة فيها صفّين اسمهم <code>Others</code>: واحد تحت النقل مباشرة بعد أنشطته الفرعية، وواحد عام في آخر الجدول. والـ dedup لكل اسم كان بياخد واحد ويرمي التاني.</li>
-<li><strong>القرار:</strong> الـ parser يحفظ <code>row_no</code>، ترتيب الصف في التقرير. ده معلومة من المستند نفسه، فمكانها الاستخراج. وفي الـ staging، <code>others</code> اللي جاية بعد نشاط فرعي من أنشطة النقل بتبقى <code>transport others</code>. والتاريخ ماكانش هيحل المشكلة، لأن الاتنين موجودين في نفس التقرير.</li>
-</ol>
-<div class="two" style="margin-top:12px">
-<div>
-<h3 style="margin-top:0"><code>row_no</code> في <code>parse_text</code></h3>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>row_no = 0                                          # position of the row in the report
-
-def emit(name_en, name_ar, nums, page_no):
-    nonlocal row_no
-    row_no += 1
-    for k, (ws, we) in enumerate(weeks):
-        rows.append({
-            &quot;source_file&quot;: source,
-            &quot;page&quot;: page_no,
-            &quot;row_no&quot;: row_no,
-            ...</code></pre></div>
-<p>أحمد ضافها بإيده.</p>
-</div>
-<div>
-<h3 style="margin-top:0">الفصل في الـ staging</h3>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>case when name_key = &#x27;others&#x27;
-      and lag(name_key) over (partition by source_file, dimension, week_start order by row_no)
-          in (&#x27;freight transport &amp; postal &amp; courier services&#x27;, &#x27;maintenance &amp; repair of vehicles&#x27;,
-              &#x27;trade of vehicles &amp; spare parts&#x27;, &#x27;auto &amp; equipment rentals&#x27;, &#x27;airlines&#x27;)
-     then &#x27;transport others&#x27;
-     else name_key end</code></pre></div>
-<p>القائمة فيها الأنشطة الفرعية للنقل بس، من غير <code>transportation</code> نفسها، لأن في تقارير 2022 "أخرى" العام جاي مباشرة بعد النقل.</p>
-</div>
-</div>
-<div class="note"><strong>وفي <code>cmd_load</code>:</strong> مكتبة <code>duckdb</code> في Python كانت أحدث من DuckDB اللي جوه dbt، فكتبت الملف بصيغة dbt مش عارف يقراها (version number 999). الحل إن Python يكتب بصيغة متوافقة، ومسح <code>sama_pos.duckdb</code> مرة واحدة عشان يتعمل من جديد.
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code># Python duckdb أحدث من DuckDB اللي جوه dbt، فبيكتب صيغة dbt مش بتقراها
-con = duckdb.connect(str(DB_PATH), config={&quot;storage_compatibility_version&quot;: &quot;v1.0.0&quot;})</code></pre></div></div>
-<div class="two" style="margin-top:12px">
-<div>
-<h3 style="margin-top:0">شكل تقرير 2022</h3>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>05 Dec,21 - 11 Dec,21 12 Dec,21 - 18 Dec,21 ... Weekly Change
-Sectors                                   ← عنوان الجدول: سطر لوحده، جمع، ومافيش &quot;Table&quot;
-Clothing and Footwear ةيذحلأاو سبلاملا 4,780 803,781 ... 64.5 61.2
-...
-Cities
-TABOUK كوبت 2,610 185,559 ... 33.3 59.8</code></pre></div>
-</div>
-<div>
-<h3 style="margin-top:0"><code>detect_section</code> بعد التعديل</h3>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>def detect_section(line: str, current: str | None) -&gt; str | None:
+if not weeks or section is None:
+    prev_line = line
+    continue</code></pre></div>
+<p class="cap">detect_section: المفرد والجمع، وsector منفصل عن activity</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>def detect_section(line: str, current: str | None) -&gt; str | None:
     &quot;&quot;&quot;Which table are we in? Keep what the report says: old reports use &#x27;Sectors&#x27;,
     newer ones &#x27;Activity&#x27; - two different classifications, so two different values.&quot;&quot;&quot;
     low = line.lower()
@@ -471,34 +331,155 @@ TABOUK كوبت 2,610 185,559 ... 33.3 59.8</code></pre></div>
         return &quot;activity&quot;
     return current</code></pre></div>
 </div>
+<div>
+<p class="cap">numbers_only: السطر الأوسط في صف الـ 3 سطور</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>def numbers_only(line: str, n_weeks: int):
+    &quot;&quot;&quot;Activity rows come out of pdfplumber split over three lines:
+         &lt;arabic name&gt;
+         7,961 1,101,715 ... -6.6 -2.5      &lt;- numbers only
+         Transportation                     &lt;- english name
+    Return the numbers if the line is exactly that numeric middle line, else None.&quot;&quot;&quot;
+    tokens = line.split()
+    if len(tokens) == 2 * n_weeks + 2 and all(NUM_RE.fullmatch(t) for t in tokens):
+        return [_num(t) for t in tokens]
+    return None</code></pre></div>
+<p class="cap">الأسئلة 5 و6: pending والمسارين</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code># case 1: three-line row (arabic / numbers / english)
+nums = numbers_only(line, len(weeks))
+if nums is not None:
+    pending = (nums, prev_line)
+    prev_line = line
+    continue
+if pending is not None:
+    name_en = clean_en(line)
+    if name_en and not re.search(r&quot;\d&quot;, line):
+        emit(name_en, clean_ar(pending[1]), pending[0], page_no)
+        pending = None
+        prev_line = line
+        continue
+    pending = None</code></pre></div>
+<p class="cap">split_row: الأرقام بتتعد من آخر السطر. 4 أسابيع × (عدد، قيمة) + 2 نسبة تغير = 10</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>def split_row(line: str, n_weeks: int):
+    &quot;&quot;&quot;Return (label_text, numbers) if the line ends with 2*n_weeks + 2 numbers, else None.&quot;&quot;&quot;
+    expected = 2 * n_weeks + 2
+    tokens = line.split()
+    nums: list[str] = []
+    i = len(tokens) - 1
+    while i &gt;= 0 and NUM_RE.fullmatch(tokens[i]):
+        nums.append(tokens[i])
+        i -= 1
+    nums.reverse()
+    if len(nums) &lt; expected:
+        return None
+    nums = nums[-expected:]                     # numeric junk inside a label stays in the label
+    label = &quot; &quot;.join(tokens[: len(tokens) - expected]).strip()
+    if not re.search(r&quot;[A-Za-z؀-ۿ]&quot;, label):
+        return None
+    return label, [_num(t) for t in nums]</code></pre></div>
+<p class="cap">السؤال 7: صف السطر الواحد</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code># case 2: one-line row (name + numbers), e.g. the city table
+hit = split_row(line, len(weeks))
+if hit is None:
+    prev_line = line
+    continue
+label, nums = hit
+name_en = clean_en(label)
+name_ar = clean_ar(label) or clean_ar(prev_line)
+if name_en:
+    emit(name_en, name_ar, nums, page_no)
+prev_line = line</code></pre></div>
 </div>
-<h3>اللي ترتب على القرارات دي</h3>
+</div>
+<div class="two">
+<div><p class="cap">emit: row_no بيزيد مرة مع كل صف، مش مع كل سطر. والمؤشرين أعمدة، والأسابيع صفوف</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>row_no = 0                                          # position of the row in the report
+
+def emit(name_en, name_ar, nums, page_no):
+    nonlocal row_no
+    row_no += 1
+    for k, (ws, we) in enumerate(weeks):
+        rows.append({
+            &quot;source_file&quot;: source,
+            &quot;page&quot;: page_no,
+            &quot;row_no&quot;: row_no,
+            &quot;dimension&quot;: section,
+            &quot;name_en&quot;: name_en,
+            &quot;name_ar&quot;: name_ar,
+            &quot;week_start&quot;: ws.isoformat(),
+            &quot;week_end&quot;: we.isoformat(),
+            &quot;n_transactions_k&quot;: nums[2 * k],
+            &quot;value_k_sar&quot;: nums[2 * k + 1],
+        })</code></pre></div></div>
+<div><p class="cap">cmd_parse: بتلف على الملفات، وتسجّل عدد الصفوف من كل تقرير. 0 صفوف معناه شكل ماتعرفش</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>for p in pdfs:
+    try:
+        rows = parse_pdf(p)
+    except Exception as e:                                  # noqa: BLE001
+        rows = []
+        print(f&quot;! {p.name}: {e}&quot;)
+    all_rows += rows
+    log.append({&quot;source_file&quot;: p.name, &quot;rows&quot;: len(rows),
+                &quot;weeks&quot;: len({r[&quot;week_start&quot;] for r in rows})})</code></pre></div>
+<p class="cap">وتحسب report_date لكل تقرير. الـ dedup نفسه في dbt</p><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>df[&quot;report_date&quot;] = df.groupby(&quot;source_file&quot;)[&quot;week_end&quot;].transform(&quot;max&quot;)</code></pre></div></div>
+</div>
+</div></section>
+
+<section id="load" class="band"><div class="wrap">
+<h2>السلسلة 3: التحميل في DuckDB</h2>
+<div class="two">
+<div>
+<p><code>cmd_load</code> بتحمّل الـ CSVs في schema اسمها <code>raw</code>، ومن هناك dbt بيقراها بـ <code>source()</code>. و<code>create or replace table</code> معناها إن إعادة التشغيل بتستبدل الجداول، فمافيش داعي تمسح الداتابيز.</p>
 <ul>
-<li><code>'sector'</code> لازم تتضاف لـ <code>accepted_values</code> في <code>_stg_sama.yml</code>.</li>
-<li><strong>الـ Total والمدن</strong> موجودين بنفس الشكل في التصنيفين، فسلسلة إجمالية من 2020 لـ 2026 ممكنة من غير أي mapping.</li>
-<li><strong>القطاعات والأنشطة</strong> مش هيتربطوا غير بـ seed للـ mapping، وده قرار بشري.</li>
+<li><strong><code>all_varchar=true</code>:</strong> كل الأعمدة بتتحمّل نصوص، والأنواع بتتحدد في الـ staging.</li>
+<li><strong><code>storage_compatibility_version</code>:</strong> duckdb في Python كان أحدث من DuckDB اللي جوه dbt، فكتب الملف بصيغة dbt مش بيقراها (<em>version number 999</em>). الإعداد ده بيأثر على الملفات الجديدة بس، فأول مرة الملف القديم لازم يتمسح.</li>
 </ul>
-<h3>المفتوح</h3>
+</div>
+<div><div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>def cmd_load(_args):
+    &quot;&quot;&quot;Load CSVs from data/raw into DuckDB schema `raw`, ready for dbt sources.&quot;&quot;&quot;
+    import duckdb
+    files = {
+        &quot;kapsarc_pos&quot;: RAW_DIR / &quot;kapsarc_pos_raw.csv&quot;,
+        &quot;sama_pdf_pos_all&quot;: RAW_DIR / &quot;sama_pos_long_all.csv&quot;,
+    }
+    # write a storage format the DuckDB bundled with dbt can read
+    con = duckdb.connect(str(DB_PATH), config={&quot;storage_compatibility_version&quot;: &quot;v1.0.0&quot;})
+    con.execute(&quot;create schema if not exists raw&quot;)
+    for table, f in files.items():
+        if not f.exists():
+            print(f&quot;  - skip {table}: {f.name} not found&quot;)
+            continue
+        con.execute(f&quot;create or replace table raw.{table} as &quot;
+                    f&quot;select * from read_csv_auto(?, header=true, all_varchar=true)&quot;, [str(f)])
+        n = con.execute(f&quot;select count(*) from raw.{table}&quot;).fetchone()[0]
+        print(f&quot;  + raw.{table}: {n:,} rows&quot;)
+    con.close()
+    print(f&quot;database: {DB_PATH}&quot;)</code></pre></div></div>
+</div>
+</div></section>
+
+<section id="why" class="band"><div class="wrap">
+<h2>ليه الكود بالشكل ده</h2>
+<p class="sub">كل قرار هنا جه من فحص نتيجة. والقاعدة: الـ parser يسجّل اللي التقرير قاله فعلًا، والقرارات في dbt.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>القرار</th><th>السبب</th><th>في</th></tr></thead>
+<tbody>
+<tr><td>الـ PDFs بتتقرا نص، مش جداول</td><td>شكل الجداول اتغير أكتر من مرة بين 2020 و2026، والنص أثبت من حدود الخانات.</td><td dir="ltr"><code>parse_pdf</code></td></tr>
+<tr><td>الأرقام بتتعد من آخر السطر</td><td>الأسماء طولها مختلف، لكن الأرقام دايمًا 2 × عدد الأسابيع + 2 في الآخر. وأي رقم زيادة جوه الاسم يفضل جزء منه.</td><td dir="ltr"><code>split_row</code></td></tr>
+<tr><td><code>pending</code> لصفوف الأنشطة</td><td>في التقارير الجديدة، pdfplumber بيطلّع صف النشاط على 3 سطور: عربي، ثم أرقام، ثم إنجليزي.</td><td dir="ltr"><code>numbers_only</code></td></tr>
+<tr><td>المفرد والجمع في عناوين الجداول</td><td>تقارير 2020–2024 مافيهاش "Table"، والعنوان سطر لوحده: Sectors وCities. من غير الجمع، 222 تقرير كانوا بيطلعوا 0 صفوف.</td><td dir="ltr"><code>detect_section</code></td></tr>
+<tr><td><code>sector</code> منفصل عن <code>activity</code></td><td>تصنيفين مختلفين. الـ parser يسجّل اللي التقرير قاله، والدمج قرار بيتاخد بعدين في dbt.</td><td dir="ltr"><code>detect_section</code></td></tr>
+<tr><td><code>row_no</code></td><td>التقارير الجديدة فيها صفّين اسمهم Others في نفس الجدول، والفرق الوحيد مكانهم. فالـ staging بيفرّق بينهم بالصف اللي قبلهم.</td><td dir="ltr"><code>parse_text</code></td></tr>
+<tr><td>كل الصفوف بتتحفظ، من غير dedup</td><td>الأسبوع بيظهر في 4 تقارير. اختيار النسخة قرار بيزنس، فمكانه dbt على اسم موحد، مش Python على الاسم الخام.</td><td dir="ltr"><code>cmd_parse</code></td></tr>
+<tr><td><code>all_varchar</code> في الـ load</td><td>الأنواع بتتحدد في الـ staging، فالتحويل يبقى مكتوب ومتختبر.</td><td dir="ltr"><code>cmd_load</code></td></tr>
+<tr><td><code>storage_compatibility_version</code></td><td>duckdb في Python أحدث من DuckDB اللي جوه dbt، فمن غيرها dbt مش بيقرا الملف.</td><td dir="ltr"><code>cmd_load</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="open" class="band"><div class="wrap">
+<h2>المفتوح في الاستخراج</h2>
 <ul>
-<li><strong>13 أسبوع ناقص:</strong> المتوقع 312 أسبوع في الفترة، والموجود 299. الـ query ده بيوري الفجوات فين:</li>
-</ul>
-<div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>with w as (
-    select distinct week_start
-    from {{ source(&#x27;sama&#x27;, &#x27;sama_pdf_pos_all&#x27;) }}
-)
-select week_start,
-       lead(week_start) over (order by week_start) as next_week,
-       datediff(&#x27;day&#x27;, week_start, lead(week_start) over (order by week_start)) as gap_days
-from w
-qualify gap_days &gt; 7</code></pre></div>
-<ul>
-<li><strong>تقارير سبتمبر لنوفمبر 2020</strong> لسه ماتقرتش، زي <code>Report_05Sep2020</code> و<code>Report_03Oct2020</code>. غالبًا شكل تالت.</li>
+<li><strong>13 أسبوع ناقص</strong> من 312 متوقع في الفترة.</li>
+<li><strong>تقارير سبتمبر لنوفمبر 2020</strong> لسه ماتقرتش، غالبًا شكل رابع.</li>
+<li><strong>الأسماء العربية للأنشطة</strong> طالعة معكوسة من pdfplumber، والأسماء السليمة جاية من الـ seed في dbt.</li>
 </ul>
 </div></section>
 
 <section id="code" class="band"><div class="wrap">
 <h2>الكود الكامل</h2>
-<p class="sub">النسخة الحالية من <code>extract/sama_pos.py</code>.</p>
 <details><summary>عرض <code>sama_pos.py</code> (374 سطر)</summary>
 <div class="code"><button class="cp" type="button">نسخ</button><pre dir="ltr"><code>&quot;&quot;&quot;
 SAMA Weekly Points-of-Sale (POS) extractor
@@ -556,7 +537,7 @@ WEEK_RE = re.compile(
 # 1,032,893 | -3.3 | 12 | (8.0)
 NUM_RE = re.compile(r&quot;\(?-?\d[\d,]*(?:\.\d+)?\)?&quot;)
 ARABIC_RE = re.compile(r&quot;[؀-ۿ][؀-ۿ\s]*&quot;)
-ENGLISH_RE = re.compile(r&quot;[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ&amp;,&#x27;./\-\s]*[A-Za-zÀ-ÿ.]|[A-Za-zÀ-ÿ]&quot;)
+ENGLISH_RE = re.compile(r&quot;[A-Za-z\u00C0-\u00FF][A-Za-z\u00C0-\u00FF&amp;,&#x27;./\-\s]*[A-Za-z\u00C0-\u00FF.]|[A-Za-z\u00C0-\u00FF]&quot;)
 
 
 # --------------------------------------------------------------------------- helpers
@@ -876,19 +857,8 @@ if __name__ == &quot;__main__&quot;:
     main()</code></pre></div>
 </details>
 </div></section>
-
-<section id="next" class="band"><div class="wrap">
-<h2>الخطوة الجاية: أول models في dbt</h2>
-<ol class="steps">
-<li>نراجع مخرجات <code>kapsarc</code>: أول وآخر تاريخ، والأعمدة، ونحدد فترة التداخل مع الـ PDFs.</li>
-<li><code>models/staging/sources.yml</code> يعرّف جداول <code>raw</code> كـ sources.</li>
-<li><code>stg_kapsarc__pos_weekly</code> و<code>stg_sama__pos_report_rows</code>: توحيد الأسماء والأنواع والتواريخ، وبعدهم <code>int_sama__pos_weekly_latest</code> للـ dedup.</li>
-<li><code>seeds/activity_mapping.csv</code>: ربط الأنشطة الجديدة بالقطاعات القديمة، وده قرار بشري.</li>
-<li>Tests: <code>unique</code> على الـ grain، و<code>relationships</code> للـ mapping، وsum-of-parts، وتسوية فترة التداخل في حدود 0.5%.</li>
-</ol>
-</div></section>
 </main>
-<footer class="band"><div class="wrap">مصادر البيانات: البنك المركزي السعودي (ساما)، تقارير نقاط البيع الأسبوعية؛ وKAPSARC Data Portal.</div></footer>
+<footer class="band"><div class="wrap">مصادر البيانات: البنك المركزي السعودي (ساما)، تقارير نقاط البيع الأسبوعية؛ وKAPSARC Data Portal. القرارات بعد التحميل في تقرير "SAMA POS: قرارات ما بعد load".</div></footer>
 <script>
 {
 const btns=document.querySelectorAll('.cp');

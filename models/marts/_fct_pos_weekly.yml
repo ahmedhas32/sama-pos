@@ -10,3 +10,19 @@ models:
           - not_null:
               config:
                 where: "dimension = 'city'"
+  - name: dim_activity
+    columns:
+      - name: activity_code
+        data_tests: [unique, not_null]
+
+  - name: fct_pos_activity_weekly
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "activity_code || '|' || week_start"
+    columns:
+      - name: activity_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('dim_activity')", field: activity_code}
